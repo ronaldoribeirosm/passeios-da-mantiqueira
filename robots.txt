@@ -1,0 +1,51 @@
+# Passeios da Mantiqueira — robots.txt
+# https://passeiosdamantiqueira.com.br
+
+User-agent: *
+Allow: /
+
+# Bloquear painéis administrativos
+Disallow: /admin/
+Disallow: /guia-painel/
+Disallow: /backend/
+Disallow: /node_modules/
+
+# Bloquear páginas de autenticação e perfil (conteúdo privado)
+Disallow: /login.html
+Disallow: /cadastro-criador.html
+Disallow: /perfil.html
+Disallow: /configuracoes.html
+Disallow: /favoritos.html
+Disallow: /meus-passeios.html
+Disallow: /minhas-avaliacoes.html
+Disallow: /reserva-confirmada.html
+Disallow: /criar-passeio.html
+Disallow: /solicitar-redefinicao.html
+Disallow: /redefinir-senha.html
+
+# Permitir explicitamente páginas públicas importantes
+Allow: /index.html
+Allow: /pesquisa.html
+Allow: /blog.html
+Allow: /blog-post.html
+Allow: /passeio.html
+Allow: /sobre.html
+Allow: /contato.html
+Allow: /ajuda.html
+Allow: /perfil-guia.html
+
+# Permitir assets (CSS, JS, imagens)
+Allow: /assets/
+
+# Sitemap
+Sitemap: https://passeiosdamantiqueira.com.br/sitemap.xml
+
+# Crawl-delay para bots menos amigáveis
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Disallow: /

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Ajuda — Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+    <link rel="stylesheet" href="assets/css/ajuda.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main id="main-content">
+
+        <!-- ====== HERO ====== -->
+        <section class="faq-hero" aria-label="Central de Ajuda">
+            <div class="container">
+                <span class="faq-hero-eyebrow">Central de Ajuda</span>
+                <h1 class="faq-hero-title">Como podemos ajudar?</h1>
+                <p class="faq-hero-sub">Encontre respostas para as dúvidas mais comuns sobre reservas, pagamentos e mais.</p>
+
+                <div class="faq-search-wrap" role="search">
+                    <i class="fas fa-search faq-search-icon" aria-hidden="true"></i>
+                    <input
+                        type="search"
+                        id="faqSearch"
+                        class="faq-search-input"
+                        placeholder="Busque por 'cancelamento', 'pagamento', 'trilha'..."
+                        autocomplete="off"
+                        aria-label="Buscar nas perguntas frequentes"
+                    >
+                    <button class="faq-search-clear" id="faqSearchClear" aria-label="Limpar busca" title="Limpar">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== CATEGORY CHIPS ====== -->
+        <nav class="faq-cats" aria-label="Filtrar por categoria">
+            <div class="container">
+                <div class="faq-cats-inner" id="faqCatsInner">
+                    <!-- Populated by JS -->
+                    <button class="faq-cat-btn active" data-cat="all">
+                        <i class="fas fa-border-all" aria-hidden="true"></i> Todos
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ====== FAQ LIST ====== -->
+        <section class="faq-main" aria-label="Perguntas Frequentes">
+            <div class="container" style="max-width: 860px;">
+
+                <!-- Results info bar -->
+                <div class="faq-results-bar" id="faqResultsBar">
+                    <span class="faq-results-count" id="faqResultsCount">
+                        Carregando...
+                    </span>
+                </div>
+
+                <!-- Skeleton while loading -->
+                <div class="faq-skeleton" id="faqSkeleton" aria-hidden="true">
+                    <div class="faq-skel-item">
+                        <div class="faq-skel-line w-80"></div>
+                        <div class="faq-skel-line w-40"></div>
+                    </div>
+                    <div class="faq-skel-item">
+                        <div class="faq-skel-line w-60"></div>
+                        <div class="faq-skel-line w-40"></div>
+                    </div>
+                    <div class="faq-skel-item">
+                        <div class="faq-skel-line w-80"></div>
+                        <div class="faq-skel-line w-40"></div>
+                    </div>
+                </div>
+
+                <!-- FAQ accordion list -->
+                <div class="faq-list" id="faqList" role="list" aria-live="polite">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Empty state -->
+                <div class="faq-empty" id="faqEmpty" role="status">
+                    <div class="faq-empty-icon" aria-hidden="true">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <h3>Nenhuma pergunta encontrada</h3>
+                    <p id="faqEmptyMsg">Tente uma palavra-chave diferente ou selecione outra categoria.</p>
+                    <button class="btn btn-primary" id="faqClearSearch">
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i> Ver todas as perguntas
+                    </button>
+                </div>
+
+                <!-- CTA -->
+                <div class="faq-cta animate-on-scroll" data-animation="fadeInUp" id="faqCta">
+                    <h2>Não encontrou o que procurava?</h2>
+                    <p>Nossa equipe de suporte está pronta para te ajudar com qualquer dúvida ou problema.</p>
+                    <div class="faq-cta-actions">
+                        <a href="contato.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-headset" aria-hidden="true"></i> Falar com Suporte
+                        </a>
+                        <a
+                            href="https://wa.me/5512996711961?text=Ol%C3%A1%2C+preciso+de+ajuda+com+os+Passeios+da+Mantiqueira."
+                            class="btn faq-btn-outline btn-lg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                        </a>
+                    </div>
+                    <div class="faq-cta-divider"></div>
+                    <div class="faq-cta-contacts">
+                        <div class="faq-cta-contact-item">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span>(12) 99671-1961</span>
+                        </div>
+                        <div class="faq-cta-contact-item">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span>contato@passeiosdamantiqueira.com</span>
+                        </div>
+                        <div class="faq-cta-contact-item">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span>Seg–Sex, 9h às 18h</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>Sobre Nós</h3>
+                    <p>Passeios da Mantiqueira é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pesquisa.html">Passeios</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Av. Dr. Januário Miraglia, 1000</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/core/main.js"></script>
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/pages/ajuda.js"></script>
+</body>
+</html>

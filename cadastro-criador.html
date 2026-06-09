@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torne-se um Guia - Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/cadastro-criador-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="cc-page">
+
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- ── Hero ── -->
+    <section class="cc-hero">
+        <div class="container cc-hero-inner">
+            <span class="cc-hero-badge"><i class="fas fa-mountain"></i> Passeios da Mantiqueira</span>
+            <h1>Torne-se um Guia</h1>
+            <p>Compartilhe sua paixão pela Serra da Mantiqueira. Crie experiências inesquecíveis e gere renda fazendo o que você ama.</p>
+            <div class="cc-hero-benefits">
+                <span class="cc-hero-benefit"><i class="fas fa-piggy-bank"></i> Receba 85% por reserva</span>
+                <span class="cc-hero-benefit"><i class="fas fa-calendar-alt"></i> Você controla a agenda</span>
+                <span class="cc-hero-benefit"><i class="fas fa-shield-alt"></i> Plataforma segura</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Step Progress ── -->
+    <div class="cc-steps-wrap">
+        <nav class="cc-steps" aria-label="Etapas do cadastro" id="ccStepsNav">
+            <div class="cc-step-item active" data-step="1">
+                <div class="cc-step-dot" aria-current="step">1</div>
+                <span class="cc-step-label">Pessoal</span>
+            </div>
+            <div class="cc-step-item" data-step="2">
+                <div class="cc-step-dot">2</div>
+                <span class="cc-step-label">Documentos</span>
+            </div>
+            <div class="cc-step-item" data-step="3">
+                <div class="cc-step-dot">3</div>
+                <span class="cc-step-label">Profissional</span>
+            </div>
+            <div class="cc-step-item" data-step="4">
+                <div class="cc-step-dot">4</div>
+                <span class="cc-step-label">Termos</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ── Multi-step Form ── -->
+    <main class="cc-form-section" id="main-content">
+        <div class="container">
+            <div class="cc-form-card">
+
+                <!-- Global error banner -->
+                <div id="ccGlobalError" role="alert" aria-live="assertive"
+                     style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:.875rem 1rem;margin-bottom:1.25rem;color:#b91c1c;font-size:.875rem;display:flex;align-items:center;gap:.625rem;">
+                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                    <span id="ccGlobalErrorMsg"></span>
+                </div>
+
+                <form id="ccForm" novalidate>
+
+                    <!-- ══ Step 1: Personal Info ══ -->
+                    <div class="cc-panel active" data-step="1" id="ccPanel1">
+                        <h2 class="cc-panel-title">Informações Pessoais</h2>
+                        <p class="cc-panel-subtitle">Verifique seus dados. Preenchemos com o que temos no seu perfil — ajuste se necessário.</p>
+
+                        <div class="cc-row">
+                            <div class="cc-field" style="grid-column:1/-1;">
+                                <label class="cc-label" for="ccFullname">Nome Completo <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccFullname" name="creatorFullname"
+                                       autocomplete="name" placeholder="Como aparece no documento" required>
+                                <span class="cc-error-msg" id="ccFullnameErr">Informe seu nome completo.</span>
+                            </div>
+                        </div>
+
+                        <div class="cc-row">
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccCpf">CPF <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccCpf" name="creatorCpf"
+                                       autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
+                                <span class="cc-error-msg" id="ccCpfErr">CPF inválido.</span>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccBirthdate">Data de Nascimento <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="date" id="ccBirthdate" name="creatorBirthdate"
+                                       autocomplete="bday" required>
+                                <span class="cc-error-msg" id="ccBirthdateErr">Informe sua data de nascimento.</span>
+                            </div>
+                        </div>
+
+                        <div class="cc-field">
+                            <label class="cc-label" for="ccPhone">Celular <span class="cc-required" aria-hidden="true">*</span></label>
+                            <input class="cc-input" type="tel" id="ccPhone" name="creatorPhone"
+                                   autocomplete="tel" placeholder="(00) 90000-0000" maxlength="15" required>
+                            <span class="cc-error-msg" id="ccPhoneErr">Informe um número com DDD.</span>
+                        </div>
+
+                        <div style="margin: 1.25rem 0 .625rem;">
+                            <p class="cc-label" style="margin-bottom:.5rem;">Endereço</p>
+                        </div>
+
+                        <div class="cc-field">
+                            <label class="cc-label" for="ccCep">CEP <span class="cc-required" aria-hidden="true">*</span></label>
+                            <div class="cc-cep-row">
+                                <input class="cc-input" type="text" id="ccCep" name="creatorCep"
+                                       autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
+                                <button type="button" class="cc-cep-btn" id="ccCepBtn" aria-label="Buscar CEP">
+                                    <i class="fas fa-search" aria-hidden="true"></i> Buscar
+                                </button>
+                            </div>
+                            <span class="cc-error-msg" id="ccCepErr">CEP inválido.</span>
+                        </div>
+
+                        <div class="cc-row cc-cep">
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccNumber">Número <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccNumber" name="creatorNumber"
+                                       autocomplete="address-line2" placeholder="Ex: 123" required>
+                                <span class="cc-error-msg" id="ccNumberErr">Informe o número.</span>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccStreet">Rua / Logradouro <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccStreet" name="creatorStreet"
+                                       autocomplete="address-line1" placeholder="Ex: Rua das Araucárias" required>
+                                <span class="cc-error-msg" id="ccStreetErr">Informe o logradouro.</span>
+                            </div>
+                        </div>
+
+                        <div class="cc-row cc-3">
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccNeighborhood">Bairro <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccNeighborhood" name="creatorNeighborhood"
+                                       autocomplete="address-level3" required>
+                                <span class="cc-error-msg" id="ccNeighborhoodErr">Informe o bairro.</span>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccState">UF <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccState" name="creatorState"
+                                       autocomplete="address-level1" maxlength="2" placeholder="SP" required>
+                                <span class="cc-error-msg" id="ccStateErr">Informe a UF.</span>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label" for="ccCity">Cidade <span class="cc-required" aria-hidden="true">*</span></label>
+                                <input class="cc-input" type="text" id="ccCity" name="creatorCity"
+                                       autocomplete="address-level2" required>
+                                <span class="cc-error-msg" id="ccCityErr">Informe a cidade.</span>
+                            </div>
+                        </div>
+
+                        <div class="cc-field">
+                            <label class="cc-label" for="ccComplement">Complemento</label>
+                            <input class="cc-input" type="text" id="ccComplement" name="creatorComplement"
+                                   autocomplete="address-line2" placeholder="Apto, bloco, casa... (opcional)">
+                        </div>
+
+                        <div class="cc-actions">
+                            <span></span>
+                            <button type="button" class="cc-btn cc-btn-primary" id="ccNext1">
+                                Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══ Step 2: Documents ══ -->
+                    <div class="cc-panel" data-step="2" id="ccPanel2">
+                        <h2 class="cc-panel-title">Envio de Documentos</h2>
+                        <p class="cc-panel-subtitle">Para garantir a segurança de todos, precisamos verificar sua identidade. As imagens precisam estar nítidas e legíveis.</p>
+
+                        <div class="cc-row">
+                            <div class="cc-field">
+                                <label class="cc-label">RG ou CNH — Frente</label>
+                                <label class="cc-upload-zone" id="zoneIdFront">
+                                    <img class="cc-upload-preview" id="previewIdFront" alt="Pré-visualização do documento frente">
+                                    <div class="cc-upload-icon"><i class="fas fa-id-card" aria-hidden="true"></i></div>
+                                    <span class="cc-upload-label">Clique ou arraste aqui</span>
+                                    <span class="cc-upload-hint">JPG, PNG ou PDF · máx. 5 MB</span>
+                                    <input type="file" id="docIdFront" name="docIdFront" accept="image/jpeg,image/png,application/pdf" aria-label="RG ou CNH frente">
+                                </label>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label">RG ou CNH — Verso</label>
+                                <label class="cc-upload-zone" id="zoneIdBack">
+                                    <img class="cc-upload-preview" id="previewIdBack" alt="Pré-visualização do documento verso">
+                                    <div class="cc-upload-icon"><i class="fas fa-id-card" aria-hidden="true"></i></div>
+                                    <span class="cc-upload-label">Clique ou arraste aqui</span>
+                                    <span class="cc-upload-hint">JPG, PNG ou PDF · máx. 5 MB</span>
+                                    <input type="file" id="docIdBack" name="docIdBack" accept="image/jpeg,image/png,application/pdf" aria-label="RG ou CNH verso">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="cc-row">
+                            <div class="cc-field">
+                                <label class="cc-label">Comprovante de Residência</label>
+                                <label class="cc-upload-zone" id="zoneProofAddress">
+                                    <img class="cc-upload-preview" id="previewProofAddress" alt="Pré-visualização do comprovante">
+                                    <div class="cc-upload-icon"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
+                                    <span class="cc-upload-label">Clique ou arraste aqui</span>
+                                    <span class="cc-upload-hint">Conta de água, luz, etc. · max. 3 meses</span>
+                                    <input type="file" id="docProofAddress" name="docProofAddress" accept="image/jpeg,image/png,application/pdf" aria-label="Comprovante de residência">
+                                </label>
+                            </div>
+                            <div class="cc-field">
+                                <label class="cc-label">Selfie com Documento</label>
+                                <label class="cc-upload-zone" id="zoneSelfie">
+                                    <img class="cc-upload-preview" id="previewSelfie" alt="Pré-visualização da selfie">
+                                    <div class="cc-upload-icon"><i class="fas fa-camera" aria-hidden="true"></i></div>
+                                    <span class="cc-upload-label">Clique ou arraste aqui</span>
+                                    <span class="cc-upload-hint">Rosto e documento visíveis · JPG ou PNG</span>
+                                    <input type="file" id="docSelfie" name="docSelfie" accept="image/jpeg,image/png" aria-label="Selfie com documento">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="cc-actions">
+                            <button type="button" class="cc-btn cc-btn-ghost" id="ccPrev2">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="button" class="cc-btn cc-btn-primary" id="ccNext2">
+                                Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══ Step 3: Professional ══ -->
+                    <div class="cc-panel" data-step="3" id="ccPanel3">
+                        <h2 class="cc-panel-title">Detalhes Profissionais</h2>
+                        <p class="cc-panel-subtitle">Conte sobre sua experiência e especialidades. Isso ajuda os viajantes a escolherem você.</p>
+
+                        <div class="cc-field">
+                            <label class="cc-label" for="ccExperience">Sua Experiência <span class="cc-required" aria-hidden="true">*</span></label>
+                            <textarea class="cc-textarea" id="ccExperience" name="creatorExperience"
+                                      rows="5" required
+                                      placeholder="Descreva sua paixão pela região, especialidades e o que os viajantes podem esperar de você..."></textarea>
+                            <span class="cc-hint">Mínimo 50 caracteres. Seja específico — isso é sua apresentação!</span>
+                            <span class="cc-error-msg" id="ccExperienceErr">Descreva sua experiência (mínimo 50 caracteres).</span>
+                        </div>
+
+                        <div class="cc-field">
+                            <label class="cc-label" for="ccCadastur">Número CADASTUR</label>
+                            <input class="cc-input" type="text" id="ccCadastur" name="creatorCadastur"
+                                   placeholder="Registro de Guia de Turismo (opcional)">
+                            <span class="cc-hint">Obrigatório apenas para guias de turismo credenciados pelo Ministério do Turismo.</span>
+                        </div>
+
+                        <div class="cc-field">
+                            <label class="cc-label">Certificações</label>
+                            <label class="cc-upload-zone" id="zoneCerts" style="min-height:80px;">
+                                <div class="cc-upload-icon" style="width:32px;height:32px;font-size:.8rem;">
+                                    <i class="fas fa-paperclip" aria-hidden="true"></i>
+                                </div>
+                                <span class="cc-upload-label">Primeiros Socorros, Idiomas, etc.</span>
+                                <span class="cc-upload-hint">Múltiplos arquivos · JPG, PNG ou PDF</span>
+                                <input type="file" id="docCertificates" name="docCertificates"
+                                       accept="image/jpeg,image/png,application/pdf" multiple
+                                       aria-label="Certificados (opcional)">
+                            </label>
+                            <div class="cc-file-list" id="ccFileList"></div>
+                        </div>
+
+                        <div class="cc-actions">
+                            <button type="button" class="cc-btn cc-btn-ghost" id="ccPrev3">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="button" class="cc-btn cc-btn-primary" id="ccNext3">
+                                Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ══ Step 4: Terms ══ -->
+                    <div class="cc-panel" data-step="4" id="ccPanel4">
+                        <h2 class="cc-panel-title">Termos e Condições</h2>
+                        <p class="cc-panel-subtitle">Leia com atenção antes de confirmar seu cadastro como guia.</p>
+
+                        <div class="cc-terms-box" role="document" aria-label="Termos e condições">
+                            <h4>Responsabilidades do Guia</h4>
+                            <ul>
+                                <li>Garantir a segurança e bem-estar de todos os participantes durante os passeios.</li>
+                                <li>Fornecer descrições precisas e atualizadas dos passeios — dificuldade, duração, itens inclusos, requisitos e política de cancelamento.</li>
+                                <li>Possuir todas as licenças, alvarás, seguros e qualificações necessárias.</li>
+                                <li>Manter conduta profissional, ética e respeitosa com todos os usuários.</li>
+                                <li>Comunicar prontamente qualquer alteração ou cancelamento aos participantes.</li>
+                            </ul>
+                            <h4>Comissão e Pagamentos</h4>
+                            <p>A plataforma retém <strong>15%</strong> de comissão sobre cada reserva confirmada. O repasse de 85% é realizado em até <strong>7 dias úteis</strong> após a data do passeio.</p>
+                            <h4>Cancelamentos</h4>
+                            <p>Cada passeio deve ter uma política de cancelamento definida (Flexível, Moderada ou Rigorosa). A plataforma seguirá a política escolhida por você.</p>
+                            <h4>Conteúdo e Propriedade Intelectual</h4>
+                            <p>Você autoriza a Passeios da Mantiqueira a usar textos, fotos e vídeos fornecidos para divulgar seus passeios na plataforma e em materiais de marketing.</p>
+                            <p><em>Estes termos podem ser atualizados. É sua responsabilidade revisá-los periodicamente.</em></p>
+                        </div>
+
+                        <div class="cc-agree-row" id="ccAgreeRow" role="checkbox" aria-checked="false" tabindex="0">
+                            <div class="cc-agree-checkbox" aria-hidden="true">
+                                <i class="fas fa-check" aria-hidden="true"></i>
+                            </div>
+                            <span class="cc-agree-text">
+                                Li e concordo integralmente com os Termos e Condições para Guias da plataforma Passeios da Mantiqueira.
+                            </span>
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" tabindex="-1">
+                        </div>
+                        <span class="cc-error-msg" id="ccAgreeErr" style="margin-top:.5rem;">Você precisa aceitar os termos para continuar.</span>
+
+                        <div class="cc-actions">
+                            <button type="button" class="cc-btn cc-btn-ghost" id="ccPrev4">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="submit" class="cc-btn cc-btn-primary" id="ccSubmitBtn">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i> Enviar Cadastro
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── Success Screen ── -->
+    <div class="cc-success" id="ccSuccess" aria-live="assertive" role="status">
+        <div class="cc-success-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+        <h2>Bem-vindo ao time!</h2>
+        <p>Seu cadastro foi recebido. Agora você pode criar e gerenciar passeios pelo Painel do Guia.</p>
+        <a href="guia-painel/dashboard.html" class="cc-btn cc-btn-primary">
+            <i class="fas fa-tachometer-alt" aria-hidden="true"></i> Ir para o Painel
+        </a>
+    </div>
+
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/pages/creator-form.js"></script>
+</body>
+</html>

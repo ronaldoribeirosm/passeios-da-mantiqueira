@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco — Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+    <link rel="stylesheet" href="assets/css/contato.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main id="main-content">
+
+        <!-- ====== HERO ====== -->
+        <section class="ct-hero" aria-label="Contato — Cabeçalho">
+            <div class="ct-hero-bg"
+                 style="background-image: url('assets/images/BannerPasseiosDaMantiqueira.jpg');">
+            </div>
+            <div class="ct-hero-overlay" aria-hidden="true"></div>
+            <div class="ct-hero-content">
+                <span class="ct-hero-eyebrow">Suporte &amp; Contato</span>
+                <h1 class="ct-hero-title">Fale Com a Gente</h1>
+                <p class="ct-hero-sub">Tem uma dúvida, sugestão ou precisa de ajuda? Estamos aqui para você.</p>
+            </div>
+        </section>
+
+        <!-- ====== MAIN ====== -->
+        <section class="ct-main">
+            <div class="container">
+                <div class="ct-grid">
+
+                    <!-- ── FORM ── -->
+                    <div class="ct-form-card animate-on-scroll" data-animation="fadeInUp">
+                        <div class="ct-form-header">
+                            <span class="ct-label">Formulário de Contato</span>
+                            <h2>Envie sua Mensagem</h2>
+                            <p>Nossa equipe responderá em até 24 horas úteis.</p>
+                        </div>
+
+                        <form id="ctForm" novalidate>
+
+                            <!-- Nome + Email -->
+                            <div class="ct-row">
+                                <div class="ct-field">
+                                    <label class="ct-label-text" for="ct-nome">
+                                        Nome Completo
+                                        <span class="ct-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="ct-nome"
+                                        name="nome"
+                                        class="ct-input"
+                                        placeholder="Seu nome"
+                                        autocomplete="name"
+                                        required
+                                        minlength="2"
+                                        aria-required="true"
+                                        aria-describedby="ct-nome-err"
+                                    >
+                                    <span class="ct-field-error" id="ct-nome-err" role="alert">
+                                        <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                                        <span class="ct-err-msg"></span>
+                                    </span>
+                                </div>
+
+                                <div class="ct-field">
+                                    <label class="ct-label-text" for="ct-email">
+                                        E-mail
+                                        <span class="ct-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="ct-email"
+                                        name="email"
+                                        class="ct-input"
+                                        placeholder="email@exemplo.com"
+                                        autocomplete="email"
+                                        required
+                                        aria-required="true"
+                                        aria-describedby="ct-email-err"
+                                    >
+                                    <span class="ct-field-error" id="ct-email-err" role="alert">
+                                        <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                                        <span class="ct-err-msg"></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Assunto -->
+                            <div class="ct-field">
+                                <label class="ct-label-text" for="ct-assunto">
+                                    Assunto
+                                    <span class="ct-required" aria-hidden="true">*</span>
+                                </label>
+                                <div class="ct-select-wrap">
+                                    <select
+                                        id="ct-assunto"
+                                        name="assunto"
+                                        class="ct-select"
+                                        required
+                                        aria-required="true"
+                                        aria-describedby="ct-assunto-err"
+                                    >
+                                        <option value="" disabled selected>Selecione um assunto...</option>
+                                        <option value="duvida_geral">Dúvida Geral</option>
+                                        <option value="problema_reserva">Problema com Reserva</option>
+                                        <option value="sugestao">Sugestão</option>
+                                        <option value="parcerias">Parcerias</option>
+                                        <option value="suporte_tecnico">Suporte Técnico</option>
+                                        <option value="outro">Outro</option>
+                                    </select>
+                                </div>
+                                <span class="ct-field-error" id="ct-assunto-err" role="alert">
+                                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                                    <span class="ct-err-msg"></span>
+                                </span>
+                            </div>
+
+                            <!-- Mensagem -->
+                            <div class="ct-field">
+                                <label class="ct-label-text" for="ct-mensagem">
+                                    Sua Mensagem
+                                    <span class="ct-required" aria-hidden="true">*</span>
+                                </label>
+                                <textarea
+                                    id="ct-mensagem"
+                                    name="mensagem"
+                                    class="ct-textarea"
+                                    placeholder="Descreva sua dúvida ou solicitação em detalhes..."
+                                    required
+                                    minlength="20"
+                                    aria-required="true"
+                                    aria-describedby="ct-mensagem-err"
+                                ></textarea>
+                                <span class="ct-field-error" id="ct-mensagem-err" role="alert">
+                                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                                    <span class="ct-err-msg"></span>
+                                </span>
+                            </div>
+
+                            <!-- Privacidade -->
+                            <div class="ct-checkbox-wrap">
+                                <input
+                                    type="checkbox"
+                                    id="ct-privacidade"
+                                    name="privacidade"
+                                    class="ct-checkbox-input"
+                                    required
+                                    aria-required="true"
+                                >
+                                <label class="ct-checkbox-label" for="ct-privacidade">
+                                    Concordo com a <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>
+                                    e autorizo o uso dos meus dados para responder esta solicitação.
+                                </label>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" id="ctSubmitBtn" class="ct-submit-btn">
+                                <i class="fas fa-circle-notch btn-spinner" aria-hidden="true"></i>
+                                <i class="fas fa-paper-plane btn-icon" aria-hidden="true"></i>
+                                <span class="btn-text">Enviar Mensagem</span>
+                                <span class="btn-success">
+                                    <i class="fas fa-check" aria-hidden="true"></i> Mensagem Enviada!
+                                </span>
+                            </button>
+
+                            <!-- Alert -->
+                            <div class="ct-form-alert" id="ctFormAlert" role="alert" aria-live="polite">
+                                <i class="fas fa-circle-check" aria-hidden="true"></i>
+                                <span id="ctAlertMsg"></span>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- ── INFO SIDEBAR ── -->
+                    <aside class="ct-info-stack animate-on-scroll" data-animation="fadeInUp" data-delay="0.1s"
+                           aria-label="Outras formas de contato">
+
+                        <!-- WhatsApp -->
+                        <div class="ct-whatsapp-card">
+                            <div class="ct-wa-icon" aria-hidden="true">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <h3>Prefere o WhatsApp?</h3>
+                            <p>Respostas mais rápidas pelo nosso canal direto.<br>Seg–Sex, das 9h às 18h.</p>
+                            <a
+                                href="https://wa.me/5512996711961?text=Ol%C3%A1%2C+gostaria+de+tirar+uma+d%C3%BAvida+sobre+os+Passeios+da+Mantiqueira."
+                                class="ct-wa-btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Falar no WhatsApp — abre nova aba"
+                            >
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                Chamar no WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Outros canais -->
+                        <div class="ct-info-card">
+                            <h4>Outros Canais</h4>
+                            <div class="ct-info-item">
+                                <div class="ct-info-icon" aria-hidden="true">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="ct-info-text">
+                                    <strong>E-mail</strong>
+                                    <span>contato@passeiosdamantiqueira.com</span>
+                                    <small>Resposta em até 24h úteis</small>
+                                </div>
+                            </div>
+                            <div class="ct-info-item">
+                                <div class="ct-info-icon" aria-hidden="true">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="ct-info-text">
+                                    <strong>Endereço</strong>
+                                    <span>Av. Dr. Januário Miraglia, 1000</span>
+                                    <span>Campos do Jordão, SP — 12460-000</span>
+                                    <small>Visitas apenas com agendamento prévio</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horários -->
+                        <div class="ct-info-card">
+                            <h4>Horários de Atendimento</h4>
+                            <div class="ct-hours-row">
+                                <span class="ct-hours-day">Segunda — Sexta</span>
+                                <span class="ct-hours-time">9h — 18h</span>
+                            </div>
+                            <div class="ct-hours-row">
+                                <span class="ct-hours-day">Sábado</span>
+                                <span class="ct-hours-time">9h — 13h</span>
+                            </div>
+                            <div class="ct-hours-row">
+                                <span class="ct-hours-day">Domingo</span>
+                                <span class="ct-hours-closed">Fechado</span>
+                            </div>
+                        </div>
+
+                        <!-- FAQ link -->
+                        <a href="ajuda.html" class="ct-faq-card" aria-label="Acessar Central de Ajuda">
+                            <div class="ct-faq-icon" aria-hidden="true">
+                                <i class="fas fa-circle-question"></i>
+                            </div>
+                            <div class="ct-faq-text">
+                                <strong>Central de Ajuda (FAQ)</strong>
+                                <span>Muitas dúvidas já estão respondidas aqui.</span>
+                            </div>
+                        </a>
+
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>Sobre Nós</h3>
+                    <p>Passeios da Mantiqueira é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pesquisa.html">Passeios</a></li>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Av. Dr. Januário Miraglia, 1000</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/core/main.js"></script>
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/pages/contato.js"></script>
+</body>
+</html>

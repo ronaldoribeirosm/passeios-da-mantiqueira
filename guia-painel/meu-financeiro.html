@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Financeiro - Painel do Guia - Passeios da Serra</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animation.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel-v2.css">
+    </head>
+<body class="guide-panel-body">
+    <!-- Overlay da sidebar -->
+    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
+
+    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
+        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="guide-sidebar-profile-block">
+            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
+            <span class="guide-sidebar-name">Guia</span>
+            <span class="guide-sidebar-badge">Guia Verificado</span>
+        </div>
+        <ul class="guide-sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
+            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
+            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
+            <li><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
+            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
+            <li class="active"><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
+            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
+            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
+            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
+        </ul>
+        <div class="guide-sidebar-footer">
+            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
+            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </div>
+    </nav>
+
+    <header class="guide-panel-header">
+        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="guide-header-title">
+            Meu Financeiro
+        </div>
+        <div class="guide-header-actions">
+             <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens"><i class="fas fa-comments"></i><span class="notification-badge">2</span></a>
+            </div>
+    </header>
+
+    <main class="admin-main guide-main-content" id="guideMainContent">
+        <div class="container-fluid">
+            <div class="admin-page-header">
+                <h1>Visão Geral Financeira</h1>
+                <p class="text-muted">Acompanhe seus ganhos, repasses e gerencie suas informações de pagamento.</p>
+            </div>
+
+            <div class="admin-kpi-grid guide-kpi-grid financial-kpi-grid">
+                 <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Saldo a Receber</h3>
+                        <div class="kpi-value" id="kpiSaldoReceber">R$ 0,00</div>
+                        <p class="kpi-subtext">Disponível para o próximo repasse</p>
+                    </div>
+                    <div class="kpi-icon" style="background-color: rgba(var(--admin-success-rgb), 0.1); color: var(--admin-success);"><i class="fas fa-hand-holding-usd"></i></div>
+                </div>
+                <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Total Recebido (Mês Atual)</h3>
+                        <div class="kpi-value" id="kpiTotalMes">R$ 0,00</div>
+                         <p class="kpi-subtext" id="kpiMesReferencia">Junho/2025</p>
+                    </div>
+                     <div class="kpi-icon" style="background-color: rgba(var(--admin-info-rgb),0.1); color: var(--admin-info);"><i class="fas fa-chart-line"></i></div>
+                </div>
+                <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Total Recebido (Ano)</h3>
+                        <div class="kpi-value" id="kpiTotalAno">R$ 0,00</div>
+                        <p class="kpi-subtext" id="kpiAnoReferencia">2025</p>
+                    </div>
+                    <div class="kpi-icon" style="background-color: rgba(var(--guide-primary-rgb),0.1); color: var(--guide-primary);"><i class="fas fa-piggy-bank"></i></div>
+                </div>
+                 <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Próximo Repasse Estimado</h3>
+                        <div class="kpi-value" id="kpiProximoRepasseData">--/--/----</div>
+                        <p class="kpi-subtext" id="kpiProximoRepasseValor">Valor: R$ 0,00</p>
+                    </div>
+                     <div class="kpi-icon" style="background-color: rgba(var(--admin-warning-rgb),0.1); color: var(--admin-warning);"><i class="fas fa-calendar-alt"></i></div>
+                </div>
+            </div>
+
+            <div class="guide-financial-config-bar">
+                <div class="payment-info-summary card-style">
+                    <h4>Suas Informações de Pagamento</h4>
+                    <p id="guideBankInfoSummary">Banco: XXX, Ag: 0000, C/C: 00000-0</p>
+                    <a href="editar-perfil-guia.html#dados-bancarios" class="btn btn-sm btn-outline"><i class="fas fa-edit"></i> Alterar Dados Bancários</a>
+                </div>
+                <div class="financial-filters">
+                    <div class="filter-group">
+                        <label for="filterFinancialStatus">Status:</label>
+                        <select id="filterFinancialStatus" class="form-control">
+                            <option value="all">Todos</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="agendado">Agendado</option>
+                            <option value="pago">Pago</option>
+                            <option value="falhou">Falhou</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="exportFinancialReport"><i class="fas fa-file-invoice-dollar"></i> Gerar Extrato</button>
+                </div>
+            </div>
+
+
+            <div class="admin-table-card guide-table-card">
+                <div class="table-header">
+                    <h3 id="financialTableTitle">Histórico de Repasses</h3>
+                    <div class="table-actions">
+                        <span id="financialTransactionsCount">0 transações encontradas</span>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table guide-financial-table">
+                        <thead>
+                            <tr>
+                                <th>Data do Repasse</th>
+                                <th>Período Referente</th>
+                                <th>Valor Líquido</th>
+                                <th>Status</th>
+                                <th>Detalhes/Comprovante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financialTableBody">
+                            </tbody>
+                    </table>
+                </div>
+                 <div id="emptyFinancialStateTable" class="empty-state" style="display:none; padding: var(--space-xl); border-top: 1px solid var(--admin-gray);">
+                     <div class="empty-state-icon"><i class="fas fa-file-invoice-dollar" style="font-size: 3rem;"></i></div>
+                     <h2 class="empty-state-title">Nenhum repasse encontrado</h2>
+                     <p class="empty-state-text">Seu histórico de repasses aparecerá aqui assim que forem processados.</p>
+                </div>
+                <div class="table-pagination guide-financial-pagination" style="display:none;">
+                    </div>
+            </div>
+        </div> </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="../assets/js/core/auth.js"></script>
+    <script src="../assets/js/core/passeios.js"></script> 
+    <script src="js/guia-painel.js"></script>
+    <script src="js/guia-meu-financeiro.js"></script> </body>
+</html>

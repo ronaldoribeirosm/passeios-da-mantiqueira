@@ -1,0 +1,432 @@
+/* guia-painel/css/guia-check-in.css */
+
+/* ===== CARD PRINCIPAL DE CHECK-IN ===== */
+.checkin-card {
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-xl) var(--space-xl);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+}
+
+.checkin-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--medium-green), var(--dark-green));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-md);
+}
+.checkin-icon i {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.checkin-card h2 {
+    font-size: 1.4rem;
+    color: var(--dark-green);
+    margin-bottom: var(--space-xs);
+}
+
+.checkin-hint {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* ===== FORMULÁRIO DE CÓDIGO ===== */
+.checkin-form {
+    margin-top: var(--space-md);
+}
+
+.checkin-input-group {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: stretch;
+}
+
+.checkin-code-input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--border-radius-sm);
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: 'Courier New', monospace;
+}
+.checkin-code-input:focus {
+    border-color: var(--medium-green);
+}
+
+.btn-verify {
+    padding: 14px 24px;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.checkin-form-error {
+    color: #c62828;
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-sm) var(--space-md);
+    margin-top: var(--space-sm);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* ===== CARD DE RESULTADO ===== */
+.checkin-result-card {
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    max-width: 700px;
+    margin: 0 auto var(--space-xl);
+    overflow: hidden;
+}
+
+.checkin-result-header {
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 600;
+    font-size: 1rem;
+}
+.checkin-result-header.status-ok {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+.checkin-result-header.status-warning {
+    background: #fff8e1;
+    color: #f57f17;
+}
+.checkin-result-header.status-danger {
+    background: #ffebee;
+    color: #c62828;
+}
+.checkin-result-header.status-info {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.checkin-result-body {
+    padding: var(--space-lg);
+}
+
+.checkin-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 500px) {
+    .checkin-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.checkin-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.checkin-detail-label {
+    font-size: 0.78rem;
+    color: var(--medium-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+.checkin-detail-label i {
+    margin-right: 4px;
+    color: var(--medium-green);
+}
+
+.checkin-detail-value {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.checkin-code-badge {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    width: fit-content;
+}
+
+/* ===== BOTÕES DE AÇÃO ===== */
+.checkin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--light-gray);
+}
+
+.btn-checkin-confirm {
+    background: var(--dark-green);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.btn-checkin-confirm:hover {
+    background: var(--medium-green);
+    transform: translateY(-1px);
+}
+.btn-checkin-confirm:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-nao-compareceu {
+    background: transparent;
+    color: #e53935;
+    border: 1px solid #e53935;
+    padding: 12px 20px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.btn-nao-compareceu:hover {
+    background: #e53935;
+    color: var(--white);
+}
+
+/* ===== LISTA DE RESERVAS DE HOJE ===== */
+.checkin-today-section {
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.checkin-today-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.checkin-today-header h2 {
+    font-size: 1.15rem;
+    color: var(--dark-green);
+    margin: 0;
+}
+.checkin-today-header h2 i {
+    margin-right: var(--space-xs);
+}
+
+/* Tabela de reservas de hoje */
+.reservas-hoje-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.reservas-hoje-table th {
+    text-align: left;
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--medium-gray);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.reservas-hoje-table td {
+    padding: var(--space-sm) var(--space-sm);
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.reservas-hoje-table tr:last-child td {
+    border-bottom: none;
+}
+
+.reservas-hoje-table tr:hover td {
+    background: #fafafa;
+}
+
+.btn-usar-codigo {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+/* Status badges (reutiliza as do perfil-features.css) */
+.status-hoje-confirmada  { background: #e8f5e9; color: #2e7d32; }
+.status-hoje-concluida   { background: #e3f2fd; color: #1565c0; }
+.status-hoje-cancelada   { background: #ffebee; color: #c62828; }
+.status-hoje-pendente    { background: #fff8e1; color: #f57f17; }
+.status-hoje-nao_compareceu { background: #fce4ec; color: #880e4f; }
+
+.status-badge-hoje {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.loading-placeholder {
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--medium-gray);
+    font-size: 0.95rem;
+}
+
+.empty-hoje {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--medium-gray);
+}
+.empty-hoje i {
+    font-size: 2.5rem;
+    color: var(--light-gray);
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+}
+
+.modal-box {
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.modal-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--light-gray);
+}
+.modal-box-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--medium-gray);
+    line-height: 1;
+    padding: 0 4px;
+}
+.modal-close-btn:hover { color: var(--text-dark); }
+
+.modal-box-body {
+    padding: var(--space-lg);
+}
+.modal-box-body p {
+    margin-bottom: var(--space-sm);
+    font-size: 0.95rem;
+}
+
+.alert-warning-box {
+    background: #fff8e1;
+    border: 1px solid #fbc02d;
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-sm) var(--space-md);
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: #5d4037;
+    margin: var(--space-sm) 0;
+}
+.alert-warning-box i {
+    color: #f57f17;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.modal-box-footer {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: flex-end;
+    padding: var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--light-gray);
+}
+
+.btn-danger {
+    background: #e53935;
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease;
+}
+.btn-danger:hover { background: #c62828; }
+.btn-danger:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ===== ANIMAÇÃO SUCCESS ===== */
+@keyframes checkmarkPop {
+    0%   { transform: scale(0.5); opacity: 0; }
+    70%  { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.checkin-success-icon {
+    animation: checkmarkPop 0.4s ease forwards;
+}

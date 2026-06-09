@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Calendário - Painel do Guia - Passeios da Serra</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animation.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel-v2.css">
+    </head>
+<body class="guide-panel-body">
+    <!-- Overlay da sidebar -->
+    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
+
+    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
+        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="guide-sidebar-profile-block">
+            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
+            <span class="guide-sidebar-name">Guia</span>
+            <span class="guide-sidebar-badge">Guia Verificado</span>
+        </div>
+        <ul class="guide-sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
+            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
+            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
+            <li><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
+            <li class="active"><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
+            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
+            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
+            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
+            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
+        </ul>
+        <div class="guide-sidebar-footer">
+            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
+            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </div>
+    </nav>
+
+    <header class="guide-panel-header">
+        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="guide-header-title">
+            Meu Calendário de Disponibilidade
+        </div>
+        <div class="guide-header-actions">
+             <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens"><i class="fas fa-comments"></i><span class="notification-badge">2</span></a>
+            </div>
+    </header>
+
+    <main class="admin-main guide-main-content" id="guideMainContent">
+        <div class="container-fluid">
+            <div class="admin-page-header">
+                <h1>Meu Calendário</h1>
+                <p class="text-muted">Visualize seus passeios agendados e gerencie sua disponibilidade.</p>
+            </div>
+
+            <div class="calendar-controls-bar">
+                <div class="calendar-nav">
+                    <button id="prevMonthBtn" class="btn btn-outline btn-sm"><i class="fas fa-chevron-left"></i> Mês Anterior</button>
+                    <h2 id="currentMonthYearDisplay" class="current-month-year">Junho 2025</h2>
+                    <button id="nextMonthBtn" class="btn btn-outline btn-sm">Próximo Mês <i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-actions">
+                    <button id="blockDateBtn" class="btn btn-secondary"><i class="fas fa-ban"></i> Bloquear Data/Período</button>
+                    <button id="viewTodayBtn" class="btn btn-primary"><i class="fas fa-calendar-day"></i> Ver Hoje</button>
+                </div>
+            </div>
+            
+            <div class="guide-calendar-layout">
+                <div class="guide-calendar-wrapper card-style">
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="calendar-legend">
+                        <span class="legend-item"><span class="legend-color booked-tour"></span> Passeio Agendado</span>
+                        <span class="legend-item"><span class="legend-color blocked-date"></span> Data Bloqueada</span>
+                        <span class="legend-item"><span class="legend-color multiple-events"></span> Múltiplos Eventos</span>
+                    </div>
+                </div>
+
+                <aside class="calendar-side-list card-style">
+                    <h4><i class="fas fa-list-ul"></i> Próximos Passeios</h4>
+                    <div id="calendarSideList">
+                        <div style="text-align:center;padding:1.5rem;color:#888;"><i class="fas fa-spinner fa-spin"></i></div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Modal: detalhes do dia -->
+            <div class="calendar-modal-overlay" id="calendarDayModal" style="display:none;">
+                <div class="calendar-modal-box">
+                    <div class="calendar-modal-header">
+                        <h3 id="modalDayTitle">Detalhes do Dia</h3>
+                        <button class="close-modal-btn modal-close-x">&times;</button>
+                    </div>
+                    <div id="modalDayEvents"></div>
+                </div>
+            </div>
+
+            <!-- Modal: bloquear período -->
+            <div class="calendar-modal-overlay" id="blockDateModal" style="display:none;">
+                <div class="calendar-modal-box">
+                    <div class="calendar-modal-header">
+                        <h3><i class="fas fa-ban" style="color:#e53935;"></i> Bloquear Período</h3>
+                        <button class="close-modal-btn modal-close-x">&times;</button>
+                    </div>
+                    <div style="padding:1rem 1.5rem 1.5rem;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="blockDateStart">Data Início*</label>
+                                <input type="date" id="blockDateStart" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="blockDateEnd">Data Fim*</label>
+                                <input type="date" id="blockDateEnd" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="blockDateTipo">Tipo de Bloqueio</label>
+                            <select id="blockDateTipo" class="form-control">
+                                <option value="dia_inteiro">Dia Inteiro</option>
+                                <option value="periodo">Período Específico</option>
+                                <option value="ferias">Férias</option>
+                                <option value="manutencao">Manutenção</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="blockDateMotivo">Motivo (opcional)</label>
+                            <input type="text" id="blockDateMotivo" class="form-control" placeholder="Ex: Férias, Evento pessoal...">
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-outline close-modal-btn">Cancelar</button>
+                            <button class="btn btn-danger" id="btnSalvarBloqueio"><i class="fas fa-lock"></i> Bloquear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> </main>
+
+    <script src="../assets/js/core/auth.js"></script>
+    <script src="../assets/js/core/passeios.js"></script>
+    <script src="js/guia-painel.js"></script>
+    <script src="js/guia-calendario.js"></script> </body>
+</html>

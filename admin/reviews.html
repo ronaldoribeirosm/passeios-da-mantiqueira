@@ -1,0 +1,1150 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliações | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --gold-lt:   rgba(196,154,108,.15);
+      --cream:     #FAF8F5;
+      --sand:      #F0EBE3;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --info:      #2563EB;
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.10);
+      --shadow-lg: 0 8px 32px rgba(27,67,50,.14);
+      --ease:      cubic-bezier(0.23,1,0.32,1);
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* ── SIDEBAR ─────────────────────────────────── */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w); background: var(--forest);
+      display: flex; flex-direction: column;
+      z-index: 100; transition: transform .32s var(--ease);
+    }
+    .sidebar__brand {
+      display: flex; align-items: center; gap: .65rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .sidebar__brand-icon {
+      width: 38px; height: 38px; background: rgba(255,255,255,.12);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; color: var(--sage); font-size: 1rem;
+    }
+    .sidebar__brand-text { font-size: .9rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .sidebar__brand-sub  { font-size: .68rem; color: rgba(255,255,255,.5); }
+    .sidebar__nav { flex: 1; overflow-y: auto; padding: 1rem 0; }
+    .nav-section-label {
+      font-size: .64rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(255,255,255,.3);
+      padding: .85rem 1.5rem .3rem;
+    }
+    .nav-item a {
+      display: flex; align-items: center; gap: .85rem;
+      padding: .62rem 1.5rem; font-size: .85rem; font-weight: 500;
+      color: rgba(255,255,255,.65); text-decoration: none;
+      transition: color .18s, background .18s;
+      border-left: 3px solid transparent;
+    }
+    .nav-item a:hover, .nav-item.active a {
+      color: #fff; background: rgba(255,255,255,.06);
+      border-left-color: var(--sage);
+    }
+    .nav-item.active a { color: var(--sage); }
+    .nav-item a i { width: 18px; text-align: center; font-size: .9rem; }
+    .nav-badge {
+      margin-left: auto; background: var(--gold); color: var(--forest);
+      font-size: .62rem; font-weight: 700; padding: .15rem .5rem;
+      border-radius: 10px; min-width: 20px; text-align: center;
+    }
+    .sidebar__footer { padding: 1rem 1.5rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sidebar__user {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .5rem; border-radius: 10px; cursor: pointer;
+      transition: background .18s;
+    }
+    .sidebar__user:hover { background: rgba(255,255,255,.06); }
+    .sidebar__user-avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: .9rem; font-weight: 700; flex-shrink: 0;
+    }
+    .sidebar__user-name { font-size: .82rem; font-weight: 600; color: #fff; }
+    .sidebar__user-role { font-size: .68rem; color: rgba(255,255,255,.45); }
+    .sidebar__logout {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .76rem; color: rgba(255,255,255,.4);
+      background: none; border: none; cursor: pointer;
+      padding: .4rem .5rem; margin-top: .4rem; width: 100%;
+      border-radius: 6px; transition: color .18s, background .18s;
+    }
+    .sidebar__logout:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+    /* ── HEADER ──────────────────────────────────── */
+    .header {
+      position: fixed; top: 0; left: var(--sidebar-w); right: 0;
+      height: var(--header-h); background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; z-index: 90; box-shadow: var(--shadow-sm);
+      transition: left .32s var(--ease);
+    }
+    .header__left { display: flex; align-items: center; gap: 1rem; }
+    .header__menu-btn {
+      display: none; background: none; border: none;
+      color: var(--muted); font-size: 1.1rem; cursor: pointer;
+      padding: .4rem; border-radius: 6px; transition: color .18s, background .18s;
+    }
+    .header__menu-btn:hover { color: var(--text); background: var(--sand); }
+    .header__title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .header__right { display: flex; align-items: center; gap: 1rem; }
+    .header__date  { font-size: .78rem; color: var(--muted); }
+    .header__site-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .8rem; font-weight: 600; color: var(--primary);
+      text-decoration: none; padding: .4rem .85rem;
+      border: 1.5px solid var(--primary); border-radius: 20px;
+      transition: background .18s, color .18s;
+    }
+    .header__site-link:hover { background: var(--primary); color: #fff; }
+
+    /* ── MAIN ────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w); margin-top: var(--header-h);
+      padding: 2rem; min-height: calc(100vh - var(--header-h));
+      transition: margin-left .32s var(--ease);
+    }
+    .page-header { margin-bottom: 1.75rem; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--text); }
+    .page-header p  { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── KPI GRID ────────────────────────────────── */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem; margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: var(--white); border-radius: 16px; padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 1rem;
+      transition: transform .25s var(--ease), box-shadow .25s;
+      animation: cardIn .35s var(--ease) both;
+    }
+    .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .kpi-card:nth-child(1) { animation-delay: 0ms; }
+    .kpi-card:nth-child(2) { animation-delay: 50ms; }
+    .kpi-card:nth-child(3) { animation-delay: 100ms; }
+    .kpi-card:nth-child(4) { animation-delay: 150ms; }
+    .kpi-card:nth-child(5) { animation-delay: 200ms; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kpi-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .kpi-icon--gold   { background: var(--gold-lt); color: var(--gold); }
+    .kpi-icon--orange { background: rgba(217,119,6,.12); color: var(--warning); }
+    .kpi-icon--green  { background: var(--sage-lt); color: var(--primary); }
+    .kpi-icon--red    { background: rgba(220,38,38,.1); color: var(--danger); }
+    .kpi-icon--blue   { background: rgba(37,99,235,.1); color: var(--info); }
+    .kpi-label { font-size: .75rem; color: var(--muted); font-weight: 500; margin-bottom: .25rem; }
+    .kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
+    .kpi-sub   { font-size: .72rem; color: var(--muted); margin-top: .35rem; }
+
+    /* ── STARS DISTRIBUTION ──────────────────────── */
+    .stars-dist-card {
+      background: var(--white); border-radius: 16px;
+      padding: 1.5rem; box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+      animation: cardIn .35s var(--ease) .22s both;
+    }
+    .stars-dist-title {
+      font-size: .88rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1.1rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .stars-dist-title i { color: var(--gold); }
+    .stars-dist-row {
+      display: flex; align-items: center; gap: .75rem; margin-bottom: .55rem;
+    }
+    .stars-dist-label {
+      display: flex; align-items: center; gap: .25rem;
+      font-size: .78rem; font-weight: 600; color: var(--text-mid);
+      min-width: 52px; flex-shrink: 0;
+    }
+    .stars-dist-bar {
+      flex: 1; height: 8px; background: var(--sand);
+      border-radius: 4px; overflow: hidden;
+    }
+    .stars-dist-fill {
+      height: 100%; border-radius: 4px; background: var(--gold);
+      transition: width .6s var(--ease);
+    }
+    .stars-dist-fill.s5 { background: #2D6A4F; }
+    .stars-dist-fill.s4 { background: #52B788; }
+    .stars-dist-fill.s3 { background: var(--gold); }
+    .stars-dist-fill.s2 { background: #D97706; }
+    .stars-dist-fill.s1 { background: #DC2626; }
+    .stars-dist-count {
+      font-size: .72rem; color: var(--muted);
+      min-width: 30px; text-align: right; flex-shrink: 0;
+    }
+
+    /* ── FILTER BAR ──────────────────────────────── */
+    .filter-bar {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.25rem; flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex; gap: .25rem;
+      background: var(--sand); border-radius: 10px; padding: 3px;
+    }
+    .filter-tab {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .5rem 1rem; border-radius: 8px;
+      font-size: .8rem; font-weight: 600; color: var(--muted);
+      background: none; border: none; cursor: pointer;
+      transition: color .18s, background .18s, transform .15s var(--ease);
+      white-space: nowrap;
+    }
+    .filter-tab:hover  { color: var(--text); }
+    .filter-tab.active { background: var(--white); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .filter-tab:active { transform: scale(0.97); }
+    .tab-count {
+      background: var(--sage-lt); color: var(--primary);
+      font-size: .65rem; font-weight: 700;
+      padding: .1rem .45rem; border-radius: 10px;
+      min-width: 18px; text-align: center;
+    }
+    .filter-spacer { flex: 1; }
+    .filter-limit { display: flex; align-items: center; gap: .5rem; font-size: .78rem; color: var(--muted); }
+    .filter-limit select {
+      padding: .4rem .7rem; border: 1.5px solid var(--border);
+      border-radius: 8px; font-family: inherit; font-size: .78rem;
+      color: var(--text); background: var(--white); cursor: pointer; outline: none;
+      transition: border-color .18s;
+    }
+    .filter-limit select:focus { border-color: var(--primary); }
+
+    /* ── TABLE CARD ──────────────────────────────── */
+    .table-card { background: var(--white); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .table-card__header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+    }
+    .table-card__title {
+      font-size: .9rem; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .table-card__title i { color: var(--primary); }
+    .table-card__count { font-size: .78rem; color: var(--muted); font-weight: 400; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: .7rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; color: var(--muted);
+      padding: .75rem 1rem; text-align: left;
+      background: var(--cream); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: .9rem 1rem; font-size: .84rem; color: var(--text-mid);
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(82,183,136,.025); }
+    tr.removing { animation: rowOut .25s var(--ease) forwards; }
+    @keyframes rowOut { to { opacity: 0; transform: translateX(30px); } }
+
+    /* ── STARS ───────────────────────────────────── */
+    .stars-display { display: flex; gap: 2px; line-height: 1; }
+    .star-icon { font-size: .9rem; }
+    .star-icon.filled { color: var(--gold); }
+    .star-icon.empty  { color: var(--border); }
+
+    /* ── REVIEW CELL ─────────────────────────────── */
+    .review-cell { max-width: 340px; }
+    .review-nota { margin-bottom: .35rem; }
+    .review-titulo { font-size: .83rem; font-weight: 600; color: var(--text); margin-bottom: .25rem; }
+    .review-comment {
+      font-size: .78rem; color: var(--muted); line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; cursor: pointer;
+      transition: color .15s;
+    }
+    .review-comment:hover { color: var(--text-mid); }
+    .review-comment.expanded { -webkit-line-clamp: unset; }
+    .review-expand-btn {
+      font-size: .72rem; color: var(--primary); background: none; border: none;
+      cursor: pointer; padding: 0; margin-top: .2rem; font-family: inherit;
+      display: inline-flex; align-items: center; gap: .2rem;
+      transition: opacity .15s;
+    }
+    .review-expand-btn:hover { opacity: .7; }
+    .has-reply { margin-top: .5rem; }
+    .reply-badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .68rem; color: var(--primary); background: var(--sage-lt);
+      padding: .12rem .5rem; border-radius: 20px; font-weight: 600;
+    }
+
+    /* ── USER CELL ───────────────────────────────── */
+    .user-cell { display: flex; align-items: center; gap: .6rem; }
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: var(--sage-lt); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; overflow: hidden;
+    }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-name  { font-size: .84rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .user-email { font-size: .7rem; color: var(--muted); }
+
+    /* ── BADGES ──────────────────────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .68rem; font-weight: 700; padding: .22rem .7rem;
+      border-radius: 20px; letter-spacing: .04em; white-space: nowrap;
+    }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .badge--orange { background: rgba(217,119,6,.12); color: var(--warning); }
+    .badge--green  { background: var(--sage-lt); color: var(--primary); }
+    .badge--red    { background: rgba(220,38,38,.1); color: var(--danger); }
+    .badge--gray   { background: var(--border); color: var(--muted); }
+
+    /* ── ACTION BUTTONS ──────────────────────────── */
+    .actions { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
+    .btn-action {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .38rem .75rem; border-radius: 8px; border: none;
+      font-family: inherit; font-size: .75rem; font-weight: 600;
+      cursor: pointer; transition: opacity .18s, transform .15s var(--ease);
+    }
+    .btn-action:active { transform: scale(0.95); }
+    .btn-action:disabled { opacity: .4; cursor: not-allowed; }
+    .btn-action--approve { background: var(--sage-lt); color: var(--primary); }
+    .btn-action--approve:not(:disabled):hover { opacity: .8; }
+    .btn-action--reject  { background: rgba(220,38,38,.1); color: var(--danger); }
+    .btn-action--reject:not(:disabled):hover { opacity: .8; }
+    .btn-action--restore { background: rgba(37,99,235,.1); color: var(--info); }
+    .btn-action--restore:not(:disabled):hover { opacity: .8; }
+    .btn-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer; font-size: .82rem;
+      color: var(--muted); transition: background .18s, color .18s, transform .15s var(--ease);
+    }
+    .btn-icon:hover  { background: var(--sand); color: var(--text); }
+    .btn-icon:active { transform: scale(0.9); }
+
+    /* ── PAGINATION ──────────────────────────────── */
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: .75rem;
+    }
+    .pagination__info { font-size: .78rem; color: var(--muted); }
+    .pagination__controls { display: flex; gap: .3rem; }
+    .page-btn {
+      min-width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--border); background: var(--white);
+      font-family: inherit; font-size: .8rem; font-weight: 600;
+      color: var(--text-mid); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .18s var(--ease);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .page-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .page-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .page-btn:active:not(:disabled) { transform: scale(0.94); }
+
+    /* ── SKELETON ────────────────────────────────── */
+    @keyframes shimmer {
+      0%   { background-position: -600px 0; }
+      100% { background-position: 600px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e8ede9 25%, #f2f6f3 50%, #e8ede9 75%);
+      background-size: 1200px 100%; animation: shimmer 1.6s infinite linear; border-radius: 6px;
+    }
+    .sk-line { height: 12px; margin: 6px 0; border-radius: 4px; }
+    .sk-val  { height: 28px; width: 90px; border-radius: 6px; }
+
+    /* ── EMPTY STATE ─────────────────────────────── */
+    .empty-state { text-align: center; padding: 3rem 2rem; color: var(--muted); }
+    .empty-state i { font-size: 2.5rem; margin-bottom: .75rem; color: var(--border); display: block; }
+    .empty-state p { font-size: .88rem; }
+
+    /* ── TOAST ───────────────────────────────────── */
+    .toast-container {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      display: flex; flex-direction: column; gap: .6rem;
+      z-index: 9999; pointer-events: none;
+    }
+    .toast {
+      display: flex; align-items: center; gap: .75rem;
+      background: var(--white); border-radius: 12px;
+      padding: .85rem 1.1rem; min-width: 280px; max-width: 380px;
+      box-shadow: var(--shadow-lg); border-left: 4px solid var(--primary);
+      pointer-events: auto;
+      animation: toastIn .28s var(--ease) both;
+    }
+    .toast.removing { animation: toastOut .22s var(--ease) forwards; }
+    .toast--success { border-left-color: var(--success); }
+    .toast--error   { border-left-color: var(--danger); }
+    .toast--info    { border-left-color: var(--info); }
+    .toast__icon { font-size: 1rem; flex-shrink: 0; }
+    .toast--success .toast__icon { color: var(--success); }
+    .toast--error   .toast__icon { color: var(--danger); }
+    .toast--info    .toast__icon { color: var(--info); }
+    .toast__msg   { font-size: .84rem; font-weight: 500; color: var(--text); flex: 1; line-height: 1.4; }
+    .toast__close {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: .75rem; padding: .2rem;
+      border-radius: 4px; transition: color .15s; flex-shrink: 0;
+    }
+    @keyframes toastIn  { from { opacity:0; transform: translateY(14px) scale(.96); } }
+    @keyframes toastOut { to   { opacity:0; transform: translateY(10px) scale(.96); } }
+
+    /* ── DETAIL DRAWER ───────────────────────────── */
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.4); backdrop-filter: blur(3px);
+      z-index: 200;
+    }
+    .drawer-overlay.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -480px; bottom: 0;
+      width: 100%; max-width: 480px;
+      background: var(--white); box-shadow: var(--shadow-lg);
+      z-index: 201; display: flex; flex-direction: column;
+      transition: right .32s var(--ease);
+      overflow: hidden;
+    }
+    .drawer.open { right: 0; }
+    .drawer__header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);
+      background: var(--cream); flex-shrink: 0;
+    }
+    .drawer__title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .drawer__close {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .18s, color .18s, transform .15s var(--ease);
+    }
+    .drawer__close:hover  { background: var(--sand); color: var(--text); }
+    .drawer__close:active { transform: scale(0.9); }
+    .drawer__body { flex: 1; overflow-y: auto; padding: 1.5rem; }
+    .drawer__footer {
+      padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+      display: flex; gap: .75rem; background: var(--cream); flex-shrink: 0;
+    }
+    .drawer-btn {
+      flex: 1; padding: .75rem; border-radius: 10px; border: none;
+      font-family: inherit; font-size: .88rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: .5rem; transition: opacity .18s, transform .15s var(--ease);
+    }
+    .drawer-btn:active { transform: scale(0.97); }
+    .drawer-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .drawer-btn--approve { background: var(--primary); color: #fff; }
+    .drawer-btn--approve:not(:disabled):hover { opacity: .9; }
+    .drawer-btn--reject  { background: rgba(220,38,38,.1); color: var(--danger); border: 1.5px solid rgba(220,38,38,.3); }
+    .drawer-btn--reject:not(:disabled):hover  { opacity: .8; }
+    .drawer-btn--restore { background: rgba(37,99,235,.1); color: var(--info); border: 1.5px solid rgba(37,99,235,.3); }
+    .drawer-btn--restore:not(:disabled):hover { opacity: .8; }
+
+    /* detail sections */
+    .detail-user { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .detail-avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: var(--sage-lt); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; overflow: hidden;
+    }
+    .detail-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-user-name  { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .detail-user-email { font-size: .8rem; color: var(--muted); }
+    .detail-tour { font-size: .8rem; color: var(--primary); font-weight: 600; margin-top: .2rem; }
+    .detail-stars { display: flex; gap: 3px; margin-bottom: .75rem; }
+    .detail-star { font-size: 1.5rem; }
+    .detail-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+    .detail-comment {
+      font-size: .88rem; color: var(--text-mid); line-height: 1.65;
+      background: var(--cream); border-radius: 10px; padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .detail-section-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: .6rem;
+    }
+    .detail-reply {
+      font-size: .84rem; color: var(--text-mid); line-height: 1.6;
+      background: var(--sage-lt); border-radius: 10px; padding: 1rem;
+      border-left: 3px solid var(--primary); margin-bottom: 1.25rem;
+    }
+    .detail-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .detail-meta-item { display: flex; flex-direction: column; gap: .2rem; }
+    .detail-meta-label { font-size: .7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .detail-meta-value { font-size: .84rem; color: var(--text); font-weight: 500; }
+    .detail-no-content { font-size: .82rem; color: var(--muted); font-style: italic; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main, .header { margin-left: 0 !important; left: 0 !important; }
+      .header__menu-btn { display: flex; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .main { padding: 1rem; }
+      .filter-tabs { overflow-x: auto; }
+      .drawer { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kpi-card, .toast, .drawer { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+      <div>
+        <div class="sidebar__brand-text">Mantiqueira</div>
+        <div class="sidebar__brand-sub">Painel Administrativo</div>
+      </div>
+    </div>
+    <div class="sidebar__nav">
+      <p class="nav-section-label">Principal</p>
+      <div class="nav-item"><a href="../admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></div>
+      <div class="nav-item"><a href="users.html"><i class="fas fa-users"></i> Usuários</a></div>
+      <div class="nav-item"><a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a></div>
+      <div class="nav-item"><a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a></div>
+      <div class="nav-item active"><a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a></div>
+      <div class="nav-item"><a href="financial.html"><i class="fas fa-chart-line"></i> Financeiro</a></div>
+      <p class="nav-section-label">Conteúdo</p>
+      <div class="nav-item"><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></div>
+      <p class="nav-section-label">Sistema</p>
+      <div class="nav-item"><a href="settings.html"><i class="fas fa-cog"></i> Configurações</a></div>
+      <div class="nav-item"><a href="support.html"><i class="fas fa-headset"></i> Suporte</a></div>
+    </div>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__user-avatar" id="adminInitials">A</div>
+        <div>
+          <div class="sidebar__user-name" id="adminName">Administrador</div>
+          <div class="sidebar__user-role">Admin</div>
+        </div>
+      </div>
+      <button class="sidebar__logout" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Sair da conta
+      </button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <button class="header__menu-btn" id="menuBtn" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="header__title">Avaliações</span>
+    </div>
+    <div class="header__right">
+      <span class="header__date" id="headerDate"></span>
+      <a href="../index.html" target="_blank" class="header__site-link">
+        <i class="fas fa-external-link-alt"></i> Ver Site
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <h1>Gestão de Avaliações</h1>
+      <p>Modere avaliações de passeios — aprove, rejeite e acompanhe a reputação da plataforma.</p>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--gold"><i class="fas fa-star"></i></div><div><div class="kpi-label">Total</div><div class="kpi-value sk-val skeleton"></div><div class="kpi-sub">todas as avaliações</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--orange"><i class="fas fa-hourglass-half"></i></div><div><div class="kpi-label">Pendentes</div><div class="kpi-value sk-val skeleton"></div><div class="kpi-sub">aguardando revisão</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--green"><i class="fas fa-check-circle"></i></div><div><div class="kpi-label">Aprovadas</div><div class="kpi-value sk-val skeleton"></div><div class="kpi-sub">publicadas na plataforma</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--red"><i class="fas fa-ban"></i></div><div><div class="kpi-label">Rejeitadas</div><div class="kpi-value sk-val skeleton"></div><div class="kpi-sub">removidas da plataforma</div></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--blue"><i class="fas fa-chart-line"></i></div><div><div class="kpi-label">Média Geral</div><div class="kpi-value sk-val skeleton"></div><div class="kpi-sub">nota média aprovadas</div></div></div>
+    </div>
+
+    <!-- Stars Distribution -->
+    <div class="stars-dist-card" id="starsDistCard">
+      <div class="stars-dist-title"><i class="fas fa-chart-bar"></i> Distribuição de Notas</div>
+      <div id="starsDistBody">
+        <div class="skeleton sk-line"></div>
+        <div class="skeleton sk-line" style="margin-top:8px"></div>
+        <div class="skeleton sk-line" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar por status">
+        <button class="filter-tab active" data-status="" role="tab" aria-selected="true">
+          Todos <span class="tab-count" id="countAll">—</span>
+        </button>
+        <button class="filter-tab" data-status="pendente_aprovacao" role="tab" aria-selected="false">
+          Pendentes <span class="tab-count" id="countPendente">—</span>
+        </button>
+        <button class="filter-tab" data-status="aprovada" role="tab" aria-selected="false">
+          Aprovadas <span class="tab-count" id="countAprovada">—</span>
+        </button>
+        <button class="filter-tab" data-status="rejeitada" role="tab" aria-selected="false">
+          Rejeitadas <span class="tab-count" id="countRejeitada">—</span>
+        </button>
+      </div>
+      <div class="filter-spacer"></div>
+      <div class="filter-limit">
+        <label for="limitSelect">Mostrar</label>
+        <select id="limitSelect">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-card__header">
+        <span class="table-card__title">
+          <i class="fas fa-list"></i>
+          Avaliações
+          <span class="table-card__count" id="tableCount"></span>
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Tabela de avaliações">
+          <thead>
+            <tr>
+              <th>Avaliação</th>
+              <th>Passeio</th>
+              <th>Cliente</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="6"><div class="skeleton sk-line"></div></td></tr>
+            <tr><td colspan="6"><div class="skeleton sk-line" style="width:75%"></div></td></tr>
+            <tr><td colspan="6"><div class="skeleton sk-line" style="width:90%"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <!-- DETAIL DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__header">
+      <span class="drawer__title" id="drawerTitle">Detalhe da Avaliação</span>
+      <button class="drawer__close" id="drawerClose" aria-label="Fechar"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    const API       = 'http://localhost:3001';
+    const TOKEN_KEY = 'passeios-da-serra-token';
+    const USER_KEY  = 'passeios-da-serra-current-user';
+
+    const token      = () => localStorage.getItem(TOKEN_KEY);
+    const authHeader = () => ({ 'Authorization': `Bearer ${token()}`, 'Content-Type': 'application/json' });
+    const fmt        = n  => Number(n || 0).toLocaleString('pt-BR');
+    const fmtDate    = d  => d ? new Date(d).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+    const fmtDateFull = d => d ? new Date(d).toLocaleString('pt-BR', { day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '—';
+
+    /* ── auth guard ──────────────────────────── */
+    const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (!user || user.tipo_de_usuario !== 'admin') {
+      window.location.href = '../admin-login.html';
+    }
+    if (user) {
+      const initials = (user.nome_completo || 'A').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+      document.getElementById('adminInitials').textContent = initials;
+      document.getElementById('adminName').textContent     = user.nome_completo?.split(' ')[0] || 'Admin';
+    }
+    document.getElementById('headerDate').textContent =
+      new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    /* ── logout ──────────────────────────────── */
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY);
+      window.location.href = '../admin-login.html';
+    });
+
+    /* ── mobile sidebar ──────────────────────── */
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.addEventListener('click', e => {
+      if (sidebar.classList.contains('open') &&
+          !sidebar.contains(e.target) &&
+          !document.getElementById('menuBtn').contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+
+    /* ── toast ───────────────────────────────── */
+    function toast(msg, type = 'success') {
+      const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+      const el = document.createElement('div');
+      el.className = `toast toast--${type}`;
+      el.setAttribute('role', 'alert');
+      el.innerHTML = `<i class="fas ${icons[type] || icons.info} toast__icon"></i>
+        <span class="toast__msg">${msg}</span>
+        <button class="toast__close" aria-label="Fechar"><i class="fas fa-times"></i></button>`;
+      el.querySelector('.toast__close').addEventListener('click', () => removeToast(el));
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => removeToast(el), 4200);
+    }
+    function removeToast(el) {
+      el.classList.add('removing');
+      el.addEventListener('animationend', () => el.remove(), { once: true });
+    }
+
+    /* ── stars html ──────────────────────────── */
+    function starsHtml(nota, size = 'sm') {
+      const sz = size === 'lg' ? '1.5rem' : '.9rem';
+      return Array.from({ length: 5 }, (_, i) =>
+        `<i class="fas fa-star star-icon ${i < nota ? 'filled' : 'empty'}" style="font-size:${sz}" aria-hidden="true"></i>`
+      ).join('');
+    }
+
+    /* ── badge html ──────────────────────────── */
+    function statusBadge(status) {
+      const map = {
+        pendente_aprovacao: ['badge--orange', 'Pendente'],
+        aprovada:           ['badge--green',  'Aprovada'],
+        rejeitada:          ['badge--red',    'Rejeitada'],
+      };
+      const [cls, label] = map[status] || ['badge--gray', status];
+      return `<span class="badge ${cls}"><span class="badge-dot"></span>${label}</span>`;
+    }
+
+    /* ── state ───────────────────────────────── */
+    let currentStatus = '';
+    let currentPage   = 1;
+    let currentLimit  = 20;
+    let totalPages    = 1;
+    let allLoaded     = [];
+    let drawerAval    = null;
+
+    /* ── load stats ──────────────────────────── */
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API}/api/admin/stats`, { headers: authHeader() });
+        if (res.status === 401 || res.status === 403) { window.location.href = '../admin-login.html'; return; }
+        const s = await res.json();
+        if (!res.ok) return;
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--gold"><i class="fas fa-star"></i></div>
+            <div><div class="kpi-label">Total</div>
+              <div class="kpi-value">${fmt(s.avaliacoes.total)}</div>
+              <div class="kpi-sub">todas as avaliações</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--orange"><i class="fas fa-hourglass-half"></i></div>
+            <div><div class="kpi-label">Pendentes</div>
+              <div class="kpi-value">${fmt(s.avaliacoes.pendentes)}</div>
+              <div class="kpi-sub">aguardando revisão</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--green"><i class="fas fa-check-circle"></i></div>
+            <div><div class="kpi-label">Aprovadas</div>
+              <div class="kpi-value" id="kpiAprovadas">—</div>
+              <div class="kpi-sub">publicadas na plataforma</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--red"><i class="fas fa-ban"></i></div>
+            <div><div class="kpi-label">Rejeitadas</div>
+              <div class="kpi-value" id="kpiRejeitadas">—</div>
+              <div class="kpi-sub">removidas da plataforma</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--blue"><i class="fas fa-chart-line"></i></div>
+            <div><div class="kpi-label">Média Geral</div>
+              <div class="kpi-value" id="kpiMedia">—</div>
+              <div class="kpi-sub">nota média aprovadas</div></div>
+          </div>`;
+      } catch { /* silent */ }
+    }
+
+    /* ── load reviews ────────────────────────── */
+    async function loadAvaliacoes() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = `
+        <tr><td colspan="6"><div class="skeleton sk-line"></div></td></tr>
+        <tr><td colspan="6"><div class="skeleton sk-line" style="width:75%"></div></td></tr>
+        <tr><td colspan="6"><div class="skeleton sk-line" style="width:90%"></div></td></tr>`;
+
+      try {
+        const params = new URLSearchParams({ pagina: currentPage, limite: currentLimit });
+        if (currentStatus) params.set('status', currentStatus);
+
+        const res  = await fetch(`${API}/api/admin/avaliacoes?${params}`, { headers: authHeader() });
+        if (res.status === 401 || res.status === 403) { window.location.href = '../admin-login.html'; return; }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Erro');
+
+        totalPages = data.paginas || 1;
+        allLoaded  = data.avaliacoes || [];
+        const count = data.total || 0;
+        document.getElementById('tableCount').textContent = `(${fmt(count)})`;
+
+        renderTable(allLoaded);
+        renderPagination(count);
+        updateStarsDist(allLoaded);
+        updateMediaKpi(allLoaded);
+        loadTabCounts();
+
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6">
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Erro ao carregar avaliações: ${err.message}</p>
+          </div>
+        </td></tr>`;
+      }
+    }
+
+    async function loadTabCounts() {
+      const statuses = ['', 'pendente_aprovacao', 'aprovada', 'rejeitada'];
+      const ids      = ['countAll', 'countPendente', 'countAprovada', 'countRejeitada'];
+      await Promise.all(statuses.map(async (s, i) => {
+        try {
+          const params = new URLSearchParams({ pagina: 1, limite: 1 });
+          if (s) params.set('status', s);
+          const res  = await fetch(`${API}/api/admin/avaliacoes?${params}`, { headers: authHeader() });
+          const data = await res.json();
+          if (res.ok) {
+            document.getElementById(ids[i]).textContent = fmt(data.total || 0);
+            if (s === 'aprovada')  { const el = document.getElementById('kpiAprovadas');  if (el) el.textContent = fmt(data.total || 0); }
+            if (s === 'rejeitada') { const el = document.getElementById('kpiRejeitadas'); if (el) el.textContent = fmt(data.total || 0); }
+          }
+        } catch { /* ignore */ }
+      }));
+    }
+
+    /* ── render table ────────────────────────── */
+    function renderTable(avaliacoes) {
+      const tbody = document.getElementById('tableBody');
+      if (!avaliacoes.length) {
+        tbody.innerHTML = `<tr><td colspan="6">
+          <div class="empty-state">
+            <i class="fas fa-star-o"></i>
+            <p>Nenhuma avaliação encontrada${currentStatus ? ` com status "${currentStatus}"` : ''}.</p>
+          </div>
+        </td></tr>`;
+        return;
+      }
+      tbody.innerHTML = avaliacoes.map(a => {
+        const initials = (a.usuario?.nome_completo || '?').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+        const avatarContent = a.usuario?.avatar_url
+          ? `<img src="${a.usuario.avatar_url}" alt="${a.usuario.nome_completo}" loading="lazy">`
+          : initials;
+        const hasTruncate = (a.comentario || '').length > 100;
+        const hasReply = !!a.resposta_do_guia;
+        const isPendente = a.status === 'pendente_aprovacao';
+        const isAprovada = a.status === 'aprovada';
+        const isRejeitada = a.status === 'rejeitada';
+
+        return `<tr data-id="${a.id}">
+          <td>
+            <div class="review-cell">
+              <div class="review-nota">${starsHtml(a.nota)}</div>
+              ${a.titulo ? `<div class="review-titulo">${a.titulo}</div>` : ''}
+              ${a.comentario
+                ? `<div class="review-comment" id="comment-${a.id}">${a.comentario}</div>
+                   ${hasTruncate ? `<button class="review-expand-btn" onclick="toggleComment(${a.id})" aria-expanded="false"><i class="fas fa-chevron-down"></i> Ver mais</button>` : ''}`
+                : '<span style="font-size:.75rem;color:var(--muted);font-style:italic">Sem comentário</span>'}
+              ${hasReply ? `<div class="has-reply"><span class="reply-badge"><i class="fas fa-reply"></i> Resposta do guia</span></div>` : ''}
+            </div>
+          </td>
+          <td><span style="font-size:.82rem;color:var(--text-mid)">${a.passeio?.titulo || '—'}</span></td>
+          <td>
+            <div class="user-cell">
+              <div class="user-avatar">${avatarContent}</div>
+              <div>
+                <div class="user-name">${a.usuario?.nome_completo || '—'}</div>
+                <div class="user-email">${a.usuario?.email || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td><span style="font-size:.78rem;color:var(--muted);white-space:nowrap">${fmtDate(a.data_avaliacao)}</span></td>
+          <td>${statusBadge(a.status)}</td>
+          <td>
+            <div class="actions">
+              <button class="btn-icon" onclick="openDrawer(${a.id})" title="Ver detalhes" aria-label="Ver detalhes da avaliação">
+                <i class="fas fa-eye"></i>
+              </button>
+              ${isPendente || isRejeitada ? `<button class="btn-action btn-action--approve" onclick="changeStatus(${a.id},'aprovada')" title="Aprovar">
+                <i class="fas fa-check"></i> Aprovar
+              </button>` : ''}
+              ${isPendente || isAprovada ? `<button class="btn-action btn-action--reject" onclick="changeStatus(${a.id},'rejeitada')" title="Rejeitar">
+                <i class="fas fa-ban"></i> Rejeitar
+              </button>` : ''}
+              ${isRejeitada ? `<button class="btn-action btn-action--restore" onclick="changeStatus(${a.id},'pendente_aprovacao')" title="Restaurar">
+                <i class="fas fa-undo"></i> Restaurar
+              </button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    /* ── stars distribution ──────────────────── */
+    function updateStarsDist(avaliacoes) {
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      avaliacoes.forEach(a => { if (counts[a.nota] !== undefined) counts[a.nota]++; });
+      const total = avaliacoes.length || 1;
+      const body  = document.getElementById('starsDistBody');
+      body.innerHTML = [5,4,3,2,1].map(n => {
+        const pct  = Math.round((counts[n] / total) * 100);
+        const gold = 'filled'; // just for label stars
+        return `<div class="stars-dist-row">
+          <div class="stars-dist-label">
+            <span style="font-size:.78rem;font-weight:700">${n}</span>
+            <i class="fas fa-star" style="font-size:.7rem;color:var(--gold)"></i>
+          </div>
+          <div class="stars-dist-bar">
+            <div class="stars-dist-fill s${n}" style="width:${pct}%" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <span class="stars-dist-count">${counts[n]}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function updateMediaKpi(avaliacoes) {
+      const aprovadas = avaliacoes.filter(a => a.status === 'aprovada');
+      if (!aprovadas.length) return;
+      const media = aprovadas.reduce((s, a) => s + a.nota, 0) / aprovadas.length;
+      const el = document.getElementById('kpiMedia');
+      if (el) el.textContent = media.toFixed(1);
+    }
+
+    /* ── pagination ──────────────────────────── */
+    function renderPagination(total) {
+      const pg   = document.getElementById('pagination');
+      const from = total === 0 ? 0 : (currentPage - 1) * currentLimit + 1;
+      const to   = Math.min(currentPage * currentLimit, total);
+      const maxV = 5;
+      let start  = Math.max(1, currentPage - 2);
+      let end    = Math.min(totalPages, start + maxV - 1);
+      if (end - start < maxV - 1) start = Math.max(1, end - maxV + 1);
+
+      let btns = '';
+      if (start > 1) btns += `<button class="page-btn" data-p="1">1</button>${start > 2 ? '<span style="padding:0 .3rem;color:var(--muted)">…</span>' : ''}`;
+      for (let i = start; i <= end; i++) btns += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-p="${i}">${i}</button>`;
+      if (end < totalPages) btns += `${end < totalPages - 1 ? '<span style="padding:0 .3rem;color:var(--muted)">…</span>' : ''}<button class="page-btn" data-p="${totalPages}">${totalPages}</button>`;
+
+      pg.innerHTML = `
+        <span class="pagination__info">Exibindo ${from}–${to} de ${fmt(total)} avaliações</span>
+        <div class="pagination__controls">
+          <button class="page-btn" data-p="${currentPage-1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+          ${btns}
+          <button class="page-btn" data-p="${currentPage+1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Próxima"><i class="fas fa-chevron-right"></i></button>
+        </div>`;
+      pg.querySelectorAll('.page-btn[data-p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parseInt(btn.dataset.p);
+          if (!btn.disabled && p >= 1 && p <= totalPages && p !== currentPage) {
+            currentPage = p; loadAvaliacoes();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /* ── change status ───────────────────────── */
+    window.changeStatus = async (id, novoStatus, fromDrawer = false) => {
+      const labels = { aprovada: 'aprovada', rejeitada: 'rejeitada', pendente_aprovacao: 'restaurada para pendente' };
+      const row = document.querySelector(`tr[data-id="${id}"]`);
+      row?.querySelectorAll('button').forEach(b => b.disabled = true);
+
+      try {
+        const res  = await fetch(`${API}/api/admin/avaliacoes/${id}`, {
+          method: 'PATCH', headers: authHeader(),
+          body: JSON.stringify({ status: novoStatus }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Erro');
+
+        toast(`Avaliação #${id} ${labels[novoStatus] || novoStatus}.`,
+          novoStatus === 'rejeitada' ? 'info' : 'success');
+
+        if (fromDrawer) closeDrawer();
+        /* animate row out, then reload */
+        if (row) {
+          row.classList.add('removing');
+          await new Promise(r => setTimeout(r, 260));
+        }
+        await loadAvaliacoes();
+        await loadStats();
+
+      } catch (err) {
+        toast(`Erro: ${err.message}`, 'error');
+        row?.querySelectorAll('button').forEach(b => b.disabled = false);
+      }
+    };
+
+    /* ── drawer ──────────────────────────────── */
+    window.openDrawer = (id) => {
+      drawerAval = allLoaded.find(a => a.id === id);
+      if (!drawerAval) return;
+      renderDrawer(drawerAval);
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerClose').focus();
+    };
+    function closeDrawer() {
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+      drawerAval = null;
+    }
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+    function renderDrawer(a) {
+      const initials = (a.usuario?.nome_completo || '?').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+      const avatarContent = a.usuario?.avatar_url
+        ? `<img src="${a.usuario.avatar_url}" alt="${a.usuario.nome_completo}" loading="lazy">`
+        : initials;
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="detail-user">
+          <div class="detail-avatar">${avatarContent}</div>
+          <div>
+            <div class="detail-user-name">${a.usuario?.nome_completo || '—'}</div>
+            <div class="detail-user-email">${a.usuario?.email || ''}</div>
+            <div class="detail-tour"><i class="fas fa-map-marked-alt"></i> ${a.passeio?.titulo || '—'}</div>
+          </div>
+        </div>
+
+        <div class="detail-stars">${starsHtml(a.nota, 'lg')}</div>
+        ${a.titulo ? `<div class="detail-title">"${a.titulo}"</div>` : ''}
+
+        ${a.comentario
+          ? `<div class="detail-section-label">Comentário</div>
+             <div class="detail-comment">${a.comentario}</div>`
+          : `<p class="detail-no-content" style="margin-bottom:1.25rem">Sem comentário escrito.</p>`}
+
+        ${a.resposta_do_guia
+          ? `<div class="detail-section-label">Resposta do Guia</div>
+             <div class="detail-reply">${a.resposta_do_guia}</div>`
+          : ''}
+
+        <div class="detail-section-label">Detalhes</div>
+        <div class="detail-meta">
+          <div class="detail-meta-item">
+            <span class="detail-meta-label">Status</span>
+            <span class="detail-meta-value">${statusBadge(a.status)}</span>
+          </div>
+          <div class="detail-meta-item">
+            <span class="detail-meta-label">Data</span>
+            <span class="detail-meta-value">${fmtDateFull(a.data_avaliacao)}</span>
+          </div>
+          ${a.data_resposta ? `<div class="detail-meta-item">
+            <span class="detail-meta-label">Data Resposta</span>
+            <span class="detail-meta-value">${fmtDate(a.data_resposta)}</span>
+          </div>` : ''}
+        </div>`;
+
+      const footer = document.getElementById('drawerFooter');
+      const isPendente  = a.status === 'pendente_aprovacao';
+      const isAprovada  = a.status === 'aprovada';
+      const isRejeitada = a.status === 'rejeitada';
+      footer.innerHTML = `
+        ${isPendente || isRejeitada ? `<button class="drawer-btn drawer-btn--approve" onclick="changeStatus(${a.id},'aprovada',true)"><i class="fas fa-check"></i> Aprovar</button>` : ''}
+        ${isPendente || isAprovada  ? `<button class="drawer-btn drawer-btn--reject"  onclick="changeStatus(${a.id},'rejeitada',true)"><i class="fas fa-ban"></i> Rejeitar</button>` : ''}
+        ${isRejeitada ? `<button class="drawer-btn drawer-btn--restore" onclick="changeStatus(${a.id},'pendente_aprovacao',true)"><i class="fas fa-undo"></i> Restaurar</button>` : ''}
+        ${isAprovada && !isPendente && !isRejeitada ? `<button class="drawer-btn" style="background:var(--sand);color:var(--text-mid)" onclick="closeDrawer()">Fechar</button>` : ''}`;
+    }
+
+    /* ── expand comment ──────────────────────── */
+    window.toggleComment = (id) => {
+      const el  = document.getElementById(`comment-${id}`);
+      const btn = el?.nextElementSibling;
+      if (!el) return;
+      const expanded = el.classList.toggle('expanded');
+      if (btn) {
+        btn.setAttribute('aria-expanded', expanded);
+        btn.innerHTML = expanded
+          ? '<i class="fas fa-chevron-up"></i> Ver menos'
+          : '<i class="fas fa-chevron-down"></i> Ver mais';
+      }
+    };
+
+    /* ── filter tabs ─────────────────────────── */
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('active'); t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+        currentStatus = tab.dataset.status;
+        currentPage   = 1;
+        loadAvaliacoes();
+      });
+    });
+
+    document.getElementById('limitSelect').addEventListener('change', e => {
+      currentLimit = parseInt(e.target.value);
+      currentPage  = 1;
+      loadAvaliacoes();
+    });
+
+    /* ── init ────────────────────────────────── */
+    loadStats();
+    loadAvaliacoes();
+  })();
+  </script>
+</body>
+</html>

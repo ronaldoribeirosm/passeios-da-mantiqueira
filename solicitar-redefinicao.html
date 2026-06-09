@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar Senha — Passeios da Mantiqueira</title>
+  <meta name="description" content="Solicite um link para redefinir sua senha.">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/reset-senha.css">
+</head>
+<body class="rp-page">
+
+  <div class="rp-card" role="main">
+
+    <!-- ── Card header ── -->
+    <div class="rp-card-top">
+      <a href="index.html" class="rp-logo" aria-label="Voltar ao início">
+        <img src="assets/images/logo.png" alt="Passeios da Mantiqueira">
+      </a>
+      <div class="rp-icon-wrap" id="rpHeaderIcon">
+        <!-- Icon changes per state — rendered by JS -->
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" id="rpIconForm">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+        </svg>
+      </div>
+      <h1 class="rp-card-title" id="rpCardTitle">Recuperar senha</h1>
+      <p class="rp-card-sub" id="rpCardSub">
+        Digite o e-mail da sua conta e enviaremos as instruções de recuperação.
+      </p>
+    </div>
+
+    <!-- ── Card body ── -->
+    <div class="rp-card-body">
+
+      <!-- STATE: FORM -->
+      <div class="rp-state active" id="rpStateForm">
+
+        <div class="rp-status" id="rpStatus" role="alert" aria-live="polite">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <span id="rpStatusMsg"></span>
+        </div>
+
+        <form id="rpForm" novalidate>
+          <div class="rp-field">
+            <label class="rp-label" for="rpEmail">Endereço de e-mail</label>
+            <div class="rp-input-wrap">
+              <input
+                class="rp-input"
+                type="email"
+                id="rpEmail"
+                name="email"
+                autocomplete="email"
+                placeholder="seu@email.com"
+                inputmode="email"
+                aria-required="true"
+                aria-describedby="rpEmailErr"
+              >
+              <span class="rp-input-icon" aria-hidden="true">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </span>
+            </div>
+            <span class="rp-err" id="rpEmailErr" role="alert">Digite um e-mail válido.</span>
+          </div>
+
+          <button type="submit" class="rp-btn" id="rpSubmitBtn">
+            <svg class="rp-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <div class="rp-spinner" aria-hidden="true"></div>
+            <span class="rp-btn-text">Enviar instruções</span>
+          </button>
+        </form>
+
+        <div class="rp-footer">
+          <p>Lembrou a senha? <a href="login.html">Voltar ao login</a></p>
+          <p style="margin-top:.35rem;">Ainda não tem conta? <a href="login.html#register">Cadastre-se grátis</a></p>
+        </div>
+      </div>
+
+      <!-- STATE: SUCCESS -->
+      <div class="rp-state" id="rpStateSuccess">
+        <div class="rp-success-icon" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+
+        <h2 class="rp-success-title">Verifique seu e-mail</h2>
+        <p class="rp-success-msg">
+          Se houver uma conta com o endereço <strong id="rpSentEmail"></strong>,
+          você receberá as instruções em instantes. Verifique também a caixa de spam.
+        </p>
+
+        <!-- Dev-only: shows the reset link directly for testing -->
+        <div class="rp-dev-box" id="rpDevBox" style="display:none;">
+          <strong>Modo de desenvolvimento — link de redefinição:</strong>
+          <a href="#" id="rpDevLink"></a>
+        </div>
+
+        <a href="login.html" class="rp-btn" style="text-decoration:none; margin-top:0;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+          </svg>
+          Voltar ao login
+        </a>
+
+        <p style="margin-top:1rem;text-align:center;font-size:.75rem;color:#7a8c75;">
+          Não recebeu?
+          <button type="button" id="rpResendBtn"
+                  style="background:none;border:none;color:#1B5E20;font-weight:600;font-size:.75rem;cursor:pointer;padding:0;font-family:'Poppins',sans-serif;">
+            Reenviar e-mail
+          </button>
+        </p>
+      </div>
+
+    </div><!-- /rp-card-body -->
+  </div>
+
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/sidebar.js"></script>
+  <script src="assets/js/pages/reset-senha.js"></script>
+</body>
+</html>

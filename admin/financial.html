@@ -1,0 +1,1170 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --cream:     #FAF8F5;
+      --sand:      #F0EBE3;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --info:      #2563EB;
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.10);
+      --shadow-lg: 0 8px 32px rgba(27,67,50,.14);
+      --ease:      cubic-bezier(0.23,1,0.32,1);
+      --ease-io:   cubic-bezier(0.77,0,0.175,1);
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* ── SIDEBAR ─────────────────────────────────────── */
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--forest);
+      display: flex; flex-direction: column;
+      z-index: 100;
+      transition: transform .32s var(--ease);
+    }
+    .sidebar__brand {
+      display: flex; align-items: center; gap: .65rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .sidebar__brand-icon {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.12); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sage); font-size: 1rem;
+    }
+    .sidebar__brand-text { font-size: .9rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .sidebar__brand-sub  { font-size: .68rem; color: rgba(255,255,255,.5); }
+    .sidebar__nav { flex: 1; overflow-y: auto; padding: 1rem 0; }
+    .nav-section-label {
+      font-size: .64rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(255,255,255,.3);
+      padding: .85rem 1.5rem .3rem;
+    }
+    .nav-item a {
+      display: flex; align-items: center; gap: .85rem;
+      padding: .62rem 1.5rem;
+      font-size: .85rem; font-weight: 500;
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      transition: color .18s, background .18s;
+      border-left: 3px solid transparent;
+    }
+    .nav-item a:hover, .nav-item.active a {
+      color: #fff; background: rgba(255,255,255,.06);
+      border-left-color: var(--sage);
+    }
+    .nav-item.active a { color: var(--sage); }
+    .nav-item a i { width: 18px; text-align: center; font-size: .9rem; }
+    .nav-badge {
+      margin-left: auto; background: var(--gold);
+      color: var(--forest); font-size: .62rem; font-weight: 700;
+      padding: .15rem .5rem; border-radius: 10px;
+      min-width: 20px; text-align: center;
+    }
+    .sidebar__footer { padding: 1rem 1.5rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .sidebar__user {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .5rem; border-radius: 10px;
+      cursor: pointer; transition: background .18s;
+    }
+    .sidebar__user:hover { background: rgba(255,255,255,.06); }
+    .sidebar__user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: .9rem; font-weight: 700; flex-shrink: 0;
+    }
+    .sidebar__user-name { font-size: .82rem; font-weight: 600; color: #fff; }
+    .sidebar__user-role { font-size: .68rem; color: rgba(255,255,255,.45); }
+    .sidebar__logout {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .76rem; color: rgba(255,255,255,.4);
+      background: none; border: none; cursor: pointer;
+      padding: .4rem .5rem; margin-top: .4rem;
+      width: 100%; border-radius: 6px;
+      transition: color .18s, background .18s;
+    }
+    .sidebar__logout:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+    /* ── HEADER ──────────────────────────────────────── */
+    .header {
+      position: fixed; top: 0; left: var(--sidebar-w); right: 0;
+      height: var(--header-h);
+      background: var(--white); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; z-index: 90; box-shadow: var(--shadow-sm);
+      transition: left .32s var(--ease);
+    }
+    .header__left { display: flex; align-items: center; gap: 1rem; }
+    .header__menu-btn {
+      display: none; background: none; border: none;
+      color: var(--muted); font-size: 1.1rem; cursor: pointer;
+      padding: .4rem; border-radius: 6px;
+      transition: color .18s, background .18s;
+    }
+    .header__menu-btn:hover { color: var(--text); background: var(--sand); }
+    .header__title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .header__right { display: flex; align-items: center; gap: 1rem; }
+    .header__date  { font-size: .78rem; color: var(--muted); }
+    .header__site-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .8rem; font-weight: 600; color: var(--primary);
+      text-decoration: none; padding: .4rem .85rem;
+      border: 1.5px solid var(--primary); border-radius: 20px;
+      transition: background .18s, color .18s;
+    }
+    .header__site-link:hover { background: var(--primary); color: #fff; }
+
+    /* ── MAIN ────────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w); margin-top: var(--header-h);
+      padding: 2rem; min-height: calc(100vh - var(--header-h));
+      transition: margin-left .32s var(--ease);
+    }
+    .page-header { margin-bottom: 1.75rem; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--text); }
+    .page-header p { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── KPI GRID ────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem; margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: var(--white); border-radius: 16px;
+      padding: 1.4rem 1.6rem; box-shadow: var(--shadow-sm);
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: transform .25s var(--ease), box-shadow .25s;
+      animation: cardIn .35s var(--ease) both;
+    }
+    .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .kpi-card:nth-child(1) { animation-delay: 0ms; }
+    .kpi-card:nth-child(2) { animation-delay: 50ms; }
+    .kpi-card:nth-child(3) { animation-delay: 100ms; }
+    .kpi-card:nth-child(4) { animation-delay: 150ms; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kpi-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .kpi-icon--green  { background: var(--sage-lt); color: var(--primary); }
+    .kpi-icon--gold   { background: rgba(196,154,108,.15); color: var(--gold); }
+    .kpi-icon--blue   { background: rgba(37,99,235,.1); color: var(--info); }
+    .kpi-icon--orange { background: rgba(217,119,6,.12); color: var(--warning); }
+    .kpi-icon--red    { background: rgba(220,38,38,.1); color: var(--danger); }
+    .kpi-icon--teal   { background: rgba(5,150,105,.1); color: var(--success); }
+    .kpi-label { font-size: .75rem; color: var(--muted); font-weight: 500; margin-bottom: .25rem; }
+    .kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
+    .kpi-sub   { font-size: .72rem; color: var(--muted); margin-top: .35rem; }
+    .kpi-trend-up   { color: var(--success); }
+    .kpi-trend-down { color: var(--danger); }
+
+    /* ── CHARTS ROW ──────────────────────────────────── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem; margin-bottom: 2rem;
+    }
+    .chart-card {
+      background: var(--white); border-radius: 16px;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .chart-card__header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+    }
+    .chart-card__title {
+      font-size: .9rem; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .chart-card__title i { color: var(--primary); }
+    .chart-card__body { padding: 1.25rem 1.5rem; }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── FILTER BAR ──────────────────────────────────── */
+    .filter-bar {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.25rem; flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex; gap: .25rem;
+      background: var(--sand); border-radius: 10px; padding: 3px;
+    }
+    .filter-tab {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .5rem 1rem; border-radius: 8px;
+      font-size: .8rem; font-weight: 600;
+      color: var(--muted); background: none; border: none;
+      cursor: pointer; transition: color .18s, background .18s, transform .15s var(--ease);
+      white-space: nowrap;
+    }
+    .filter-tab:hover  { color: var(--text); }
+    .filter-tab.active { background: var(--white); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .filter-tab:active { transform: scale(0.97); }
+    .filter-tab .tab-count {
+      background: var(--sage-lt); color: var(--primary);
+      font-size: .65rem; font-weight: 700;
+      padding: .1rem .45rem; border-radius: 10px;
+      min-width: 18px; text-align: center;
+    }
+    .filter-tab.active .tab-count { background: var(--sage-lt); }
+    .filter-spacer { flex: 1; }
+    .filter-limit {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .78rem; color: var(--muted);
+    }
+    .filter-limit select {
+      padding: .4rem .7rem; border: 1.5px solid var(--border);
+      border-radius: 8px; font-family: inherit; font-size: .78rem;
+      color: var(--text); background: var(--white);
+      cursor: pointer; outline: none;
+      transition: border-color .18s;
+    }
+    .filter-limit select:focus { border-color: var(--primary); }
+
+    /* ── TABLE CARD ──────────────────────────────────── */
+    .table-card {
+      background: var(--white); border-radius: 16px;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .table-card__header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+    }
+    .table-card__title {
+      font-size: .9rem; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .table-card__title i { color: var(--primary); }
+    .table-card__count { font-size: .78rem; color: var(--muted); font-weight: 400; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: .7rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; color: var(--muted);
+      padding: .75rem 1rem; text-align: left;
+      background: var(--cream); border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: .9rem 1rem; font-size: .84rem; color: var(--text-mid);
+      border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(82,183,136,.03); }
+    tr { transition: background .15s; }
+    .td-guia { display: flex; align-items: center; gap: .6rem; }
+    .td-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--sage-lt); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; flex-shrink: 0;
+    }
+    .td-name  { font-size: .84rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .td-sub   { font-size: .72rem; color: var(--muted); }
+    .td-mono  { font-family: 'SF Mono', 'Cascadia Code', 'Courier New', monospace; font-size: .82rem; font-variant-numeric: tabular-nums; }
+    .td-value-main { font-weight: 700; color: var(--text); }
+    .td-value-comm { font-size: .72rem; color: var(--danger); }
+
+    /* ── BADGES ──────────────────────────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .68rem; font-weight: 700;
+      padding: .22rem .7rem; border-radius: 20px;
+      letter-spacing: .04em; white-space: nowrap;
+    }
+    .badge--green  { background: var(--sage-lt); color: var(--primary); }
+    .badge--orange { background: rgba(217,119,6,.12); color: var(--warning); }
+    .badge--red    { background: rgba(220,38,38,.1); color: var(--danger); }
+    .badge--blue   { background: rgba(37,99,235,.1); color: var(--info); }
+    .badge--gray   { background: var(--border); color: var(--muted); }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* ── ACTION BUTTONS ──────────────────────────────── */
+    .actions { display: flex; align-items: center; gap: .25rem; }
+    .btn-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: none; border: none; cursor: pointer;
+      font-size: .82rem; color: var(--muted);
+      transition: background .18s, color .18s, transform .15s var(--ease);
+    }
+    .btn-icon:hover { background: var(--sand); color: var(--text); }
+    .btn-icon:active { transform: scale(0.92); }
+    .btn-icon--success:hover { background: rgba(5,150,105,.1); color: var(--success); }
+    .btn-icon--info:hover    { background: rgba(37,99,235,.1); color: var(--info); }
+    .btn-icon--warn:hover    { background: rgba(217,119,6,.12); color: var(--warning); }
+    .btn-icon--danger:hover  { background: rgba(220,38,38,.1); color: var(--danger); }
+    .btn-process {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .38rem .9rem; border-radius: 8px; border: none;
+      font-family: inherit; font-size: .78rem; font-weight: 600;
+      cursor: pointer; transition: opacity .18s, transform .15s var(--ease);
+    }
+    .btn-process:active { transform: scale(0.97); }
+    .btn-process:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-process--pagar   { background: var(--sage-lt); color: var(--primary); }
+    .btn-process--agendar { background: rgba(37,99,235,.1); color: var(--info); }
+    .btn-process--pagar:hover   { opacity: .85; }
+    .btn-process--agendar:hover { opacity: .85; }
+
+    /* ── PAGINATION ──────────────────────────────────── */
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: .75rem;
+    }
+    .pagination__info { font-size: .78rem; color: var(--muted); }
+    .pagination__controls { display: flex; gap: .3rem; }
+    .page-btn {
+      min-width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--border); background: var(--white);
+      font-family: inherit; font-size: .8rem; font-weight: 600;
+      color: var(--text-mid); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .18s var(--ease);
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .page-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .page-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .page-btn:active:not(:disabled) { transform: scale(0.94); }
+
+    /* ── SKELETON ────────────────────────────────────── */
+    @keyframes shimmer {
+      0%   { background-position: -600px 0; }
+      100% { background-position: 600px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e8ede9 25%, #f2f6f3 50%, #e8ede9 75%);
+      background-size: 1200px 100%;
+      animation: shimmer 1.6s infinite linear;
+      border-radius: 6px;
+    }
+    .sk-line  { height: 12px; margin: 8px 0; border-radius: 4px; }
+    .sk-val   { height: 28px; width: 90px; margin: 4px 0; border-radius: 6px; }
+    .sk-row td { padding: .85rem 1rem; }
+
+    /* ── EMPTY STATE ─────────────────────────────────── */
+    .empty-state {
+      text-align: center; padding: 3rem 2rem; color: var(--muted);
+    }
+    .empty-state i { font-size: 2.5rem; margin-bottom: .75rem; color: var(--border); display: block; }
+    .empty-state p { font-size: .88rem; }
+
+    /* ── TOAST ───────────────────────────────────────── */
+    .toast-container {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      display: flex; flex-direction: column; gap: .6rem;
+      z-index: 9999; pointer-events: none;
+    }
+    .toast {
+      display: flex; align-items: center; gap: .75rem;
+      background: var(--white); border-radius: 12px;
+      padding: .85rem 1.1rem; min-width: 280px; max-width: 380px;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--primary);
+      pointer-events: auto;
+      animation: toastIn .28s var(--ease) both;
+    }
+    .toast.removing { animation: toastOut .22s var(--ease) forwards; }
+    .toast--success { border-left-color: var(--success); }
+    .toast--error   { border-left-color: var(--danger); }
+    .toast--info    { border-left-color: var(--info); }
+    .toast__icon { font-size: 1rem; flex-shrink: 0; }
+    .toast--success .toast__icon { color: var(--success); }
+    .toast--error   .toast__icon { color: var(--danger); }
+    .toast--info    .toast__icon { color: var(--info); }
+    .toast__msg  { font-size: .84rem; font-weight: 500; color: var(--text); flex: 1; line-height: 1.4; }
+    .toast__close {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: .75rem; padding: .2rem;
+      border-radius: 4px; transition: color .15s;
+      flex-shrink: 0;
+    }
+    .toast__close:hover { color: var(--text); }
+    @keyframes toastIn  { from { opacity:0; transform: translateY(14px) scale(.96); } }
+    @keyframes toastOut { to   { opacity:0; transform: translateY(10px) scale(.96); } }
+
+    /* ── MODAL ───────────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); backdrop-filter: blur(4px);
+      z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 20px;
+      padding: 2rem; max-width: 420px; width: calc(100% - 2rem);
+      box-shadow: var(--shadow-lg);
+      animation: modalIn .25s var(--ease);
+    }
+    @keyframes modalIn { from { opacity:0; transform: scale(.95); } }
+    .modal__icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin: 0 auto 1.2rem;
+    }
+    .modal__icon--success { background: var(--sage-lt); color: var(--primary); }
+    .modal__icon--info    { background: rgba(37,99,235,.1); color: var(--info); }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; text-align: center; margin-bottom: .5rem; color: var(--text); }
+    .modal p  { font-size: .86rem; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 1.5rem; }
+    .modal__actions { display: flex; gap: .75rem; }
+    .modal-btn {
+      flex: 1; padding: .7rem 1rem; border-radius: 10px;
+      border: none; font-family: inherit; font-size: .88rem; font-weight: 600;
+      cursor: pointer; transition: opacity .18s, transform .15s var(--ease);
+    }
+    .modal-btn:active { transform: scale(0.97); }
+    .modal-btn--cancel { background: var(--sand); color: var(--text-mid); }
+    .modal-btn--cancel:hover { opacity: .8; }
+    .modal-btn--confirm { background: var(--primary); color: #fff; }
+    .modal-btn--confirm:hover { opacity: .9; }
+    .modal-btn--agendar { background: rgba(37,99,235,.1); color: var(--info); }
+    .modal-btn--agendar:hover { opacity: .9; }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1100px) { .charts-row { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main, .header { margin-left: 0 !important; left: 0 !important; }
+      .header__menu-btn { display: flex; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar { gap: .6rem; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .main { padding: 1rem; }
+      .filter-tabs { overflow-x: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kpi-card, .toast, .modal { animation: none; }
+      * { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+      <div>
+        <div class="sidebar__brand-text">Mantiqueira</div>
+        <div class="sidebar__brand-sub">Painel Administrativo</div>
+      </div>
+    </div>
+
+    <div class="sidebar__nav">
+      <p class="nav-section-label">Principal</p>
+      <div class="nav-item">
+        <a href="../admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+      </div>
+      <div class="nav-item">
+        <a href="users.html"><i class="fas fa-users"></i> Usuários</a>
+      </div>
+      <div class="nav-item">
+        <a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a>
+      </div>
+      <div class="nav-item">
+        <a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a>
+      </div>
+      <div class="nav-item">
+        <a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a>
+      </div>
+      <div class="nav-item active">
+        <a href="financial.html"><i class="fas fa-chart-line"></i> Financeiro</a>
+      </div>
+
+      <p class="nav-section-label">Conteúdo</p>
+      <div class="nav-item">
+        <a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a>
+      </div>
+
+      <p class="nav-section-label">Sistema</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fas fa-cog"></i> Configurações</a>
+      </div>
+      <div class="nav-item">
+        <a href="support.html"><i class="fas fa-headset"></i> Suporte</a>
+      </div>
+    </div>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__user-avatar" id="adminInitials">A</div>
+        <div>
+          <div class="sidebar__user-name" id="adminName">Administrador</div>
+          <div class="sidebar__user-role">Admin</div>
+        </div>
+      </div>
+      <button class="sidebar__logout" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Sair da conta
+      </button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <button class="header__menu-btn" id="menuBtn" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="header__title">Financeiro</span>
+    </div>
+    <div class="header__right">
+      <span class="header__date" id="headerDate"></span>
+      <a href="../index.html" target="_blank" class="header__site-link">
+        <i class="fas fa-external-link-alt"></i> Ver Site
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <h1>Relatórios Financeiros</h1>
+      <p>Acompanhe receitas, comissões e processe repasses para os guias.</p>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--green"><i class="fas fa-hand-holding-usd"></i></div>
+        <div>
+          <div class="kpi-label">Receita Total</div>
+          <div class="kpi-value sk-val skeleton"></div>
+          <div class="kpi-sub">pagamentos aprovados</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--teal"><i class="fas fa-calendar-alt"></i></div>
+        <div>
+          <div class="kpi-label">Receita do Mês</div>
+          <div class="kpi-value sk-val skeleton"></div>
+          <div class="kpi-sub">mês corrente</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--orange"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="kpi-label">Repasses Pendentes</div>
+          <div class="kpi-value sk-val skeleton"></div>
+          <div class="kpi-sub">aguardando processamento</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--gold"><i class="fas fa-percentage"></i></div>
+        <div>
+          <div class="kpi-label">Comissão Gerada</div>
+          <div class="kpi-value sk-val skeleton"></div>
+          <div class="kpi-sub">total em comissões</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row" id="chartsRow">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <span class="chart-card__title"><i class="fas fa-chart-bar"></i> Repasses por Mês</span>
+        </div>
+        <div class="chart-card__body">
+          <div class="chart-wrap"><canvas id="chartBar"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <span class="chart-card__title"><i class="fas fa-chart-pie"></i> Status dos Repasses</span>
+        </div>
+        <div class="chart-card__body">
+          <div class="chart-wrap"><canvas id="chartDonut"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar por status">
+        <button class="filter-tab active" data-status="" role="tab" aria-selected="true">
+          Todos <span class="tab-count" id="countAll">—</span>
+        </button>
+        <button class="filter-tab" data-status="pendente" role="tab" aria-selected="false">
+          Pendente <span class="tab-count" id="countPendente">—</span>
+        </button>
+        <button class="filter-tab" data-status="agendado" role="tab" aria-selected="false">
+          Agendado <span class="tab-count" id="countAgendado">—</span>
+        </button>
+        <button class="filter-tab" data-status="pago" role="tab" aria-selected="false">
+          Pago <span class="tab-count" id="countPago">—</span>
+        </button>
+        <button class="filter-tab" data-status="falhou" role="tab" aria-selected="false">
+          Falhou <span class="tab-count" id="countFalhou">—</span>
+        </button>
+      </div>
+      <div class="filter-spacer"></div>
+      <div class="filter-limit">
+        <label for="limitSelect">Mostrar</label>
+        <select id="limitSelect">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-card__header">
+        <span class="table-card__title">
+          <i class="fas fa-exchange-alt"></i>
+          Repasses
+          <span class="table-card__count" id="tableCount"></span>
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Tabela de repasses">
+          <thead>
+            <tr>
+              <th>Guia</th>
+              <th>Reserva</th>
+              <th>Bruto</th>
+              <th>Comissão</th>
+              <th>Líquido</th>
+              <th>Dt. Prevista</th>
+              <th>Dt. Pago</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line"></div></td></tr>
+            <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line" style="width:70%"></div></td></tr>
+            <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line" style="width:85%"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal__icon modal__icon--success" id="modalIcon">
+        <i class="fas fa-check" id="modalIconInner"></i>
+      </div>
+      <h3 id="modalTitle">Confirmar ação</h3>
+      <p id="modalDesc">Deseja confirmar esta operação?</p>
+      <div class="modal__actions">
+        <button class="modal-btn modal-btn--cancel" id="modalCancel">Cancelar</button>
+        <button class="modal-btn modal-btn--confirm" id="modalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script>
+  (() => {
+    const API       = 'http://localhost:3001';
+    const TOKEN_KEY = 'passeios-da-serra-token';
+    const USER_KEY  = 'passeios-da-serra-current-user';
+
+    /* ── helpers ─────────────────────────────── */
+    const token      = () => localStorage.getItem(TOKEN_KEY);
+    const authHeader = () => ({ 'Authorization': `Bearer ${token()}`, 'Content-Type': 'application/json' });
+    const currency   = n  => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const fmt        = n  => Number(n || 0).toLocaleString('pt-BR');
+    const fmtDate    = d  => d ? new Date(d).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+
+    /* ── auth guard ──────────────────────────── */
+    const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (!user || user.tipo_de_usuario !== 'admin') {
+      window.location.href = '../admin-login.html';
+    }
+
+    /* ── user info ───────────────────────────── */
+    if (user) {
+      const initials = (user.nome_completo || 'A').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+      document.getElementById('adminInitials').textContent = initials;
+      document.getElementById('adminName').textContent     = user.nome_completo?.split(' ')[0] || 'Admin';
+    }
+
+    document.getElementById('headerDate').textContent =
+      new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    /* ── logout ──────────────────────────────── */
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      window.location.href = '../admin-login.html';
+    });
+
+    /* ── mobile sidebar ──────────────────────── */
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+    document.addEventListener('click', e => {
+      if (sidebar.classList.contains('open') &&
+          !sidebar.contains(e.target) &&
+          !document.getElementById('menuBtn').contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+
+    /* ── toast ───────────────────────────────── */
+    function toast(msg, type = 'success') {
+      const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+      const el = document.createElement('div');
+      el.className = `toast toast--${type}`;
+      el.innerHTML = `
+        <i class="fas ${icons[type] || icons.info} toast__icon"></i>
+        <span class="toast__msg">${msg}</span>
+        <button class="toast__close" aria-label="Fechar"><i class="fas fa-times"></i></button>`;
+      el.querySelector('.toast__close').addEventListener('click', () => removeToast(el));
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => removeToast(el), 4000);
+    }
+    function removeToast(el) {
+      el.classList.add('removing');
+      el.addEventListener('animationend', () => el.remove());
+    }
+
+    /* ── modal ───────────────────────────────── */
+    let modalResolve = null;
+    function confirm({ title, desc, confirmLabel = 'Confirmar', iconClass = 'modal__icon--success', iconInner = 'fa-check' }) {
+      return new Promise(resolve => {
+        modalResolve = resolve;
+        const mo = document.getElementById('modalOverlay');
+        document.getElementById('modalTitle').textContent   = title;
+        document.getElementById('modalDesc').textContent    = desc;
+        document.getElementById('modalConfirm').textContent = confirmLabel;
+        document.getElementById('modalIcon').className      = `modal__icon ${iconClass}`;
+        document.getElementById('modalIconInner').className = `fas ${iconInner}`;
+        mo.classList.add('open');
+      });
+    }
+    document.getElementById('modalCancel').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('open');
+      if (modalResolve) { modalResolve(false); modalResolve = null; }
+    });
+    document.getElementById('modalConfirm').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('open');
+      if (modalResolve) { modalResolve(true); modalResolve = null; }
+    });
+
+    /* ── state ───────────────────────────────── */
+    let currentStatus = '';
+    let currentPage   = 1;
+    let currentLimit  = 20;
+    let totalPages    = 1;
+    let counts        = { '': 0, pendente: 0, agendado: 0, pago: 0, falhou: 0 };
+    let chartBar, chartDonut;
+
+    /* ── kpi stats ───────────────────────────── */
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API}/api/admin/stats`, { headers: authHeader() });
+        if (res.status === 401 || res.status === 403) { window.location.href = '../admin-login.html'; return; }
+        const s = await res.json();
+        if (!res.ok) throw new Error(s.message || 'Erro');
+
+        const kpiGrid = document.getElementById('kpiGrid');
+        kpiGrid.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--green"><i class="fas fa-hand-holding-usd"></i></div>
+            <div>
+              <div class="kpi-label">Receita Total</div>
+              <div class="kpi-value">${currency(s.financeiro.receita_total)}</div>
+              <div class="kpi-sub">pagamentos aprovados</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--teal"><i class="fas fa-calendar-alt"></i></div>
+            <div>
+              <div class="kpi-label">Receita do Mês</div>
+              <div class="kpi-value">${currency(s.financeiro.receita_mes)}</div>
+              <div class="kpi-sub">mês corrente</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--orange"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="kpi-label">Repasses Pendentes</div>
+              <div class="kpi-value">${fmt(s.financeiro.repasses_pendentes)}</div>
+              <div class="kpi-sub">aguardando processamento</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--gold"><i class="fas fa-percentage"></i></div>
+            <div>
+              <div class="kpi-label">Comissão Gerada</div>
+              <div class="kpi-value" id="kpiComissao">—</div>
+              <div class="kpi-sub">calculado dos repasses</div>
+            </div>
+          </div>`;
+      } catch {
+        /* kpi silently fails — repasses data will still load */
+      }
+    }
+
+    /* ── load repasses ───────────────────────── */
+    async function loadRepasses() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = `
+        <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line"></div></td></tr>
+        <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line" style="width:70%"></div></td></tr>
+        <tr class="sk-row"><td colspan="9"><div class="skeleton sk-line" style="width:85%"></div></td></tr>`;
+
+      try {
+        const params = new URLSearchParams({ pagina: currentPage, limite: currentLimit });
+        if (currentStatus) params.set('status', currentStatus);
+
+        const res  = await fetch(`${API}/api/admin/repasses?${params}`, { headers: authHeader() });
+        if (res.status === 401 || res.status === 403) { window.location.href = '../admin-login.html'; return; }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Erro');
+
+        totalPages = data.paginas || 1;
+        const count = data.total || 0;
+        document.getElementById('tableCount').textContent = `(${fmt(count)})`;
+
+        renderTable(data.repasses || []);
+        renderPagination(count);
+        updateCharts(data.repasses || []);
+        updateComissaoKpi(data.repasses || []);
+
+        /* load counts for each tab */
+        loadTabCounts();
+
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="9">
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Erro ao carregar repasses: ${err.message}</p>
+          </div>
+        </td></tr>`;
+      }
+    }
+
+    async function loadTabCounts() {
+      const statuses = ['', 'pendente', 'agendado', 'pago', 'falhou'];
+      const ids = ['countAll', 'countPendente', 'countAgendado', 'countPago', 'countFalhou'];
+      await Promise.all(statuses.map(async (s, i) => {
+        try {
+          const params = new URLSearchParams({ pagina: 1, limite: 1 });
+          if (s) params.set('status', s);
+          const res  = await fetch(`${API}/api/admin/repasses?${params}`, { headers: authHeader() });
+          const data = await res.json();
+          if (res.ok) {
+            counts[s] = data.total || 0;
+            document.getElementById(ids[i]).textContent = fmt(data.total || 0);
+          }
+        } catch { /* ignore */ }
+      }));
+    }
+
+    /* ── render table ────────────────────────── */
+    function renderTable(repasses) {
+      const tbody = document.getElementById('tableBody');
+      if (!repasses.length) {
+        tbody.innerHTML = `<tr><td colspan="9">
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>Nenhum repasse encontrado${currentStatus ? ` com status "${currentStatus}"` : ''}.</p>
+          </div>
+        </td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = repasses.map(r => {
+        const initials = (r.guia?.nome_publico || '?').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+        const badge = statusBadge(r.status_repasse);
+        const canPagar    = r.status_repasse === 'pendente' || r.status_repasse === 'agendado';
+        const canAgendar  = r.status_repasse === 'pendente';
+        const canFalhou   = r.status_repasse === 'pendente' || r.status_repasse === 'agendado';
+
+        return `<tr data-id="${r.id}">
+          <td>
+            <div class="td-guia">
+              <div class="td-avatar">${initials}</div>
+              <div>
+                <div class="td-name">${r.guia?.nome_publico || '—'}</div>
+                <div class="td-sub">${r.guia?.usuario?.email || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="td-mono">${r.reserva?.codigo_reserva || `#${r.id}`}</span></td>
+          <td><span class="td-mono td-value-main">${currency(r.valor_bruto_transacao)}</span></td>
+          <td>
+            <span class="td-mono td-value-comm">-${currency(r.valor_comissao_sistema)}</span>
+            <div class="td-sub">${Number(r.percentual_comissao_aplicado || 0).toFixed(1)}%</div>
+          </td>
+          <td><span class="td-mono td-value-main" style="color:var(--success)">${currency(r.valor_liquido_guia)}</span></td>
+          <td><span class="td-sub">${fmtDate(r.data_prevista_repasse)}</span></td>
+          <td><span class="td-sub">${fmtDate(r.data_efetiva_repasse)}</span></td>
+          <td>${badge}</td>
+          <td>
+            <div class="actions">
+              ${canPagar   ? `<button class="btn-process btn-process--pagar"   onclick="processRepasse(${r.id},'pago')" title="Marcar como pago"><i class="fas fa-check"></i> Pagar</button>` : ''}
+              ${canAgendar ? `<button class="btn-process btn-process--agendar" onclick="processRepasse(${r.id},'agendado')" title="Agendar repasse"><i class="fas fa-calendar"></i> Agendar</button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function statusBadge(status) {
+      const map = {
+        pendente: ['badge--orange', 'Pendente'],
+        agendado: ['badge--blue',   'Agendado'],
+        pago:     ['badge--green',  'Pago'],
+        falhou:   ['badge--red',    'Falhou'],
+      };
+      const [cls, label] = map[status] || ['badge--gray', status];
+      return `<span class="badge ${cls}"><span class="badge-dot"></span>${label}</span>`;
+    }
+
+    /* ── pagination ──────────────────────────── */
+    function renderPagination(total) {
+      const pg = document.getElementById('pagination');
+      const from = total === 0 ? 0 : (currentPage - 1) * currentLimit + 1;
+      const to   = Math.min(currentPage * currentLimit, total);
+
+      let btns = '';
+      const maxVisible = 5;
+      let start = Math.max(1, currentPage - 2);
+      let end   = Math.min(totalPages, start + maxVisible - 1);
+      if (end - start < maxVisible - 1) start = Math.max(1, end - maxVisible + 1);
+
+      if (start > 1) btns += `<button class="page-btn" data-p="1">1</button>${start > 2 ? '<span style="padding:0 .3rem;color:var(--muted)">…</span>' : ''}`;
+      for (let i = start; i <= end; i++) {
+        btns += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-p="${i}">${i}</button>`;
+      }
+      if (end < totalPages) btns += `${end < totalPages - 1 ? '<span style="padding:0 .3rem;color:var(--muted)">…</span>' : ''}<button class="page-btn" data-p="${totalPages}">${totalPages}</button>`;
+
+      pg.innerHTML = `
+        <span class="pagination__info">Exibindo ${from}–${to} de ${fmt(total)} registros</span>
+        <div class="pagination__controls">
+          <button class="page-btn" data-p="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Anterior">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          ${btns}
+          <button class="page-btn" data-p="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Próxima">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>`;
+
+      pg.querySelectorAll('.page-btn[data-p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parseInt(btn.dataset.p);
+          if (!btn.disabled && p >= 1 && p <= totalPages && p !== currentPage) {
+            currentPage = p;
+            loadRepasses();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /* ── charts ──────────────────────────────── */
+    function updateCharts(repasses) {
+      /* bar: valor líquido por mês */
+      const byMonth = {};
+      repasses.forEach(r => {
+        const d  = new Date(r.criado_em || Date.now());
+        const mk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}`;
+        byMonth[mk] = (byMonth[mk] || 0) + Number(r.valor_liquido_guia || 0);
+      });
+      const sortedMonths = Object.keys(byMonth).sort();
+      const monthLabels  = sortedMonths.map(m => {
+        const [y, mo] = m.split('-');
+        return new Date(Number(y), Number(mo) - 1).toLocaleDateString('pt-BR', { month:'short', year:'2-digit' });
+      });
+      const monthValues = sortedMonths.map(m => byMonth[m]);
+
+      const ctxBar = document.getElementById('chartBar').getContext('2d');
+      if (chartBar) chartBar.destroy();
+      chartBar = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: monthLabels.length ? monthLabels : ['—'],
+          datasets: [{
+            label: 'Valor Líquido Repassado',
+            data: monthValues.length ? monthValues : [0],
+            backgroundColor: 'rgba(45,106,79,.75)',
+            borderColor: '#2D6A4F',
+            borderWidth: 1.5,
+            borderRadius: 6,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: { label: ctx => ' ' + currency(ctx.raw) }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(0,0,0,.04)' }, ticks: { font: { family: 'Poppins', size: 11 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(0,0,0,.04)' },
+              ticks: {
+                font: { family: 'Poppins', size: 11 },
+                callback: v => 'R$' + (v >= 1000 ? (v/1000).toFixed(1)+'k' : v)
+              }
+            }
+          }
+        }
+      });
+
+      /* donut: distribuição por status */
+      const statusCount = { pendente: 0, agendado: 0, pago: 0, falhou: 0 };
+      repasses.forEach(r => { if (statusCount[r.status_repasse] !== undefined) statusCount[r.status_repasse]++; });
+      const donutLabels = ['Pendente', 'Agendado', 'Pago', 'Falhou'];
+      const donutData   = [statusCount.pendente, statusCount.agendado, statusCount.pago, statusCount.falhou];
+      const donutColors = ['#D97706', '#2563EB', '#2D6A4F', '#DC2626'];
+
+      const ctxDonut = document.getElementById('chartDonut').getContext('2d');
+      if (chartDonut) chartDonut.destroy();
+      chartDonut = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+          labels: donutLabels,
+          datasets: [{
+            data: donutData,
+            backgroundColor: donutColors.map(c => c + 'CC'),
+            borderColor: donutColors,
+            borderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { family: 'Poppins', size: 11 }, padding: 14, usePointStyle: true }
+            },
+            tooltip: {
+              callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}` }
+            }
+          }
+        }
+      });
+    }
+
+    function updateComissaoKpi(repasses) {
+      const total = repasses.reduce((sum, r) => sum + Number(r.valor_comissao_sistema || 0), 0);
+      const el = document.getElementById('kpiComissao');
+      if (el) el.textContent = currency(total);
+    }
+
+    /* ── process repasse ─────────────────────── */
+    window.processRepasse = async (id, novoStatus) => {
+      const labels = { pago: 'pago', agendado: 'agendado' };
+      const confirmLabel = novoStatus === 'pago' ? 'Confirmar Pagamento' : 'Agendar Repasse';
+      const desc = novoStatus === 'pago'
+        ? 'Isso marcará o repasse como pago e registrará a data efetiva de pagamento. Esta ação não pode ser desfeita.'
+        : 'O repasse será marcado como agendado para processamento futuro.';
+
+      const ok = await confirm({
+        title: novoStatus === 'pago' ? 'Confirmar Pagamento' : 'Agendar Repasse',
+        desc,
+        confirmLabel,
+        iconClass: novoStatus === 'pago' ? 'modal__icon--success' : 'modal__icon--info',
+        iconInner: novoStatus === 'pago' ? 'fa-check' : 'fa-calendar',
+      });
+      if (!ok) return;
+
+      /* disable all buttons in this row */
+      const row = document.querySelector(`tr[data-id="${id}"]`);
+      row?.querySelectorAll('button').forEach(b => { b.disabled = true; });
+
+      try {
+        const res = await fetch(`${API}/api/admin/repasses/${id}/status`, {
+          method: 'PATCH',
+          headers: authHeader(),
+          body: JSON.stringify({ status: novoStatus }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Erro');
+
+        toast(novoStatus === 'pago'
+          ? `Repasse #${id} marcado como pago — ${currency(data.valor_liquido_guia)}`
+          : `Repasse #${id} agendado com sucesso.`);
+        await loadRepasses();
+        await loadStats();
+
+      } catch (err) {
+        toast(`Erro: ${err.message}`, 'error');
+        row?.querySelectorAll('button').forEach(b => { b.disabled = false; });
+      }
+    };
+
+    /* ── filter tabs ─────────────────────────── */
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        currentStatus = tab.dataset.status;
+        currentPage   = 1;
+        loadRepasses();
+      });
+    });
+
+    /* ── limit select ────────────────────────── */
+    document.getElementById('limitSelect').addEventListener('change', e => {
+      currentLimit = parseInt(e.target.value);
+      currentPage  = 1;
+      loadRepasses();
+    });
+
+    /* ── init ────────────────────────────────── */
+    loadStats();
+    loadRepasses();
+  })();
+  </script>
+</body>
+</html>

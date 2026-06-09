@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão do Blog | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --cream:     #FAF8F5;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --ease: cubic-bezier(0.23,1,0.32,1);
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.1);
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* Sidebar (same as dashboard) */
+    .sidebar {
+      position: fixed; top:0; left:0; bottom:0;
+      width: var(--sidebar-w);
+      background: var(--forest);
+      display: flex; flex-direction: column;
+      z-index: 100;
+    }
+    .sidebar__brand { display:flex; align-items:center; gap:.65rem; padding:1.25rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .sidebar__brand-icon { width:38px;height:38px;background:rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--sage);font-size:1rem; }
+    .sidebar__brand-text { font-size:.9rem;font-weight:700;color:#fff; }
+    .sidebar__brand-sub  { font-size:.68rem;color:rgba(255,255,255,.5); }
+    .sidebar__nav { flex:1;overflow-y:auto;padding:1rem 0; }
+    .nav-section-label { font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:.85rem 1.5rem .3rem; }
+    .nav-item a { display:flex;align-items:center;gap:.85rem;padding:.62rem 1.5rem;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;transition:color .2s,background .2s;border-left:3px solid transparent; }
+    .nav-item a:hover,.nav-item.active a { color:#fff;background:rgba(255,255,255,.06);border-left-color:var(--sage); }
+    .nav-item.active a { color:var(--sage); }
+    .nav-item a i { width:18px;text-align:center;font-size:.9rem; }
+    .sidebar__footer { padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.08); }
+    .sidebar__user { display:flex;align-items:center;gap:.75rem;padding:.5rem;border-radius:10px;cursor:pointer; }
+    .sidebar__user-avatar { width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;font-weight:700; }
+    .sidebar__user-name { font-size:.82rem;font-weight:600;color:#fff; }
+    .sidebar__logout { display:flex;align-items:center;gap:.4rem;font-size:.76rem;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;padding:.4rem .5rem;margin-top:.4rem;width:100%;border-radius:6px;transition:color .2s; }
+    .sidebar__logout:hover { color:#fff; }
+
+    /* Header */
+    .header { position:fixed;top:0;left:var(--sidebar-w);right:0;height:var(--header-h);background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;z-index:90; }
+    .header__title { font-size:1.05rem;font-weight:700;color:var(--text); }
+    .header__back { display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--primary);text-decoration:none;padding:.4rem .85rem;border:1.5px solid var(--primary);border-radius:20px;transition:all .2s; }
+    .header__back:hover { background:var(--primary);color:#fff; }
+
+    /* Main */
+    .main { margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:2rem; }
+    .page-header { display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem; }
+    .page-header h1 { font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--text); }
+    .page-header p { font-size:.85rem;color:var(--muted);margin-top:.3rem; }
+    .btn-primary { display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;background:var(--primary);color:#fff;border:none;border-radius:10px;font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s,transform .15s; }
+    .btn-primary:hover { background:var(--forest);transform:translateY(-1px); }
+
+    /* Filter tabs */
+    .filter-tabs { display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap; }
+    .filter-tab { padding:.42rem 1rem;border-radius:20px;border:1.5px solid var(--border);background:var(--white);color:var(--text-mid);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s; }
+    .filter-tab:hover { border-color:var(--primary);color:var(--primary); }
+    .filter-tab.active { background:var(--primary);border-color:var(--primary);color:#fff; }
+
+    /* Card */
+    .card { background:var(--white);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden; }
+
+    /* Table */
+    .admin-table { width:100%;border-collapse:collapse; }
+    .admin-table th { font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.75rem 1rem;text-align:left;background:var(--cream);border-bottom:1px solid var(--border); }
+    .admin-table td { padding:.85rem 1rem;font-size:.84rem;color:var(--text-mid);border-bottom:1px solid var(--border);vertical-align:middle; }
+    .admin-table tr:last-child td { border-bottom:none; }
+    .admin-table tr:hover td { background:rgba(82,183,136,.04); }
+    .truncate { max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .badge { display:inline-block;font-size:.68rem;font-weight:700;padding:.22rem .7rem;border-radius:20px; }
+    .badge--green  { background:var(--sage-lt);color:var(--primary); }
+    .badge--gray   { background:var(--border);color:var(--muted); }
+    .badge--orange { background:rgba(217,119,6,.12);color:var(--warning); }
+
+    /* Action buttons */
+    .actions { display:flex;gap:.25rem; }
+    .action-btn { background:none;border:none;cursor:pointer;padding:.38rem .5rem;border-radius:6px;font-size:.82rem;transition:background .2s,color .2s; }
+    .action-btn--edit   { color:var(--primary); }
+    .action-btn--edit:hover   { background:var(--sage-lt); }
+    .action-btn--view   { color:var(--muted); }
+    .action-btn--view:hover   { background:var(--cream); }
+    .action-btn--toggle { color:var(--warning); }
+    .action-btn--toggle:hover { background:rgba(217,119,6,.1); }
+    .action-btn--delete { color:var(--danger); }
+    .action-btn--delete:hover { background:rgba(220,38,38,.1); }
+
+    /* Empty state */
+    .empty-state { text-align:center;padding:3rem 1.5rem;color:var(--muted); }
+    .empty-state i { font-size:2.5rem;margin-bottom:.75rem;color:var(--border);display:block; }
+
+    /* ── MODAL ─────────────────────────────────────────────────── */
+    .modal-backdrop {
+      display:none;
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.5);
+      backdrop-filter:blur(4px);
+      z-index:200;
+      align-items:center;justify-content:center;
+      padding:1.5rem;
+    }
+    .modal-backdrop.open { display:flex; }
+    .modal {
+      background:var(--white);
+      border-radius:20px;
+      width:100%;max-width:780px;
+      max-height:90vh;
+      overflow-y:auto;
+      animation:modalIn .3s var(--ease) both;
+      box-shadow:0 24px 60px rgba(0,0,0,.2);
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(.96) translateY(16px)} to{opacity:1;transform:none} }
+    .modal__header { display:flex;align-items:center;justify-content:space-between;padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--white);z-index:1; }
+    .modal__title { font-size:1.1rem;font-weight:700;color:var(--text); }
+    .modal__close { background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--muted);padding:.35rem;border-radius:6px;transition:color .2s; }
+    .modal__close:hover { color:var(--text); }
+    .modal__body { padding:1.5rem 1.75rem; }
+    .modal__footer { padding:1.25rem 1.75rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.75rem;position:sticky;bottom:0;background:var(--white); }
+
+    /* Form fields */
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem; }
+    .form-row.full { grid-template-columns:1fr; }
+    .form-group { display:flex;flex-direction:column;gap:.4rem; }
+    label { font-size:.78rem;font-weight:600;color:var(--text); }
+    .form-input {
+      padding:.65rem .9rem;
+      border:1.5px solid var(--border);
+      border-radius:8px;
+      font-family:'Poppins',sans-serif;
+      font-size:.88rem;
+      color:var(--text);
+      outline:none;
+      transition:border-color .2s,box-shadow .2s;
+      background:var(--cream);
+    }
+    .form-input:focus { border-color:var(--primary);box-shadow:0 0 0 3px rgba(45,106,79,.1);background:#fff; }
+    select.form-input { cursor:pointer; }
+    textarea.form-input { resize:vertical;min-height:120px;font-family:'Poppins',sans-serif; }
+    textarea.form-input--tall { min-height:240px;font-family:monospace;font-size:.82rem; }
+    .form-hint { font-size:.72rem;color:var(--muted); }
+
+    .btn-secondary { display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.25rem;background:var(--cream);color:var(--text-mid);border:1.5px solid var(--border);border-radius:8px;font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s; }
+    .btn-secondary:hover { border-color:var(--primary);color:var(--primary); }
+    .btn-saving { opacity:.6;cursor:not-allowed; }
+    .btn-danger { background:#FEF2F2;color:var(--danger);border:1.5px solid #FECACA; }
+    .btn-danger:hover { background:var(--danger);color:#fff;border-color:var(--danger); }
+
+    /* Toast */
+    .toast-container { position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;display:flex;flex-direction:column;gap:.5rem; }
+    .toast { display:flex;align-items:center;gap:.65rem;background:var(--text);color:#fff;padding:.75rem 1.2rem;border-radius:10px;font-size:.84rem;font-weight:500;animation:toastIn .3s var(--ease) both;box-shadow:var(--shadow-md); }
+    @keyframes toastIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    .toast--success { background:var(--success); }
+    .toast--error   { background:var(--danger); }
+
+    @media (max-width:900px) { .sidebar{transform:translateX(-100%)} .main,.header{margin-left:0;left:0} }
+    @media (max-width:600px) { .form-row{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+      <div><div class="sidebar__brand-text">Mantiqueira</div><div class="sidebar__brand-sub">Admin</div></div>
+    </div>
+    <div class="sidebar__nav">
+      <p class="nav-section-label">Principal</p>
+      <div class="nav-item"><a href="../admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></div>
+      <div class="nav-item"><a href="users.html"><i class="fas fa-users"></i> Usuários</a></div>
+      <div class="nav-item"><a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a></div>
+      <div class="nav-item"><a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a></div>
+      <div class="nav-item"><a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a></div>
+      <div class="nav-item"><a href="financial.html"><i class="fas fa-chart-line"></i> Financeiro</a></div>
+      <p class="nav-section-label">Conteúdo</p>
+      <div class="nav-item active"><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></div>
+    </div>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__user-avatar" id="adminInitials">A</div>
+        <div><div class="sidebar__user-name" id="adminName">Admin</div></div>
+      </div>
+      <button class="sidebar__logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="header__title"><i class="fas fa-newspaper" style="color:var(--primary);margin-right:.5rem"></i>Gestão do Blog</span>
+    <a href="../admin-dashboard.html" class="header__back"><i class="fas fa-arrow-left"></i> Dashboard</a>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1>Posts do Blog</h1>
+        <p>Crie, edite e publique artigos para o blog da plataforma.</p>
+      </div>
+      <button class="btn-primary" id="newPostBtn"><i class="fas fa-plus"></i> Novo Post</button>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-status="">Todos</button>
+      <button class="filter-tab" data-status="publicado">Publicados</button>
+      <button class="filter-tab" data-status="rascunho">Rascunhos</button>
+    </div>
+
+    <div class="card">
+      <div id="postsTableWrap">
+        <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Carregando posts...</p></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: Create / Edit Post -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal__header">
+        <span class="modal__title" id="modalTitle">Novo Post</span>
+        <button class="modal__close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal__body">
+        <input type="hidden" id="postId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fTitulo">Título *</label>
+            <input type="text" id="fTitulo" class="form-input" placeholder="Título do artigo">
+          </div>
+          <div class="form-group">
+            <label for="fSlug">Slug *</label>
+            <input type="text" id="fSlug" class="form-input" placeholder="slug-do-artigo">
+            <span class="form-hint">URL amigável — auto gerado do título</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fCategoria">Categoria *</label>
+            <select id="fCategoria" class="form-input">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fStatus">Status</label>
+            <select id="fStatus" class="form-input">
+              <option value="rascunho">Rascunho</option>
+              <option value="publicado">Publicado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="fResumo">Resumo *</label>
+            <textarea id="fResumo" class="form-input" placeholder="Breve descrição do artigo (aparece nos cards do blog)" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="fConteudo">Conteúdo HTML *</label>
+            <textarea id="fConteudo" class="form-input form-input--tall" placeholder="<p>Conteúdo do artigo em HTML...</p>&#10;<h2>Seção</h2>&#10;<p>Parágrafo...</p>"></textarea>
+            <span class="form-hint">Use tags HTML: &lt;p&gt;, &lt;h2&gt;, &lt;h3&gt;, &lt;ul&gt;, &lt;strong&gt;, &lt;blockquote&gt;</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fImagem">URL da Imagem de Destaque</label>
+            <input type="text" id="fImagem" class="form-input" placeholder="assets/images/...">
+          </div>
+          <div class="form-group">
+            <label for="fTags">Tags (separadas por vírgula)</label>
+            <input type="text" id="fTags" class="form-input" placeholder="Trilhas, Aventura, Natureza">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fAutorNome">Nome do Autor</label>
+            <input type="text" id="fAutorNome" class="form-input" placeholder="Nome do autor">
+          </div>
+          <div class="form-group">
+            <label for="fTempoLeitura">Tempo de Leitura (min)</label>
+            <input type="number" id="fTempoLeitura" class="form-input" placeholder="5" min="1">
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="fAutorBio">Bio do Autor</label>
+            <textarea id="fAutorBio" class="form-input" placeholder="Breve bio do autor..." rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fSeoTitle">SEO Title (opcional)</label>
+            <input type="text" id="fSeoTitle" class="form-input" placeholder="Deixe vazio para usar o título">
+          </div>
+          <div class="form-group">
+            <label for="fSeoDesc">SEO Descrição (opcional)</label>
+            <input type="text" id="fSeoDesc" class="form-input" placeholder="Deixe vazio para usar o resumo">
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn-secondary" id="modalCancel">Cancelar</button>
+        <button class="btn-primary" id="modalSave"><i class="fas fa-save"></i> Salvar Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+  (() => {
+    const API       = 'http://localhost:3001';
+    const TOKEN_KEY = 'passeios-da-serra-token';
+    const USER_KEY  = 'passeios-da-serra-current-user';
+    function token() { return localStorage.getItem(TOKEN_KEY); }
+    function authHeader() { return { 'Authorization': `Bearer ${token()}`, 'Content-Type': 'application/json' }; }
+
+    // Auth guard
+    const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (!user || user.tipo_de_usuario !== 'admin') { window.location.href = '../admin-login.html'; }
+
+    if (user) {
+      const init = (user.nome_completo||'A').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      document.getElementById('adminInitials').textContent = init;
+      document.getElementById('adminName').textContent = user.nome_completo?.split(' ')[0] || 'Admin';
+    }
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY);
+      window.location.href = '../admin-login.html';
+    });
+
+    let categories = [];
+    let currentFilter = '';
+    let editingId = null;
+
+    // ── Toast ─────────────────────────────────────────────────────
+    function toast(msg, type='success') {
+      const t = document.createElement('div');
+      t.className = `toast toast--${type}`;
+      t.innerHTML = `<i class="fas fa-${type==='success'?'check':'exclamation-circle'}"></i> ${msg}`;
+      document.getElementById('toastContainer').appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    // ── Load categories ───────────────────────────────────────────
+    async function loadCategories() {
+      const res  = await fetch(`${API}/api/blog/categorias`);
+      categories = await res.json();
+      const sel  = document.getElementById('fCategoria');
+      sel.innerHTML = '<option value="">Selecione...</option>' +
+        categories.map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+    }
+
+    // ── Load posts ────────────────────────────────────────────────
+    async function loadPosts() {
+      const wrap = document.getElementById('postsTableWrap');
+      wrap.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>';
+      try {
+        const url = `${API}/api/admin/blog?limite=50${currentFilter ? '&status=' + currentFilter : ''}`;
+        const res  = await fetch(url, { headers: authHeader() });
+        if (res.status === 403) { window.location.href = '../admin-login.html'; return; }
+        const data = await res.json();
+        if (!data.posts?.length) {
+          wrap.innerHTML = '<div class="empty-state"><i class="fas fa-newspaper"></i><p>Nenhum post encontrado.</p></div>';
+          return;
+        }
+        const rows = data.posts.map(p => {
+          const statusBadge = p.status === 'publicado'
+            ? `<span class="badge badge--green">Publicado</span>`
+            : `<span class="badge badge--gray">Rascunho</span>`;
+          const date = p.publicado_em
+            ? new Date(p.publicado_em).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'})
+            : new Date(p.criado_em).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'});
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--text);font-size:.85rem" class="truncate">${p.titulo}</div>
+                <div style="font-size:.72rem;color:var(--muted)">${p.slug}</div>
+              </td>
+              <td>${p.categoria?.nome || '—'}</td>
+              <td>${statusBadge}</td>
+              <td style="font-size:.8rem">${(p.visualizacoes||0).toLocaleString('pt-BR')}</td>
+              <td style="font-size:.8rem;white-space:nowrap">${date}</td>
+              <td>
+                <div class="actions">
+                  <button class="action-btn action-btn--edit"   onclick="editPost(${p.id})"   title="Editar"><i class="fas fa-pen"></i></button>
+                  <button class="action-btn action-btn--view"   onclick="viewPost('${p.slug}')" title="Ver post"><i class="fas fa-eye"></i></button>
+                  <button class="action-btn action-btn--toggle" onclick="togglePublish(${p.id},'${p.status}')" title="${p.status==='publicado'?'Despublicar':'Publicar'}">
+                    <i class="fas fa-${p.status==='publicado'?'toggle-on':'toggle-off'}"></i>
+                  </button>
+                  <button class="action-btn action-btn--delete" onclick="deletePost(${p.id},'${p.titulo.replace(/'/g,"\\\'")}')" title="Excluir"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
+        wrap.innerHTML = `
+          <table class="admin-table">
+            <thead><tr><th>Título / Slug</th><th>Categoria</th><th>Status</th><th>Views</th><th>Data</th><th>Ações</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      } catch (err) {
+        wrap.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar posts. Backend rodando?</p></div>`;
+      }
+    }
+
+    // ── Filter tabs ───────────────────────────────────────────────
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.status;
+        loadPosts();
+      });
+    });
+
+    // ── Slug auto-gen ─────────────────────────────────────────────
+    document.getElementById('fTitulo').addEventListener('input', (e) => {
+      if (editingId) return;
+      document.getElementById('fSlug').value = e.target.value
+        .toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+        .replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,80);
+    });
+
+    // ── Modal ─────────────────────────────────────────────────────
+    function openModal(post = null) {
+      editingId = post?.id || null;
+      document.getElementById('modalTitle').textContent = post ? 'Editar Post' : 'Novo Post';
+      document.getElementById('postId').value      = post?.id || '';
+      document.getElementById('fTitulo').value     = post?.titulo || '';
+      document.getElementById('fSlug').value       = post?.slug || '';
+      document.getElementById('fResumo').value     = post?.resumo || '';
+      document.getElementById('fConteudo').value   = post?.conteudo || '';
+      document.getElementById('fImagem').value     = post?.imagem_destaque || '';
+      document.getElementById('fAutorNome').value  = post?.autor_nome || '';
+      document.getElementById('fAutorBio').value   = post?.autor_bio || '';
+      document.getElementById('fTempoLeitura').value = post?.tempo_leitura || '';
+      document.getElementById('fSeoTitle').value   = post?.seo_title || '';
+      document.getElementById('fSeoDesc').value    = post?.seo_descricao || '';
+      document.getElementById('fStatus').value     = post?.status || 'rascunho';
+      document.getElementById('fCategoria').value  = post?.categoria_id || '';
+
+      // Tags: parse JSON array → comma-separated string
+      let tagsStr = '';
+      if (post?.tags) {
+        try { tagsStr = JSON.parse(post.tags).join(', '); } catch { tagsStr = post.tags; }
+      }
+      document.getElementById('fTags').value = tagsStr;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalCancel').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+    document.getElementById('newPostBtn').addEventListener('click', () => openModal());
+
+    // ── Save post ─────────────────────────────────────────────────
+    document.getElementById('modalSave').addEventListener('click', async () => {
+      const id        = document.getElementById('postId').value;
+      const titulo    = document.getElementById('fTitulo').value.trim();
+      const slug      = document.getElementById('fSlug').value.trim();
+      const resumo    = document.getElementById('fResumo').value.trim();
+      const conteudo  = document.getElementById('fConteudo').value.trim();
+      const cat_id    = Number(document.getElementById('fCategoria').value);
+      const status    = document.getElementById('fStatus').value;
+
+      if (!titulo || !slug || !resumo || !conteudo || !cat_id) {
+        toast('Preencha todos os campos obrigatórios (*)','error'); return;
+      }
+
+      const tagsRaw = document.getElementById('fTags').value.trim();
+      const tagsArr = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+      const body = {
+        titulo, slug, resumo, conteudo,
+        categoria_id: cat_id,
+        status,
+        imagem_destaque: document.getElementById('fImagem').value.trim() || null,
+        autor_nome: document.getElementById('fAutorNome').value.trim() || null,
+        autor_bio:  document.getElementById('fAutorBio').value.trim() || null,
+        tempo_leitura: Number(document.getElementById('fTempoLeitura').value) || null,
+        seo_title:     document.getElementById('fSeoTitle').value.trim() || null,
+        seo_descricao: document.getElementById('fSeoDesc').value.trim() || null,
+        tags: JSON.stringify(tagsArr),
+        publicado_em: status === 'publicado' ? new Date().toISOString() : null,
+      };
+
+      const saveBtn = document.getElementById('modalSave');
+      saveBtn.classList.add('btn-saving'); saveBtn.disabled = true;
+
+      try {
+        const url    = id ? `${API}/api/blog/${id}` : `${API}/api/blog`;
+        const method = id ? 'PUT' : 'POST';
+        const res    = await fetch(url, { method, headers: authHeader(), body: JSON.stringify(body) });
+        const data   = await res.json();
+        if (!res.ok) { toast(data.message || 'Erro ao salvar', 'error'); return; }
+        toast(id ? 'Post atualizado com sucesso!' : 'Post criado com sucesso!');
+        closeModal(); loadPosts();
+      } catch { toast('Erro de conexão com o servidor', 'error'); }
+      finally { saveBtn.classList.remove('btn-saving'); saveBtn.disabled = false; }
+    });
+
+    // ── Edit ──────────────────────────────────────────────────────
+    window.editPost = async (id) => {
+      try {
+        const res  = await fetch(`${API}/api/admin/blog?limite=200`, { headers: authHeader() });
+        const data = await res.json();
+        const post = data.posts?.find(p => p.id === id);
+        if (post) openModal(post); else toast('Post não encontrado','error');
+      } catch { toast('Erro ao carregar post','error'); }
+    };
+
+    // ── View ──────────────────────────────────────────────────────
+    window.viewPost = (slug) => { window.open(`../blog-post.html?slug=${slug}`, '_blank'); };
+
+    // ── Toggle publish ────────────────────────────────────────────
+    window.togglePublish = async (id, status) => {
+      const newStatus = status === 'publicado' ? 'rascunho' : 'publicado';
+      try {
+        const res = await fetch(`${API}/api/blog/${id}`, {
+          method: 'PUT', headers: authHeader(),
+          body: JSON.stringify({ status: newStatus, publicado_em: newStatus === 'publicado' ? new Date().toISOString() : null }),
+        });
+        if (!res.ok) { toast('Erro ao alterar status','error'); return; }
+        toast(newStatus === 'publicado' ? 'Post publicado!' : 'Post movido para rascunho');
+        loadPosts();
+      } catch { toast('Erro de conexão','error'); }
+    };
+
+    // ── Delete ────────────────────────────────────────────────────
+    window.deletePost = async (id, titulo) => {
+      if (!confirm(`Excluir permanentemente o post "${titulo}"?\n\nEsta ação não pode ser desfeita.`)) return;
+      try {
+        const res = await fetch(`${API}/api/blog/${id}`, { method:'DELETE', headers: authHeader() });
+        if (!res.ok) { toast('Erro ao excluir','error'); return; }
+        toast('Post excluído com sucesso');
+        loadPosts();
+      } catch { toast('Erro de conexão','error'); }
+    };
+
+    // ── Init ─────────────────────────────────────────────────────
+    loadCategories();
+    loadPosts();
+  })();
+  </script>
+</body>
+</html>

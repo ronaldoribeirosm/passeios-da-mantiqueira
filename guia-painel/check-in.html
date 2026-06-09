@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in de Clientes - Painel do Guia - Passeios da Serra</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animation.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
+    <link rel="stylesheet" href="css/guia-check-in.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel-v2.css">
+</head>
+<body class="guide-panel-body">
+    <!-- Overlay da sidebar -->
+    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
+
+    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
+        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="guide-sidebar-profile-block">
+            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
+            <span class="guide-sidebar-name">Guia</span>
+            <span class="guide-sidebar-badge">Guia Verificado</span>
+        </div>
+        <ul class="guide-sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
+            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
+            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
+            <li class="active"><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
+            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
+            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
+            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
+            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
+            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
+        </ul>
+        <div class="guide-sidebar-footer">
+            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
+            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </div>
+    </nav>
+
+    <header class="guide-panel-header">
+        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="guide-header-title">Check-in de Clientes</div>
+        <div class="guide-header-actions">
+            <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens">
+                <i class="fas fa-comments"></i>
+            </a>
+            </div>
+    </header>
+
+    <main class="admin-main guide-main-content" id="guideMainContent">
+        <div class="container-fluid">
+            <div class="admin-page-header">
+                <h1>Check-in de Clientes</h1>
+                <p class="text-muted">Confirme a presença dos participantes inserindo o código de reserva deles.</p>
+            </div>
+
+            <!-- Formulário de verificação de código -->
+            <div class="checkin-card" id="checkinFormCard">
+                <div class="checkin-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h2>Inserir Código de Reserva</h2>
+                <p class="checkin-hint">Peça ao cliente para mostrar o código na página de confirmação do pagamento.</p>
+
+                <form id="checkinForm" class="checkin-form" autocomplete="off">
+                    <div class="checkin-input-group">
+                        <input
+                            type="text"
+                            id="codigoInput"
+                            class="checkin-code-input"
+                            placeholder="Ex: RSV-A1B2C3D4"
+                            maxlength="20"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <button type="submit" class="btn btn-primary btn-verify" id="btnVerificar">
+                            <i class="fas fa-search"></i> Verificar
+                        </button>
+                    </div>
+                    <div id="checkinFormError" class="checkin-form-error" style="display:none;"></div>
+                </form>
+            </div>
+
+            <!-- Card de resultado da verificação -->
+            <div class="checkin-result-card" id="checkinResultCard" style="display:none;">
+                <div class="checkin-result-header" id="checkinResultHeader">
+                    <!-- preenchido pelo JS -->
+                </div>
+                <div class="checkin-result-body">
+                    <div class="checkin-detail-grid">
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-hiking"></i> Passeio</span>
+                            <span class="checkin-detail-value" id="resultPasseio">—</span>
+                        </div>
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-calendar-day"></i> Data e Hora</span>
+                            <span class="checkin-detail-value" id="resultData">—</span>
+                        </div>
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-users"></i> Participantes</span>
+                            <span class="checkin-detail-value" id="resultParticipantes">—</span>
+                        </div>
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-user"></i> Cliente</span>
+                            <span class="checkin-detail-value" id="resultCliente">—</span>
+                        </div>
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-money-bill-wave"></i> Valor</span>
+                            <span class="checkin-detail-value" id="resultValor">—</span>
+                        </div>
+                        <div class="checkin-detail-item">
+                            <span class="checkin-detail-label"><i class="fas fa-ticket-alt"></i> Código</span>
+                            <span class="checkin-detail-value checkin-code-badge" id="resultCodigo">—</span>
+                        </div>
+                    </div>
+
+                    <div class="checkin-actions" id="checkinActions">
+                        <!-- preenchido pelo JS dependendo do estado -->
+                    </div>
+
+                    <button class="btn btn-outline btn-sm" id="btnNovaVerificacao" style="margin-top: 1rem;">
+                        <i class="fas fa-redo"></i> Verificar outro código
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de reservas de hoje -->
+            <div class="checkin-today-section">
+                <div class="checkin-today-header">
+                    <h2><i class="fas fa-list-ul"></i> Reservas de Hoje</h2>
+                    <button class="btn btn-outline btn-sm" id="btnRefreshHoje">
+                        <i class="fas fa-sync-alt"></i> Atualizar
+                    </button>
+                </div>
+                <div id="reservasHojeContainer">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i> Carregando reservas de hoje...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de não-comparecimento -->
+    <div class="modal-overlay" id="naoCompareceuModal" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-box-header">
+                <h3><i class="fas fa-user-times" style="color:#e53935;"></i> Registrar Não-Comparecimento</h3>
+                <button class="modal-close-btn" id="btnFecharModalNaoComp">&times;</button>
+            </div>
+            <div class="modal-box-body">
+                <p>Você está prestes a registrar que o cliente <strong id="naoCompClienteNome">—</strong> <strong>não compareceu</strong> ao passeio.</p>
+                <div class="alert-warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Atenção:</strong> Esta ação só pode ser feita 30 minutos após o horário de início do passeio. O repasse do valor será processado pela plataforma.
+                    </div>
+                </div>
+                <p>Deseja confirmar?</p>
+            </div>
+            <div class="modal-box-footer">
+                <button class="btn btn-outline" id="btnCancelarNaoComp">Cancelar</button>
+                <button class="btn btn-danger" id="btnConfirmarNaoComp">
+                    <i class="fas fa-check"></i> Confirmar Não-Comparecimento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/core/auth.js"></script>
+    <script src="../assets/js/core/passeios.js"></script>
+    <script src="js/guia-painel.js"></script>
+    <script src="js/guia-check-in.js"></script>
+</body>
+</html>

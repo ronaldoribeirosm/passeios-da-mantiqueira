@@ -1,0 +1,524 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoUsuario {
+  cliente
+  guia
+  admin
+}
+
+enum StatusVerificacao {
+  pendente
+  verificado
+  rejeitado
+}
+
+enum TipoDocumento {
+  RG_FRENTE
+  RG_VERSO
+  CNH_FRENTE
+  COMPROVANTE_RESIDENCIA
+  SELFIE_COM_DOC
+  CERTIFICADO_CURSO
+}
+
+enum DificuldadePasseio {
+  facil
+  moderado
+  dificil
+}
+
+enum PoliticaCancelamento {
+  flexivel
+  moderada
+  rigorosa
+  nao_reembolsavel
+}
+
+enum StatusPasseio {
+  ativo
+  rascunho
+  inativo
+  pendente_aprovacao
+  rejeitado
+}
+
+enum StatusReserva {
+  confirmada
+  pendente_pagamento
+  cancelada_pelo_usuario
+  cancelada_pelo_guia
+  concluida
+  nao_compareceu
+}
+
+enum StatusPagamento {
+  pendente
+  aprovado
+  recusado
+  reembolsado
+  chargeback
+}
+
+enum StatusRepasse {
+  pendente
+  pago
+  agendado
+  falhou
+}
+
+enum StatusAvaliacao {
+  pendente_aprovacao
+  aprovada
+  rejeitada
+}
+
+enum TipoOcorrencia {
+  guia_nao_apareceu
+  passeio_cancelado_sem_aviso
+  qualidade_abaixo_esperada
+  seguranca_comprometida
+  outro
+}
+
+enum StatusOcorrencia {
+  aberta
+  em_analise
+  resolvida
+  encerrada
+}
+
+enum CategoriaCusto {
+  MARKETING
+  OPERACAO
+  EQUIPAMENTO
+  TAXAS
+  OUTROS
+}
+
+enum TipoConsentimento {
+  TERMOS_DE_USO
+  POLITICA_DE_PRIVACIDADE
+  COMUNICACOES_MARKETING
+}
+
+
+model Usuario {
+  id                         Int    @id @default(autoincrement())
+  nome_completo              String
+  email                      String    @unique
+  senha_hash                 String
+  telefone                   String?
+  cpf                        String?   @unique
+  data_nascimento            DateTime?
+  avatar_url                 String?
+  bio                        String?
+  
+  endereco_cep               String?
+  endereco_logradouro        String?
+  endereco_numero            String?
+  endereco_complemento       String?
+  endereco_bairro            String?
+  endereco_cidade            String?
+  endereco_estado            String?
+  tipo_de_usuario            TipoUsuario @default(cliente)
+  preferencias_notificacao   Json?
+  email_verificado_em        DateTime?
+  criado_em                  DateTime  @default(now())
+  atualizado_em              DateTime  @updatedAt
+  deleted_at                 DateTime?
+
+
+  
+  dependentes                Dependente[]
+  perfil_guia                PerfilDeGuia?
+  reservas                   Reserva[]
+  avaliacoes                 Avaliacao[]
+  favoritos                  Favorito[]
+  conversa_participantes     ConversaParticipante[]
+  mensagens_enviadas         Mensagem[]
+  notificacoes               Notificacao[]
+  consentimentos             ConsentimentoUsuario[]
+  historico_modificacoes     HistoricoAlteracao[]
+  reserva_participantes      ReservaParticipante[]
+  password_reset             PasswordReset?
+  ocorrencias                Ocorrencia[]
+}
+
+
+
+
+model Dependente {
+  id                       Int    @id @default(autoincrement())
+  responsavel              Usuario   @relation(fields: [responsavel_usuario_id], references: [id])
+  responsavel_usuario_id   Int
+  nome_completo            String
+  data_nascimento          DateTime
+  documento_identidade     String?
+  observacoes_medicas      String?
+  criado_em                DateTime  @default(now())
+  participacoes_reserva    ReservaParticipante[]
+}
+
+model PerfilDeGuia {
+id                   Int       @id @default(autoincrement())
+   usuario              Usuario      @relation(fields: [usuario_id], references: [id])
+   usuario_id           Int       @unique
+   nome_publico         String
+   tagline              String?
+   bio_publica          String?
+   numero_cadastur      String?      @unique
+  status_verificacao   StatusVerificacao @default(pendente)
+  criado_em            DateTime     @default(now())
+  atualizado_em        DateTime     @updatedAt
+  documentos           Documento[]
+  passeios             Passeio[]
+  repasses             Repasse[]
+  bloqueios            BloqueioCalendario[]
+  }
+
+model Documento {
+  id                  Int            @id @default(autoincrement())
+  perfil_de_guia      PerfilDeGuia      @relation(fields: [perfil_de_guia_id], references: [id])
+  perfil_de_guia_id   Int
+  tipo_documento      TipoDocumento
+  url_arquivo         String
+  status_verificacao  StatusVerificacao @default(pendente)
+  observacoes_admin   String?
+  criado_em           DateTime          @default(now())
+  atualizado_em       DateTime          @updatedAt
+}
+
+ model Categoria {
+   id        Int       @id @default(autoincrement())
+   nome      String    @unique
+   slug      String    @unique
+   icone     String?
+   passeios  Passeio[]
+ }
+
+ model Tag {
+   id        Int          @id @default(autoincrement())
+   nome      String       @unique
+   slug      String       @unique
+   passeios  PasseioTag[]
+ }
+
+ model Passeio {
+   id                       Int               @id @default(autoincrement())
+   guia                     PerfilDeGuia         @relation(fields: [guia_id], references: [id])
+   guia_id                  Int
+   categoria                Categoria            @relation(fields: [categoria_id], references: [id])
+   categoria_id             Int
+   titulo                   String @unique // Adicionar @unique aqui
+   descricao_curta          String
+   descricao_longa          String
+   preco                    Decimal
+   duracao_horas            Decimal
+   dificuldade              DificuldadePasseio
+   localizacao_geral        String
+   localizacao_detalhada    String?
+   link_Maps                String?
+   politica_cancelamento    PoliticaCancelamento
+   status                   StatusPasseio        @default(rascunho)
+   itens_inclusos           Json?
+   requisitos               String?
+   imagem_principal_url     String?
+   galeria_imagens_urls     Json?
+   criado_em                DateTime             @default(now())
+   atualizado_em            DateTime             @updatedAt
+   deleted_at               DateTime?
+   tags                     PasseioTag[]
+   datas_disponiveis        DataDisponivel[]
+   reservas                 Reserva[]
+   avaliacoes               Avaliacao[]
+   favoritos                Favorito[]
+   conversa                 Conversa?
+ }
+
+ model PasseioTag {
+   passeio      Passeio @relation(fields: [passeio_id], references: [id])
+   passeio_id   Int
+   tag          Tag     @relation(fields: [tag_id], references: [id])
+   tag_id       Int
+   @@id([passeio_id, tag_id])
+ }
+
+model DataDisponivel {
+  id               Int    @id @default(autoincrement())
+  passeio          Passeio   @relation(fields: [passeio_id], references: [id])
+  passeio_id       Int
+  data_hora_inicio DateTime
+  vagas_maximas    Int
+  vagas_ocupadas   Int       @default(0)
+  reservas         Reserva[]
+  @@unique([passeio_id, data_hora_inicio])
+}
+
+model Reserva {
+  id                     Int                @id @default(autoincrement())
+  codigo_reserva         String                @unique
+  usuario                Usuario               @relation(fields: [usuario_id], references: [id])
+  usuario_id             Int
+  passeio                Passeio               @relation(fields: [passeio_id], references: [id])
+  passeio_id             Int
+  data_disponivel        DataDisponivel        @relation(fields: [data_disponivel_id], references: [id])
+  data_disponivel_id     Int
+  valor_total            Decimal
+  status_reserva         StatusReserva         @default(pendente_pagamento)
+  observacoes_cliente    String?
+  data_reserva           DateTime              @default(now())
+  atualizado_em          DateTime              @updatedAt
+  participantes          ReservaParticipante[]
+  pagamento              Pagamento?
+  avaliacao              Avaliacao?
+  repasses               Repasse[]
+  ocorrencias            Ocorrencia[]
+}
+
+model ReservaParticipante {
+  id            Int      @id @default(autoincrement())
+  reserva       Reserva     @relation(fields: [reserva_id], references: [id])
+  reserva_id    Int
+  usuario       Usuario?    @relation(fields: [usuario_id], references: [id])
+  usuario_id    Int?
+  dependente    Dependente? @relation(fields: [dependente_id], references: [id])
+  dependente_id Int?
+  @@index([usuario_id])
+  @@index([dependente_id])
+}
+
+model Pagamento {
+  id                     Int        @id @default(autoincrement())
+  reserva                Reserva       @relation(fields: [reserva_id], references: [id])
+  reserva_id             Int        @unique
+  gateway_nome           String
+  gateway_transacao_id   String        @unique
+  status                 StatusPagamento @default(pendente)
+  valor                  Decimal
+  metodo_pagamento       String?
+  dados_pagamento        Json?
+  criado_em              DateTime      @default(now())
+  atualizado_em          DateTime      @updatedAt
+  repasse                Repasse?
+}
+
+model Repasse {
+  id                            Int        @id @default(autoincrement())
+  pagamento                     Pagamento     @relation(fields: [pagamento_id], references: [id])
+  pagamento_id                  Int        @unique
+  reserva                       Reserva       @relation(fields: [reserva_id], references: [id])
+  reserva_id                    Int
+  guia                          PerfilDeGuia  @relation(fields: [guia_id], references: [id])
+  guia_id                       Int
+  valor_bruto_transacao         Decimal
+  percentual_comissao_aplicado  Decimal
+  valor_comissao_sistema        Decimal
+  valor_liquido_guia            Decimal
+  status_repasse                StatusRepasse @default(pendente)
+  data_prevista_repasse         DateTime?
+  data_efetiva_repasse          DateTime?
+  gateway_repasse_id            String?
+  criado_em                     DateTime      @default(now())
+  atualizado_em                 DateTime      @updatedAt
+}
+
+model Avaliacao {
+  id                Int          @id @default(autoincrement())
+  usuario           Usuario         @relation(fields: [usuario_id], references: [id])
+  usuario_id        Int
+  passeio           Passeio         @relation(fields: [passeio_id], references: [id])
+  passeio_id        Int
+  reserva           Reserva?        @relation(fields: [reserva_id], references: [id])
+  reserva_id        Int?         @unique
+  nota              Int
+  titulo            String?
+  comentario        String?
+  resposta_do_guia  String?
+  status            StatusAvaliacao @default(pendente_aprovacao)
+  data_avaliacao    DateTime        @default(now())
+  data_resposta     DateTime?
+}
+
+model Favorito {
+  usuario      Usuario @relation(fields: [usuario_id], references: [id])
+  usuario_id   Int
+  passeio      Passeio @relation(fields: [passeio_id], references: [id])
+  passeio_id   Int
+  criado_em    DateTime @default(now())
+  @@id([usuario_id, passeio_id])
+}
+
+model Conversa {
+  id                   Int                 @id @default(autoincrement())
+  passeio              Passeio?               @relation(fields: [passeio_id], references: [id])
+  passeio_id           Int?                @unique
+  criado_em            DateTime               @default(now())
+  atualizado_em        DateTime               @updatedAt
+  participantes        ConversaParticipante[]
+  mensagens            Mensagem[]
+}
+
+model ConversaParticipante {
+  conversa           Conversa @relation(fields: [conversa_id], references: [id])
+  conversa_id        Int
+  usuario            Usuario  @relation(fields: [usuario_id], references: [id])
+  usuario_id         Int
+  data_ultima_leitura DateTime?
+  @@id([conversa_id, usuario_id])
+}
+
+model Mensagem {
+  id           Int   @id @default(autoincrement())
+  conversa     Conversa @relation(fields: [conversa_id], references: [id])
+  conversa_id  Int
+  remetente    Usuario  @relation(fields: [remetente_id], references: [id])
+  remetente_id Int
+  conteudo     String
+  criado_em    DateTime @default(now())
+}
+
+model Notificacao {
+  id                String    @id @default(uuid())
+  destinatario      Usuario   @relation(fields: [destinatario_id], references: [id])
+  destinatario_id   Int
+  tipo_notificacao  String?
+  mensagem          String
+  link_url          String?
+  data_leitura      DateTime?
+  criado_em         DateTime  @default(now())
+  @@index([destinatario_id, data_leitura])
+}
+
+model CustoOperacional {
+  id                Int         @id @default(autoincrement())
+  descricao         String
+  valor             Decimal
+  categoria         CategoriaCusto
+  data_custo        DateTime
+  comprovante_url   String?
+  observacoes       String?
+  criado_em         DateTime       @default(now())
+}
+
+model PasswordReset {
+  email        String   @id @unique
+  usuario      Usuario  @relation(fields: [email], references: [email])
+  token_hash   String
+  expires_at   DateTime
+  criado_em    DateTime @default(now())
+}
+
+model ConsentimentoUsuario {
+  id                  Int            @id @default(autoincrement())
+  usuario             Usuario           @relation(fields: [usuario_id], references: [id])
+  usuario_id          Int
+  tipo_consentimento  TipoConsentimento
+  versao              String?
+  status              Boolean // true para concedido, false para revogado
+  ip_address          String?
+  user_agent          String?
+  data_registro       DateTime          @default(now())
+}
+
+model HistoricoAlteracao {
+  id                        Int   @id @default(autoincrement())
+  usuario_modificador       Usuario? @relation(fields: [usuario_modificador_id], references: [id])
+  usuario_modificador_id    Int?
+  tabela_modificada         String
+  registro_id               Int
+  valor_antigo              String?
+  valor_novo                String?
+  data_modificacao          DateTime @default(now())
+}
+
+model BloqueioCalendario {
+  id          Int          @id @default(autoincrement())
+  guia        PerfilDeGuia @relation(fields: [guia_id], references: [id])
+  guia_id     Int
+  data_inicio DateTime
+  data_fim    DateTime
+  tipo        String       @default("dia_inteiro")
+  motivo      String?
+  criado_em   DateTime     @default(now())
+
+  @@index([guia_id])
+}
+
+model Ocorrencia {
+  id               Int              @id @default(autoincrement())
+  reserva          Reserva          @relation(fields: [reserva_id], references: [id])
+  reserva_id       Int
+  reportado_por    Usuario          @relation(fields: [usuario_id], references: [id])
+  usuario_id       Int
+  tipo             TipoOcorrencia
+  descricao        String
+  status           StatusOcorrencia @default(aberta)
+  resolucao_admin  String?
+  criado_em        DateTime         @default(now())
+  atualizado_em    DateTime         @updatedAt
+
+  @@index([reserva_id])
+  @@index([usuario_id])
+}
+
+// ─── CONTATO ───────────────────────────────────────────────────────
+
+model MensagemContato {
+  id         Int      @id @default(autoincrement())
+  nome       String
+  email      String
+  assunto    String
+  mensagem   String
+  ip_address String?
+  lida       Boolean  @default(false)
+  criado_em  DateTime @default(now())
+
+  @@index([criado_em])
+}
+
+// ─── BLOG ──────────────────────────────────────────────────────────
+
+model CategoriaBlog {
+  id        Int        @id @default(autoincrement())
+  nome      String     @unique
+  slug      String     @unique
+  cor       String?
+  icone     String?
+  posts     PostBlog[]
+  criado_em DateTime   @default(now())
+}
+
+model PostBlog {
+  id               Int           @id @default(autoincrement())
+  titulo           String
+  slug             String        @unique
+  resumo           String
+  conteudo         String
+  imagem_destaque  String?
+  imagem_alt       String?
+  autor_nome       String?
+  autor_avatar_url String?
+  autor_bio        String?
+  categoria        CategoriaBlog @relation(fields: [categoria_id], references: [id])
+  categoria_id     Int
+  tags             String?
+  status           String        @default("rascunho")
+  tempo_leitura    Int?
+  visualizacoes    Int           @default(0)
+  seo_title        String?
+  seo_descricao    String?
+  publicado_em     DateTime?
+  criado_em        DateTime      @default(now())
+  atualizado_em    DateTime      @updatedAt
+
+  @@index([status, publicado_em])
+  @@index([categoria_id])
+}

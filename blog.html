@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── SEO Primary ──────────────────────────────────────────── -->
+  <title>Blog - Trilhas, Aventuras e Dicas da Serra da Mantiqueira | Passeios da Mantiqueira</title>
+  <meta name="description" content="Artigos, guias de trilhas, gastronomia e dicas de viagem sobre a Serra da Mantiqueira. Inspire-se para sua próxima aventura em Campos do Jordão e região.">
+  <meta name="keywords" content="Serra da Mantiqueira, trilhas, Campos do Jordão, ecoturismo, blog aventura, dicas viagem, Pedra do Baú">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Passeios da Mantiqueira">
+  <link rel="canonical" href="https://passeiosdamantiqueira.com.br/blog.html">
+
+  <!-- ── Open Graph ────────────────────────────────────────────── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="Passeios da Mantiqueira">
+  <meta property="og:title"       content="Blog - Trilhas, Aventuras e Dicas da Serra da Mantiqueira">
+  <meta property="og:description" content="Artigos, guias de trilhas, gastronomia e dicas de viagem sobre a Serra da Mantiqueira.">
+  <meta property="og:image"       content="https://passeiosdamantiqueira.com.br/assets/images/BannerPasseiosDaMantiqueira.jpg">
+  <meta property="og:url"         content="https://passeiosdamantiqueira.com.br/blog.html">
+  <meta property="og:locale"      content="pt_BR">
+
+  <!-- ── Twitter Card ─────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Blog - Trilhas e Aventuras na Mantiqueira">
+  <meta name="twitter:description" content="Guias, trilhas, gastronomia e segredos da Serra da Mantiqueira.">
+  <meta name="twitter:image"       content="https://passeiosdamantiqueira.com.br/assets/images/BannerPasseiosDaMantiqueira.jpg">
+
+  <!-- ── JSON-LD Structured Data ──────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Blog Passeios da Mantiqueira",
+    "description": "Artigos, guias de trilhas e dicas de viagem sobre a Serra da Mantiqueira",
+    "url": "https://passeiosdamantiqueira.com.br/blog.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passeios da Mantiqueira",
+      "url": "https://passeiosdamantiqueira.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://passeiosdamantiqueira.com.br/assets/images/logo.png"
+      }
+    },
+    "inLanguage": "pt-BR"
+  }
+  </script>
+
+  <!-- ── Fonts ─────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ── Styles ────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animation.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Hamburger (sidebar injected by sidebar.js) -->
+  <button class="menu-toggle" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <main id="main-content">
+
+    <!-- ══════════════════════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════════════════════════ -->
+    <section class="blog-hero" aria-label="Cabeçalho do blog">
+      <div class="blog-hero__bg">
+        <img
+          src="assets/images/BannerPasseiosDaMantiqueira.jpg"
+          alt=""
+          class="blog-hero__img"
+          aria-hidden="true"
+          loading="eager"
+        >
+        <div class="blog-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="container">
+        <div class="blog-hero__content">
+          <p class="blog-hero__eyebrow animate-on-scroll" data-animation="fadeInDown">
+            Nosso Diário de Aventuras
+          </p>
+          <h1 class="blog-hero__title animate-on-scroll" data-animation="fadeInUp" data-delay="0.05s">
+            Histórias e Dicas<br>da Mantiqueira
+          </h1>
+          <p class="blog-hero__subtitle animate-on-scroll" data-animation="fadeInUp" data-delay="0.12s">
+            Guias completos, trilhas secretas, gastronomia e inspiração para sua próxima aventura na Serra.
+          </p>
+          <div class="animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
+            <form class="blog-hero__search" id="blogHeroSearchForm" role="search" aria-label="Buscar no blog">
+              <div class="blog-hero__search-inner">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="blogSearchInput"
+                  placeholder="Trilhas, gastronomia, dicas..."
+                  aria-label="Buscar artigos no blog"
+                  autocomplete="off"
+                >
+                <button type="submit" class="blog-hero__search-btn" aria-label="Buscar">
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CONTEÚDO PRINCIPAL
+    ══════════════════════════════════════════════════════════════ -->
+    <div class="blog-content">
+      <div class="container">
+
+        <!-- Post em Destaque -->
+        <section
+          class="blog-featured"
+          id="blogFeaturedSection"
+          aria-label="Post em destaque"
+          aria-live="polite"
+        >
+          <!-- Preenchido dinamicamente por blog.js -->
+        </section>
+
+        <!-- Layout Principal: Posts + Sidebar -->
+        <div class="blog-layout">
+
+          <!-- ── Coluna de Posts ──────────────────────────────── -->
+          <div class="blog-posts-column">
+
+            <!-- Filtro por Categoria -->
+            <nav class="blog-filter" aria-label="Filtrar por categoria">
+              <div class="blog-filter__inner" id="blogCategoryFilter" role="list">
+                <button
+                  class="blog-filter__btn active"
+                  data-slug="all"
+                  aria-pressed="true"
+                  role="listitem"
+                >
+                  Todos
+                </button>
+                <!-- Categorias carregadas dinamicamente -->
+              </div>
+            </nav>
+
+            <!-- Barra de Resultado/Ordenação -->
+            <div class="blog-sort-bar">
+              <span class="blog-count" id="blogCount" aria-live="polite">Carregando artigos...</span>
+              <select
+                class="blog-sort-select"
+                id="blogSortSelect"
+                aria-label="Ordenar artigos"
+              >
+                <option value="recentes">Mais recentes</option>
+                <option value="populares">Mais populares</option>
+              </select>
+            </div>
+
+            <!-- Grade de Posts -->
+            <div
+              class="blog-grid"
+              id="blogGrid"
+              role="list"
+              aria-label="Lista de artigos do blog"
+              aria-live="polite"
+            >
+              <!-- Skeleton de carregamento -->
+              <div class="blog-grid__skeleton" id="blogSkeleton" aria-hidden="true">
+                <div class="post-card-skeleton">
+                  <div class="skeleton-img"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line w-20" style="margin-bottom:12px"></div>
+                    <div class="skeleton-line w-80" style="height:18px; margin-bottom:8px"></div>
+                    <div class="skeleton-line w-60" style="height:18px; margin-bottom:16px"></div>
+                    <div class="skeleton-line w-70"></div>
+                    <div class="skeleton-line w-40"></div>
+                  </div>
+                </div>
+                <div class="post-card-skeleton">
+                  <div class="skeleton-img"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line w-20" style="margin-bottom:12px"></div>
+                    <div class="skeleton-line w-80" style="height:18px; margin-bottom:8px"></div>
+                    <div class="skeleton-line w-60" style="height:18px; margin-bottom:16px"></div>
+                    <div class="skeleton-line w-70"></div>
+                    <div class="skeleton-line w-40"></div>
+                  </div>
+                </div>
+                <div class="post-card-skeleton">
+                  <div class="skeleton-img"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line w-20" style="margin-bottom:12px"></div>
+                    <div class="skeleton-line w-80" style="height:18px; margin-bottom:8px"></div>
+                    <div class="skeleton-line w-60" style="height:18px; margin-bottom:16px"></div>
+                    <div class="skeleton-line w-70"></div>
+                    <div class="skeleton-line w-40"></div>
+                  </div>
+                </div>
+                <div class="post-card-skeleton">
+                  <div class="skeleton-img"></div>
+                  <div class="skeleton-content">
+                    <div class="skeleton-line w-20" style="margin-bottom:12px"></div>
+                    <div class="skeleton-line w-80" style="height:18px; margin-bottom:8px"></div>
+                    <div class="skeleton-line w-60" style="height:18px; margin-bottom:16px"></div>
+                    <div class="skeleton-line w-70"></div>
+                    <div class="skeleton-line w-40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Estado Vazio -->
+            <div class="blog-empty" id="blogEmpty" hidden>
+              <div class="blog-empty__icon">
+                <i class="fas fa-mountain" aria-hidden="true"></i>
+              </div>
+              <h3>Nenhum artigo encontrado</h3>
+              <p>Tente outros termos de busca ou navegue pelas categorias acima.</p>
+              <button class="btn btn-primary" id="clearBlogFilters" type="button">
+                Ver todos os artigos
+              </button>
+            </div>
+
+            <!-- Paginação -->
+            <nav
+              class="blog-pagination"
+              id="blogPagination"
+              aria-label="Páginas de artigos"
+            ></nav>
+
+          </div><!-- /.blog-posts-column -->
+
+          <!-- ── Sidebar ───────────────────────────────────────── -->
+          <aside class="blog-sidebar" aria-label="Barra lateral">
+
+            <!-- Busca -->
+            <div class="sidebar-widget sidebar-widget--search">
+              <form role="search" id="sidebarSearchForm" aria-label="Busca rápida">
+                <div class="sidebar-search-inner">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    id="sidebarSearchInput"
+                    placeholder="Buscar no blog..."
+                    aria-label="Buscar artigos"
+                    autocomplete="off"
+                  >
+                </div>
+              </form>
+            </div>
+
+            <!-- Categorias -->
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Categorias</h2>
+              <ul class="sidebar-cat-list" id="sidebarCategories" aria-label="Categorias do blog">
+                <li><div class="skeleton-line w-80" style="margin:8px 0"></div></li>
+                <li><div class="skeleton-line w-60" style="margin:8px 0"></div></li>
+                <li><div class="skeleton-line w-70" style="margin:8px 0"></div></li>
+              </ul>
+            </div>
+
+            <!-- Posts Recentes -->
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Artigos Recentes</h2>
+              <ul class="sidebar-recent-list" id="sidebarRecent" aria-label="Artigos recentes">
+                <!-- Preenchido dinamicamente -->
+              </ul>
+            </div>
+
+            <!-- Tags -->
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Tags</h2>
+              <div class="sidebar-tag-cloud" id="sidebarTags" aria-label="Tags populares">
+                <!-- Preenchido dinamicamente -->
+              </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="sidebar-widget sidebar-widget--newsletter">
+              <div class="newsletter-widget__icon" aria-hidden="true">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <h2 class="sidebar-widget__title" style="color:rgba(255,255,255,.5); border-color:rgba(255,255,255,.1)">
+                Newsletter
+              </h2>
+              <h3>Aventuras na sua caixa de entrada</h3>
+              <p>Receba dicas, trilhas e histórias exclusivas sobre a Mantiqueira direto no seu e-mail.</p>
+              <form class="newsletter-form" id="newsletterForm" aria-label="Inscrição na newsletter" novalidate>
+                <input
+                  type="email"
+                  id="newsletterEmail"
+                  placeholder="Seu melhor e-mail"
+                  aria-label="Endereço de e-mail"
+                  autocomplete="email"
+                  required
+                >
+                <button type="submit" class="btn-newsletter">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i> Quero receber
+                </button>
+              </form>
+              <p class="newsletter-success" id="newsletterSuccess" role="status">
+                <i class="fas fa-check-circle"></i> Inscrito com sucesso! Obrigado.
+              </p>
+            </div>
+
+          </aside>
+
+        </div><!-- /.blog-layout -->
+      </div><!-- /.container -->
+    </div><!-- /.blog-content -->
+
+  </main><!-- /#main-content -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scripts ──────────────────────────────────────────────── -->
+  <script src="assets/js/core/main.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/sidebar.js"></script>
+  <script src="assets/js/pages/blog.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    // Hero image loaded — start subtle zoom out
+    document.querySelector('.blog-hero__img').addEventListener('load', function() {
+      document.querySelector('.blog-hero').classList.add('loaded');
+    });
+    if (document.querySelector('.blog-hero__img').complete) {
+      document.querySelector('.blog-hero').classList.add('loaded');
+    }
+  </script>
+
+</body>
+</html>

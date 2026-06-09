@@ -1,0 +1,1339 @@
+/* ================================================================
+   guia-painel-v2.css  — Layout fix + Design polish
+   Carregado APÓS guia-painel.css e Font Awesome.
+   Anula os conflitos do admin.css e padroniza o visual.
+   ================================================================ */
+
+/* ── 0. VARIÁVEIS ──────────────────────────────────────────────── */
+:root {
+  --gp-primary:       #1B5E20;
+  --gp-primary-rgb:   27, 94, 32;
+  --gp-gold:          #D4AF37;
+  --gp-header-h:      60px;
+
+  --gp-ease-out:      cubic-bezier(0.23, 1, 0.32, 1);
+  --gp-ease-drawer:   cubic-bezier(0.32, 0.72, 0, 1);
+
+  --gp-shadow-sm:     0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.05);
+  --gp-shadow-md:     0 2px 8px rgba(0,0,0,.08), 0 6px 24px rgba(0,0,0,.07);
+  --gp-shadow-hover:  0 4px 14px rgba(0,0,0,.10), 0 10px 32px rgba(0,0,0,.08);
+
+  --gp-radius:        12px;
+  --gp-radius-sm:     8px;
+
+  /* RGB para badges/ícones */
+  --admin-danger-rgb:  229, 57, 53;
+  --admin-success-rgb: 56, 142, 60;
+  --admin-warning-rgb: 251, 192, 45;
+  --admin-info-rgb:    25, 118, 210;
+}
+
+
+/* ================================================================
+   1. RESET DE CONFLITOS admin.css
+   ================================================================ */
+
+/* admin.css injeta margin-left e margin-top no .admin-main.
+   Para o painel do guia (sidebar overlay), ambos devem ser zero. */
+.guide-panel-body .admin-main,
+.admin-main.guide-main-content {
+  margin-left: 0 !important;
+  margin-top:  0 !important;
+}
+
+/* Corpo da página: padding-top = altura do header fixo */
+.guide-panel-body {
+  margin:  0 !important;
+  padding: 0 !important;
+  padding-top: var(--gp-header-h) !important;
+  background: #f4f6f8 !important;
+}
+
+/* Área de conteúdo principal */
+.guide-main-content {
+  padding: 1.5rem !important;
+  min-height: calc(100vh - var(--gp-header-h));
+  box-sizing: border-box;
+}
+
+/* Container interno sem padding extra */
+.guide-main-content .container-fluid {
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* Mensagens: layout full-height especial — seletor duplo vence os media queries */
+.admin-main.guide-messages-main,
+.guide-messages-main.guide-main-content {
+  padding: 0 !important;
+  height: calc(100vh - var(--gp-header-h)) !important;
+  overflow: hidden !important;
+}
+
+/* ================================================================
+   2. HEADER FIXO — largura total
+   ================================================================ */
+.guide-panel-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: var(--gp-header-h) !important;
+  z-index: 1030 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: .625rem !important;
+  padding: 0 1.25rem !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e8ecf0 !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,.05) !important;
+}
+
+.guide-header-title {
+  flex: 1;
+  min-width: 0;          /* permite encolher com overflow:hidden no flex */
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--gp-primary) !important;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 .5rem;      /* espaço entre o ícone e o texto */
+}
+
+.guide-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-shrink: 0;
+}
+
+
+/* ================================================================
+   3. HAMBURGER — sempre visível
+   ================================================================ */
+.guide-menu-toggle,
+button.guide-menu-toggle,
+.menu-toggle.guide-menu-toggle {
+  display:         flex !important;
+  flex-direction:  column !important;
+  justify-content: space-between !important;
+  align-items:     center !important;
+  width:  40px !important;
+  height: 40px !important;
+  padding: 10px 9px !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  background: rgba(27,94,32,0.08) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  outline: none;
+  position: static !important;
+  z-index: auto !important;
+  box-shadow: none !important;
+  top: auto !important;
+  left: auto !important;
+  transition: background 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+
+.guide-menu-toggle:hover,
+button.guide-menu-toggle:hover,
+.menu-toggle.guide-menu-toggle:hover {
+  background: rgba(27,94,32,0.15) !important;
+  transform: scale(1.05) !important;
+}
+
+.guide-menu-toggle span,
+button.guide-menu-toggle span,
+.menu-toggle.guide-menu-toggle span {
+  display:    block !important;
+  width:      20px !important;
+  height:     2px !important;
+  background: var(--gp-primary) !important;
+  border-radius: 3px !important;
+  flex-shrink: 0 !important;
+  transition: transform 240ms var(--gp-ease-out),
+              opacity   180ms ease !important;
+}
+
+
+/* ================================================================
+   4. SIDEBAR
+   ================================================================ */
+.admin-sidebar.guide-sidebar {
+  top: 0 !important;
+  left: -300px !important;
+  width: 270px !important;
+  z-index: 1050 !important;
+  transition: left .36s var(--gp-ease-drawer) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.admin-sidebar.guide-sidebar.open { left: 0 !important; }
+
+/* Botão X — absoluto dentro da sidebar (não interfere com o fluxo) */
+.guide-sidebar-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 9px !important;
+  color: rgba(255,255,255,.7) !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: background 0.18s ease, color 0.18s ease,
+              transform 0.22s cubic-bezier(0.34,1.56,0.64,1) !important;
+  z-index: 2 !important;
+}
+.guide-sidebar-close:hover {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+  transform: rotate(90deg) scale(1.05) !important;
+}
+
+/* Profile block — espaço no topo para não ficar sob o botão X */
+.guide-sidebar-profile-block {
+  padding: 3rem 1rem 1rem !important;
+  margin-top: 0 !important;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.guide-sidebar-overlay {
+  transition: opacity .25s ease-out, visibility .25s ease-out !important;
+}
+
+
+/* ================================================================
+   5. KPI CARDS
+   ================================================================ */
+.admin-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 1rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.admin-kpi-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  padding: 1.1rem 1.25rem !important;
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  box-shadow: var(--gp-shadow-sm) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+  transition: transform 180ms var(--gp-ease-out),
+              box-shadow 180ms var(--gp-ease-out) !important;
+}
+
+.admin-kpi-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--gp-shadow-hover) !important;
+}
+
+.kpi-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.kpi-content h3 {
+  font-size: .75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .05em !important;
+  color: #78909c !important;
+  margin: 0 0 .3rem !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-value {
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+  color: #1a2332 !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+
+.kpi-subtext {
+  font-size: .75rem !important;
+  color: #90a4ae !important;
+  margin: .2rem 0 0 !important;
+  opacity: 1 !important;
+}
+
+.kpi-icon {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  flex-shrink: 0 !important;
+}
+
+.kpi-link {
+  font-size: .8rem;
+  color: var(--gp-primary);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: .3rem;
+}
+.kpi-link:hover { text-decoration: underline; }
+
+
+/* ================================================================
+   6. CHART ROW / CARDS DE GRÁFICO
+   ================================================================ */
+.admin-chart-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.admin-chart-card,
+.guide-panel-card {
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  box-shadow: var(--gp-shadow-sm) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+  overflow: hidden;
+}
+
+.chart-header {
+  padding: .875rem 1.25rem;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.chart-header h3 {
+  font-size: .9rem !important;
+  font-weight: 700 !important;
+  color: #1a2332 !important;
+  margin: 0 !important;
+}
+
+.chart-container {
+  padding: 1rem;
+}
+
+
+/* ================================================================
+   7. PAGE HEADER
+   ================================================================ */
+.admin-page-header {
+  margin-bottom: 1.25rem !important;
+}
+
+.admin-page-header h1 {
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: #1a2332 !important;
+  letter-spacing: -.02em !important;
+  margin: 0 0 .25rem !important;
+}
+
+.admin-page-header .text-muted {
+  font-size: .875rem !important;
+  color: #90a4ae !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+}
+
+
+/* ================================================================
+   8. BADGE SYSTEM
+   ================================================================ */
+.badge,
+[class^="badge-status-"],
+[class*=" badge-status-"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+
+.badge-status-active,
+.badge-status-confirmed  { background: #e8f5e9; color: #2e7d32; }
+.badge-status-inactive   { background: #f5f5f5; color: #757575; }
+.badge-status-pending    { background: #fff8e1; color: #e65100; }
+.badge-status-completed  { background: #e3f2fd; color: #1565c0; }
+.badge-status-draft      { background: #f3e5f5; color: #6a1b9a; }
+.badge-status-rejected   { background: #ffebee; color: #c62828; }
+.badge-status-no_show    { background: #f5f5f5; color: #757575; }
+.badge-status-cancelled_user,
+.badge-status-cancelled_guide { background: #ffebee; color: #c62828; }
+
+
+/* ================================================================
+   9. BARRA DE FILTROS / AÇÕES
+   ================================================================ */
+.admin-actions-bar,
+.guide-actions-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .75rem !important;
+  align-items: flex-end !important;
+  padding: .875rem 1.25rem !important;
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  box-shadow: var(--gp-shadow-sm) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.guide-actions-bar .filter-group,
+.admin-actions-bar .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.guide-actions-bar .filter-group label,
+.admin-actions-bar .filter-group label {
+  font-size: .72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .05em !important;
+  color: #90a4ae !important;
+  margin: 0 !important;
+}
+
+/* date-range não precisa do padding do filter-group */
+.guide-actions-bar .filter-group:has(.date-range-wrapper),
+.admin-actions-bar  .filter-group:has(.date-range-wrapper) {
+  justify-content: flex-end;
+}
+
+.guide-actions-bar .form-control,
+.admin-actions-bar .form-control {
+  height: 38px;
+  font-size: .875rem;
+  border-radius: var(--gp-radius-sm);
+  border-color: #e8e8e8;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.guide-actions-bar .form-control:focus,
+.admin-actions-bar .form-control:focus {
+  border-color: var(--gp-primary);
+  box-shadow: 0 0 0 3px rgba(27,94,32,.12);
+  outline: none;
+}
+
+
+/* ── Date Range Picker ─────────────────────────────────────────── */
+.date-range-wrapper {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: var(--gp-radius-sm);
+  padding: 0 .375rem 0 .625rem;
+  gap: .2rem;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.date-range-wrapper:focus-within {
+  border-color: var(--gp-primary);
+  box-shadow: 0 0 0 3px rgba(27,94,32,.12);
+}
+.date-range-wrapper .dr-icon {
+  color: #aab4be;
+  font-size: .8rem;
+  flex-shrink: 0;
+  margin-right: .2rem;
+}
+.date-range-input {
+  height: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 .2rem !important;
+  font-size: .875rem !important;
+  color: #2d3748 !important;
+  width: 126px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.date-range-input:focus { outline: none !important; box-shadow: none !important; }
+.date-range-input:disabled { color: #bdbdbd !important; cursor: not-allowed; opacity: .7; }
+.date-range-sep {
+  color: #bdbdbd;
+  font-size: .8rem;
+  flex-shrink: 0;
+  user-select: none;
+  padding: 0 .1rem;
+}
+.date-range-clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: #aab4be;
+  cursor: pointer;
+  font-size: .7rem;
+  flex-shrink: 0;
+  margin-left: .25rem;
+  transition: background 150ms ease, color 150ms ease;
+}
+.date-range-clear:hover { background: #fee2e2; color: #e53935; }
+
+/* ================================================================
+   10. TABELAS
+   ================================================================ */
+.admin-table-card,
+.guide-table-card {
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  box-shadow: var(--gp-shadow-sm) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.table-header {
+  padding: .875rem 1.25rem !important;
+  border-bottom: 1px solid #f4f4f4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: .5rem !important;
+  background: #fff !important;
+}
+
+.table-header h3 {
+  font-size: .9rem !important;
+  font-weight: 700 !important;
+  color: #1a2332 !important;
+  margin: 0 !important;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table thead tr {
+  background: #fafbfc !important;
+}
+
+.admin-table th {
+  font-size: .71rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .06em !important;
+  color: #90a4ae !important;
+  padding: .65rem 1rem !important;
+  border-bottom: 2px solid #eff0f1 !important;
+  white-space: nowrap !important;
+}
+
+.admin-table td {
+  padding: .8rem 1rem !important;
+  vertical-align: middle !important;
+  font-size: .875rem !important;
+  color: #37474f !important;
+  border-bottom: 1px solid #f8f8f8 !important;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.admin-table tbody tr {
+  transition: background 100ms ease-out;
+}
+
+.admin-table tbody tr:hover td {
+  background: #f8fff9 !important;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #e0e0e0 transparent;
+}
+
+
+/* ================================================================
+   11. BOTÕES — press feedback
+   ================================================================ */
+.btn {
+  transition: transform 130ms var(--gp-ease-out),
+              box-shadow 130ms var(--gp-ease-out),
+              background-color 130ms ease,
+              border-color 130ms ease,
+              filter 130ms ease !important;
+}
+
+.btn:active {
+  transform: scale(0.97) !important;
+  filter: brightness(0.95) !important;
+}
+
+
+/* ================================================================
+   12. CALENDÁRIO
+   ================================================================ */
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.guide-calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.guide-calendar-wrapper {
+  background: #fff;
+  border-radius: var(--gp-radius);
+  box-shadow: var(--gp-shadow-sm);
+  border: 1px solid rgba(0,0,0,.04);
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+/* ── Controls Bar ─────────────────────────────────────────────── */
+.calendar-controls-bar {
+  background: #fff;
+  border-radius: var(--gp-radius);
+  box-shadow: var(--gp-shadow-sm);
+  border: 1px solid rgba(0,0,0,.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .875rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+.current-month-year {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #1a2332 !important;
+  margin: 0 !important;
+  padding: 0 .875rem !important;
+  text-transform: capitalize;
+  min-width: 168px;
+  text-align: center;
+  letter-spacing: -.01em;
+}
+
+.calendar-actions {
+  display: flex;
+  gap: .5rem;
+}
+
+/* ── Grid Structure ───────────────────────────────────────────── */
+#calendarGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.calendar-header-row {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  margin-bottom: 4px !important;
+}
+
+.calendar-body {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+
+/* ── Day Header ───────────────────────────────────────────────── */
+.calendar-day-header {
+  text-align: center;
+  padding: 6px 4px 10px;
+  font-size: .68rem !important;
+  font-weight: 700 !important;
+  color: #90a4ae !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Day Cell ─────────────────────────────────────────────────── */
+.calendar-day {
+  min-height: 72px;
+  border-radius: 8px !important;
+  border: 1px solid #f0f0f0 !important;
+  padding: 7px !important;
+  cursor: pointer;
+  position: relative !important;
+  background: #fff !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: background 130ms ease-out,
+              transform  130ms ease-out,
+              border-color 130ms ease-out,
+              box-shadow  130ms ease-out !important;
+}
+
+.calendar-day.empty {
+  background: transparent !important;
+  border: none !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+/* ── Day Number ───────────────────────────────────────────────── */
+.day-number {
+  font-size: .82rem !important;
+  font-weight: 600 !important;
+  color: #546e7a !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* ── States ───────────────────────────────────────────────────── */
+.calendar-day.day-today {
+  border-color: var(--gp-primary) !important;
+  background: rgba(27,94,32,.03) !important;
+}
+.calendar-day.day-today .day-number {
+  background: var(--gp-primary) !important;
+  color: #fff !important;
+}
+
+.calendar-day.day-has-events { border-color: #c8e6c9 !important; }
+
+.calendar-day.day-blocked {
+  background: #fffbf7 !important;
+  border-color: #ffe0b2 !important;
+}
+.calendar-day.day-blocked .day-number { color: #e65100 !important; }
+
+/* ── Badge & Lock ─────────────────────────────────────────────── */
+.day-badge {
+  position: absolute;
+  top: 5px; right: 5px;
+  background: var(--gp-primary);
+  color: #fff;
+  font-size: .58rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.day-lock-icon {
+  position: absolute;
+  bottom: 5px; right: 5px;
+  color: #e65100;
+  font-size: .65rem;
+}
+
+/* ── Hover / Active ───────────────────────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  .calendar-day:not(.empty):hover {
+    background: #f0fdf4 !important;
+    border-color: #a5d6a7 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(27,94,32,.1) !important;
+    z-index: 1;
+  }
+}
+
+.calendar-day:not(.empty):active {
+  transform: scale(0.96) !important;
+}
+
+/* ── Legend ───────────────────────────────────────────────────── */
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid #f4f4f4;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  font-size: .75rem;
+  color: #546e7a;
+}
+
+.legend-color {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-color.booked-tour     { background: var(--gp-primary); }
+.legend-color.blocked-date    { background: #ff9800; }
+.legend-color.multiple-events { background: #1976d2; }
+
+/* ── Side Panel ───────────────────────────────────────────────── */
+.calendar-side-list {
+  background: #fff;
+  border-radius: var(--gp-radius);
+  box-shadow: var(--gp-shadow-sm);
+  border: 1px solid rgba(0,0,0,.04);
+  padding: 1.1rem 1.25rem;
+  position: sticky;
+  top: calc(var(--gp-header-h) + 1rem);
+}
+
+.calendar-side-list h4 {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--gp-primary);
+  border-bottom: 1px solid #eee;
+  padding-bottom: .5rem;
+  margin: 0 0 .75rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.side-event-item {
+  display: flex;
+  gap: .625rem;
+  align-items: flex-start;
+  padding: .625rem 0;
+  border-bottom: 1px solid #f4f4f4;
+}
+.side-event-item:last-child { border-bottom: none; }
+
+.side-event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  background: #e8f5e9;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.side-event-date .date-month {
+  font-size: .55rem;
+  font-weight: 700;
+  color: var(--gp-primary);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  line-height: 1.3;
+}
+.side-event-date .date-day {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gp-primary);
+  line-height: 1;
+}
+
+.side-event-info { flex: 1; min-width: 0; }
+
+.side-event-title {
+  font-weight: 600;
+  font-size: .83rem;
+  color: #1a2332;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-event-meta {
+  font-size: .75rem;
+  color: #90a4ae;
+  margin-top: 2px;
+}
+
+/* ── Modais ───────────────────────────────────────────────────── */
+#calendarDayModal,
+#blockDateModal {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0,0,0,.48) !important;
+  z-index: 2000 !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+
+.calendar-modal-box {
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  max-width: 480px !important;
+  width: 100% !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.2) !important;
+  animation: modalIn 200ms ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+
+.calendar-modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 1.1rem 1.5rem !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.calendar-modal-header h3 {
+  font-size: .95rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  color: #1a2332 !important;
+}
+
+.modal-close-x {
+  background: none !important;
+  border: none !important;
+  font-size: 1.3rem !important;
+  cursor: pointer;
+  color: #90a4ae !important;
+  width: 30px; height: 30px;
+  display: flex !important; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: background 150ms ease, color 150ms ease;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+.modal-close-x:hover { background: #f5f5f5 !important; color: #546e7a !important; }
+
+#modalDayEvents {
+  padding: 1rem 1.5rem 1.5rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+}
+
+/* Event items inside modal */
+.cal-event-item {
+  background: #e8f5e9;
+  border-left: 4px solid var(--gp-primary);
+  border-radius: 0 8px 8px 0;
+  padding: .75rem 1rem;
+}
+.cal-event-item .event-title {
+  font-weight: 600;
+  font-size: .9rem;
+  color: #1b5e20;
+  margin-bottom: 4px;
+}
+.cal-event-item .event-meta {
+  font-size: .8rem;
+  color: #546e7a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.cal-block-item {
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.cal-block-info { flex: 1; min-width: 0; }
+.cal-block-title {
+  font-weight: 600;
+  color: #c62828;
+  font-size: .88rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.cal-block-reason { font-size: .78rem; color: #888; margin-top: 3px; }
+
+.cal-block-remove {
+  background: transparent;
+  border: 1px solid #ef9a9a;
+  color: #c62828;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: .78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 150ms ease;
+}
+.cal-block-remove:hover { background: #ffcdd2; }
+
+.cal-action-row {
+  padding-top: .75rem;
+  border-top: 1px solid #f0f0f0;
+  margin-top: .25rem;
+}
+
+
+/* ================================================================
+   13. CARDS GERAIS
+   ================================================================ */
+.card-style,
+.guide-panel-card,
+.checkin-card,
+.guide-review-item,
+.reviews-distribution-card,
+.guide-financial-config-bar,
+.payment-info-summary {
+  background: #fff !important;
+  border-radius: var(--gp-radius) !important;
+  box-shadow: var(--gp-shadow-sm) !important;
+  border: 1px solid rgba(0,0,0,.04) !important;
+}
+
+
+/* ================================================================
+   14. EMPTY STATES
+   ================================================================ */
+.empty-state {
+  padding: 3rem 2rem !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+
+.empty-state-icon {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #b0bec5;
+}
+
+.empty-state-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #546e7a !important;
+  margin: 0 !important;
+}
+
+.empty-state-text {
+  font-size: .875rem !important;
+  color: #90a4ae !important;
+  max-width: 320px;
+  margin: 0 auto !important;
+  line-height: 1.65;
+}
+
+
+/* ================================================================
+   15. PAGINAÇÃO
+   ================================================================ */
+.table-pagination,
+.guide-bookings-pagination,
+.guide-financial-pagination,
+.guide-reviews-pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .4rem !important;
+  padding: .875rem 1rem !important;
+  flex-wrap: wrap !important;
+}
+
+.table-pagination .btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 .75rem;
+  font-size: .85rem;
+  border-radius: var(--gp-radius-sm) !important;
+  line-height: 1;
+}
+
+
+/* ================================================================
+   16. QUICK LIST (dashboard)
+   ================================================================ */
+.quick-list {
+  list-style: none;
+  padding: .75rem 1rem;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.quick-list li {
+  display: flex;
+  align-items: center;
+  padding: .6rem 0;
+  border-bottom: 1px solid #f4f4f4;
+  gap: .75rem;
+}
+
+.quick-list li:last-child { border-bottom: none; }
+
+.quick-list-date {
+  background: var(--gp-gold);
+  color: #333;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: .78rem;
+  text-align: center;
+  min-width: 48px;
+  flex-shrink: 0;
+}
+
+.quick-list-info { flex: 1; min-width: 0; }
+.quick-list-info strong { display: block; font-size: .875rem; color: #2c3e50; font-weight: 600; }
+.quick-list-info span   { font-size: .8rem; color: #78909c; }
+
+
+/* ================================================================
+   17. AÇÕES RÁPIDAS DASHBOARD
+   ================================================================ */
+.guide-panel-actions-quick {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .75rem !important;
+  margin-top: 1.5rem !important;
+  padding-top: 1.25rem !important;
+  border-top: 1px solid #eff0f1 !important;
+}
+
+
+/* ================================================================
+   18. PREFERS-REDUCED-MOTION
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .admin-kpi-card,
+  .admin-kpi-card:hover,
+  .calendar-day,
+  .btn,
+  .btn:active,
+  .admin-sidebar.guide-sidebar,
+  .guide-sidebar-overlay {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .guide-sidebar-nav li {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (hover: none) {
+  .admin-kpi-card:hover {
+    transform: none !important;
+    box-shadow: var(--gp-shadow-sm) !important;
+  }
+}
+
+
+/* ================================================================
+   19. STAGGER — itens da sidebar
+   ================================================================ */
+.guide-sidebar-nav li:nth-child(1) { transition-delay: 30ms; }
+.guide-sidebar-nav li:nth-child(2) { transition-delay: 60ms; }
+.guide-sidebar-nav li:nth-child(3) { transition-delay: 90ms; }
+.guide-sidebar-nav li:nth-child(4) { transition-delay: 120ms; }
+.guide-sidebar-nav li:nth-child(5) { transition-delay: 150ms; }
+.guide-sidebar-nav li:nth-child(6) { transition-delay: 180ms; }
+.guide-sidebar-nav li:nth-child(7) { transition-delay: 210ms; }
+.guide-sidebar-nav li:nth-child(8) { transition-delay: 240ms; }
+.guide-sidebar-nav li:nth-child(9) { transition-delay: 270ms; }
+
+
+/* ================================================================
+   20. RESPONSIVIDADE
+   ================================================================ */
+
+/* ── Tablet largo: 1025 – 1280 ── */
+@media (max-width: 1280px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  }
+}
+
+/* ── Tablet: 769 – 1024 ── */
+@media (max-width: 1024px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: .875rem !important;
+  }
+  .admin-chart-row {
+    grid-template-columns: 1fr !important;
+  }
+  .guide-calendar-layout {
+    grid-template-columns: 1fr 220px !important;
+  }
+  .admin-page-header h1 {
+    font-size: 1.3rem !important;
+  }
+}
+
+/* ── Mobile grande: até 768 ── */
+@media (max-width: 768px) {
+  .guide-main-content {
+    padding: 1rem !important;
+  }
+
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: .75rem !important;
+  }
+
+  .kpi-value { font-size: 1.5rem !important; }
+  .kpi-icon  { width: 40px !important; height: 40px !important; display: none !important; }
+
+  .guide-calendar-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .calendar-day {
+    min-height: 52px !important;
+    padding: 4px !important;
+  }
+
+  .day-number {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: .75rem !important;
+  }
+
+  .calendar-day-header {
+    font-size: .62rem !important;
+  }
+
+  .admin-chart-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .guide-actions-bar .filter-group {
+    flex: 1 1 calc(50% - .375rem) !important;
+    min-width: 120px !important;
+  }
+
+  .guide-actions-bar .btn {
+    flex: 1 1 100% !important;
+  }
+
+  .guide-panel-actions-quick .btn {
+    flex: 1 1 auto !important;
+  }
+
+  .table-header h3 { font-size: .875rem !important; }
+}
+
+/* ── Mobile pequeno: até 576 ── */
+@media (max-width: 576px) {
+  .guide-main-content {
+    padding: .75rem !important;
+  }
+
+  .admin-kpi-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: .5rem !important;
+  }
+
+  .kpi-content h3 { font-size: .68rem !important; }
+  .kpi-value      { font-size: 1.3rem !important; }
+
+  .guide-header-title {
+    max-width: 140px !important;
+    font-size: .88rem !important;
+  }
+
+  .calendar-day {
+    min-height: 44px !important;
+    padding: 2px !important;
+  }
+
+  .day-number {
+    font-size: .68rem !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .day-badge {
+    width: 14px !important;
+    height: 14px !important;
+    font-size: .52rem !important;
+    top: 2px !important;
+    right: 2px !important;
+  }
+
+  .calendar-controls-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .calendar-nav { justify-content: center !important; }
+  .calendar-actions { justify-content: center !important; }
+  .current-month-year { min-width: 0 !important; }
+
+  .guide-actions-bar .filter-group {
+    flex: 1 1 100% !important;
+  }
+
+  /* Financeiro: esconde colunas menos críticas */
+  .guide-financial-table th:nth-child(4),
+  .guide-financial-table td:nth-child(4),
+  .guide-financial-table th:nth-child(5),
+  .guide-financial-table td:nth-child(5) {
+    display: none !important;
+  }
+}

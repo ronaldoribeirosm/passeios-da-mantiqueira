@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Guia — Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/perfil-guia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main id="main-content" class="pg-main">
+
+        <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+        <div class="pg-hero" id="pgHero">
+            <div class="pg-hero-banner" id="pgBanner" aria-hidden="true">
+                <div class="pg-hero-banner-overlay"></div>
+            </div>
+
+            <div class="pg-container">
+                <div class="pg-hero-content">
+
+                    <div class="pg-avatar-wrap">
+                        <img id="pgAvatar" src="assets/images/avatar-placeholder.svg"
+                             alt="Foto do guia" width="120" height="120"
+                             class="pg-avatar-img">
+                        <span id="pgVerifiedBadge" class="pg-verified-badge" hidden
+                              title="Guia Verificado" aria-label="Guia Verificado">
+                            <i class="fas fa-check" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <div class="pg-hero-info">
+                        <div class="pg-hero-name-row">
+                            <h1 id="pgName" class="pg-hero-name">Carregando…</h1>
+                        </div>
+                        <p id="pgTagline" class="pg-hero-tagline"></p>
+
+                        <div class="pg-rating-row" id="pgRatingRow" hidden>
+                            <div class="pg-stars" id="pgStars" aria-hidden="true"></div>
+                            <span id="pgRatingText" class="pg-rating-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="pg-hero-actions">
+                        <button id="pgBtnContact" class="pg-btn-primary" hidden>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            Contatar Guia
+                        </button>
+                        <button id="pgBtnShare" class="pg-btn-outline-light">
+                            <i class="fas fa-share-alt" aria-hidden="true"></i>
+                            Compartilhar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ── STATS BAR ─────────────────────────────────────────────────────── -->
+        <div class="pg-stats-bar">
+            <div class="pg-container">
+                <div class="pg-stats-row">
+                    <div class="pg-stat">
+                        <span id="pgStatPasseios" class="pg-stat-num">—</span>
+                        <span class="pg-stat-lbl">Passeios ativos</span>
+                    </div>
+                    <div class="pg-stat-divider" aria-hidden="true"></div>
+                    <div class="pg-stat">
+                        <span id="pgStatAvaliacoes" class="pg-stat-num">—</span>
+                        <span class="pg-stat-lbl">Avaliações</span>
+                    </div>
+                    <div class="pg-stat-divider" aria-hidden="true"></div>
+                    <div class="pg-stat">
+                        <span id="pgStatNota" class="pg-stat-num">—</span>
+                        <span class="pg-stat-lbl">Nota média</span>
+                    </div>
+                    <div class="pg-stat-divider" aria-hidden="true"></div>
+                    <div class="pg-stat">
+                        <span id="pgStatMembro" class="pg-stat-num">—</span>
+                        <span class="pg-stat-lbl">Membro desde</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── BODY ──────────────────────────────────────────────────────────── -->
+        <div class="pg-body-wrap">
+            <div class="pg-container pg-layout">
+
+                <!-- Coluna principal -->
+                <div class="pg-main-col">
+
+                    <!-- Sobre -->
+                    <section class="pg-card" id="pgAboutSection">
+                        <h2 class="pg-card-title">
+                            <i class="fas fa-user-check" aria-hidden="true"></i>
+                            Sobre <span id="pgFirstName">o guia</span>
+                        </h2>
+                        <div id="pgBio" class="pg-bio-text"></div>
+                        <div id="pgCredentials" class="pg-credentials"></div>
+                    </section>
+
+                    <!-- Passeios -->
+                    <section class="pg-card" id="pgToursSection">
+                        <h2 class="pg-card-title">
+                            <i class="fas fa-map-signs" aria-hidden="true"></i>
+                            Passeios de <span id="pgFirstNameTours">este guia</span>
+                        </h2>
+                        <div id="pgToursSkeleton" class="pg-skeleton-grid">
+                            <div class="pg-skeleton-tour"></div>
+                            <div class="pg-skeleton-tour"></div>
+                            <div class="pg-skeleton-tour"></div>
+                        </div>
+                        <div id="pgToursGrid" class="pg-tours-grid"></div>
+                        <div id="pgToursEmpty" class="pg-empty-inline" hidden>
+                            <i class="fas fa-map" aria-hidden="true"></i>
+                            Este guia ainda não publicou passeios.
+                        </div>
+                    </section>
+
+                    <!-- Avaliações -->
+                    <section class="pg-card" id="pgReviewsSection">
+                        <div class="pg-reviews-header">
+                            <h2 class="pg-card-title">
+                                <i class="fas fa-comments" aria-hidden="true"></i>
+                                Avaliações recebidas
+                            </h2>
+                            <div id="pgReviewsSummary" class="pg-reviews-summary" hidden>
+                                <div id="pgSummaryStars" class="pg-stars pg-stars-lg" aria-hidden="true"></div>
+                                <span id="pgSummaryText" class="pg-summary-text"></span>
+                            </div>
+                        </div>
+
+                        <div id="pgReviewsSkeleton" class="pg-skeleton-reviews">
+                            <div class="pg-skeleton-review"></div>
+                            <div class="pg-skeleton-review"></div>
+                        </div>
+                        <div id="pgReviewsList" class="pg-reviews-list"></div>
+                        <div id="pgReviewsEmpty" class="pg-empty-inline" hidden>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            Este guia ainda não recebeu avaliações.
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="pg-sidebar-col">
+
+                    <div class="pg-card pg-sidebar-card">
+                        <h3 class="pg-card-title pg-card-title-sm">
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Informações
+                        </h3>
+                        <ul class="pg-info-list" id="pgInfoList">
+                            <li id="pgInfoCadastur" hidden>
+                                <i class="fas fa-id-badge" aria-hidden="true"></i>
+                                <span></span>
+                            </li>
+                            <li id="pgInfoIdiomas" hidden>
+                                <i class="fas fa-language" aria-hidden="true"></i>
+                                <span></span>
+                            </li>
+                            <li id="pgInfoStatus" hidden>
+                                <i class="fas fa-shield-check" aria-hidden="true"></i>
+                                <span></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pg-card pg-sidebar-card">
+                        <h3 class="pg-card-title pg-card-title-sm">
+                            <i class="fas fa-share-alt" aria-hidden="true"></i>
+                            Compartilhar
+                        </h3>
+                        <div class="pg-share-row">
+                            <a id="pgShareFacebook" href="#" target="_blank" rel="noopener noreferrer"
+                               class="pg-share-btn pg-share-fb" aria-label="Compartilhar no Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a id="pgShareWhatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                               class="pg-share-btn pg-share-wa" aria-label="Compartilhar no WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                            <a id="pgShareTwitter" href="#" target="_blank" rel="noopener noreferrer"
+                               class="pg-share-btn pg-share-tw" aria-label="Compartilhar no Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                            </a>
+                            <button id="pgCopyLink" class="pg-share-btn pg-share-link"
+                                    aria-label="Copiar link do perfil">
+                                <i class="fas fa-link" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p id="pgCopyStatus" class="pg-copy-status" aria-live="polite"></p>
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+
+        <!-- State: not found -->
+        <div id="pgNotFound" class="pg-not-found" hidden>
+            <div class="pg-container">
+                <div class="pg-not-found-inner">
+                    <i class="fas fa-user-slash pg-not-found-icon" aria-hidden="true"></i>
+                    <h2>Guia não encontrado</h2>
+                    <p>O perfil que você procura não existe ou foi removido.</p>
+                    <a href="pesquisa.html" class="pg-btn-primary">
+                        <i class="fas fa-search" aria-hidden="true"></i> Explorar Passeios
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast container -->
+    <div id="pgToast" class="pg-toast" aria-live="polite" hidden></div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>Sobre Nós</h3>
+                    <p>Passeios da Mantiqueira — experiências únicas na Serra da Mantiqueira.</p>
+                </div>
+                <div class="footer-section links">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pesquisa.html">Passeios</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contato@passeiosdamantiqueira.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/pages/perfil-guia.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Nova Senha — Passeios da Mantiqueira</title>
+  <meta name="description" content="Defina sua nova senha de acesso.">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/reset-senha.css">
+</head>
+<body class="rp-page">
+
+  <div class="rp-card" role="main">
+
+    <!-- ── Card header ── -->
+    <div class="rp-card-top">
+      <a href="index.html" class="rp-logo" aria-label="Voltar ao início">
+        <img src="assets/images/logo.png" alt="Passeios da Mantiqueira">
+      </a>
+      <div class="rp-icon-wrap">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" id="rpHeaderSvg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+      <h1 class="rp-card-title" id="rpCardTitle">Nova senha</h1>
+      <p class="rp-card-sub" id="rpCardSub">Escolha uma senha forte para proteger sua conta.</p>
+    </div>
+
+    <!-- ── Card body ── -->
+    <div class="rp-card-body">
+
+      <!-- STATE: LOADING (validating token) -->
+      <div class="rp-state active" id="rpStateLoading">
+        <div class="rp-skel rp-skel-line w-50" style="margin-bottom:20px;"></div>
+        <div class="rp-skel rp-skel-input"></div>
+        <div class="rp-skel rp-skel-input"></div>
+        <div class="rp-skel rp-skel-btn"></div>
+      </div>
+
+      <!-- STATE: FORM (token valid) -->
+      <div class="rp-state" id="rpStateForm">
+
+        <div class="rp-status" id="rpStatus" role="alert" aria-live="polite">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <span id="rpStatusMsg"></span>
+        </div>
+
+        <form id="rpForm" novalidate>
+          <!-- Hidden token -->
+          <input type="hidden" id="rpToken">
+
+          <div class="rp-field">
+            <label class="rp-label" for="rpNewPw">Nova senha <span aria-hidden="true" style="color:#d32f2f;">*</span></label>
+            <div class="rp-input-wrap">
+              <input
+                class="rp-input"
+                type="password"
+                id="rpNewPw"
+                name="novaSenha"
+                autocomplete="new-password"
+                placeholder="Mínimo 8 caracteres"
+                aria-required="true"
+                aria-describedby="rpNewPwErr rpStrengthLabel"
+              >
+              <span class="rp-input-icon" aria-hidden="true">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <button type="button" class="rp-pw-toggle" aria-label="Mostrar nova senha" data-target="rpNewPw">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="rp-strength" id="rpStrength" aria-live="polite">
+              <div class="rp-strength-bar"><div class="rp-strength-fill" id="rpStrengthFill"></div></div>
+              <span class="rp-strength-label" id="rpStrengthLabel"></span>
+            </div>
+            <span class="rp-err" id="rpNewPwErr" role="alert">Mínimo 8 caracteres, incluindo maiúscula, minúscula e número.</span>
+          </div>
+
+          <div class="rp-field">
+            <label class="rp-label" for="rpConfirmPw">Confirmar senha <span aria-hidden="true" style="color:#d32f2f;">*</span></label>
+            <div class="rp-input-wrap">
+              <input
+                class="rp-input"
+                type="password"
+                id="rpConfirmPw"
+                name="confirmarSenha"
+                autocomplete="new-password"
+                placeholder="Repita a senha"
+                aria-required="true"
+                aria-describedby="rpConfirmPwErr"
+              >
+              <span class="rp-input-icon" aria-hidden="true">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </span>
+              <button type="button" class="rp-pw-toggle" aria-label="Mostrar confirmação de senha" data-target="rpConfirmPw">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+            <span class="rp-err" id="rpConfirmPwErr" role="alert">As senhas não coincidem.</span>
+          </div>
+
+          <button type="submit" class="rp-btn" id="rpSubmitBtn">
+            <svg class="rp-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div class="rp-spinner" aria-hidden="true"></div>
+            <span class="rp-btn-text">Salvar nova senha</span>
+          </button>
+        </form>
+
+        <div class="rp-footer">
+          <p><a href="login.html">Voltar ao login</a></p>
+        </div>
+      </div>
+
+      <!-- STATE: EXPIRED / INVALID token -->
+      <div class="rp-state" id="rpStateExpired">
+        <div class="rp-expired-icon" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h2 class="rp-success-title" style="color:#d32f2f;">Link expirado</h2>
+        <p class="rp-success-msg">
+          Este link de redefinição é inválido ou já expirou (válido por 1 hora).
+          Solicite um novo link para continuar.
+        </p>
+        <a href="solicitar-redefinicao.html" class="rp-btn" style="text-decoration:none;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Solicitar novo link
+        </a>
+        <div class="rp-footer" style="margin-top:1rem;">
+          <p><a href="login.html">Voltar ao login</a></p>
+        </div>
+      </div>
+
+      <!-- STATE: SUCCESS -->
+      <div class="rp-state" id="rpStateSuccess">
+        <div class="rp-success-icon" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h2 class="rp-success-title">Senha redefinida!</h2>
+        <p class="rp-success-msg">
+          Sua senha foi atualizada com sucesso. Você será redirecionado para o login em <strong id="rpCountdown">3</strong>s…
+        </p>
+        <a href="login.html" class="rp-btn" style="text-decoration:none;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px;height:18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+          </svg>
+          Ir para o login
+        </a>
+      </div>
+
+    </div><!-- /rp-card-body -->
+  </div>
+
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/sidebar.js"></script>
+  <script src="assets/js/pages/reset-senha.js"></script>
+</body>
+</html>

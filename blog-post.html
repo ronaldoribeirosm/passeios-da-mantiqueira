@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO dinâmico preenchido pelo blog-post.js -->
+  <title id="pageTitle">Carregando... | Blog Passeios da Mantiqueira</title>
+  <meta name="description"    id="metaDescription" content="Artigo do blog Passeios da Mantiqueira.">
+  <meta name="robots"         content="index, follow">
+  <meta name="author"         id="metaAuthor"       content="Passeios da Mantiqueira">
+  <link rel="canonical"       id="canonicalUrl"     href="https://passeiosdamantiqueira.com.br/blog-post.html">
+
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Passeios da Mantiqueira">
+  <meta property="og:title"       id="ogTitle"       content="">
+  <meta property="og:description" id="ogDescription" content="">
+  <meta property="og:image"       id="ogImage"       content="">
+  <meta property="og:url"         id="ogUrl"         content="">
+  <meta property="og:locale"      content="pt_BR">
+  <meta property="article:section"         id="ogSection"   content="Blog">
+  <meta property="article:published_time"  id="ogPublished" content="">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       id="twTitle"       content="">
+  <meta name="twitter:description" id="twDescription" content="">
+  <meta name="twitter:image"       id="twImage"       content="">
+
+  <script type="application/ld+json" id="articleJsonLd">{}</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animation.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="post-page">
+
+  <!-- Reading Progress -->
+  <div class="reading-progress-bar" id="readingProgress"
+       role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+       aria-label="Progresso de leitura"></div>
+
+  <!-- Hamburger -->
+  <button class="menu-toggle" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════ LOADING ═══════════════════════ -->
+    <div class="post-loading" id="postLoading" aria-live="polite">
+      <i class="fas fa-circle-notch" aria-hidden="true"></i>
+      <span>Carregando artigo...</span>
+    </div>
+
+    <!-- ═══════════════════════════ POST ═════════════════════════ -->
+    <div id="postContent" hidden>
+
+      <!-- ── Hero ──────────────────────────────────────────────── -->
+      <header class="post-hero" id="postHero">
+        <div class="post-hero__bg">
+          <img id="postHeroImg" src="" alt="" class="post-hero__img" loading="eager">
+          <div class="post-hero__overlay" aria-hidden="true"></div>
+        </div>
+        <div class="container">
+          <nav class="post-breadcrumb" aria-label="Você está em">
+            <a href="index.html">Início</a>
+            <i class="fas fa-chevron-right sep" aria-hidden="true"></i>
+            <a href="blog.html">Blog</a>
+            <i class="fas fa-chevron-right sep" aria-hidden="true"></i>
+            <span class="current" id="postBreadcrumbCat" aria-current="page">Artigo</span>
+          </nav>
+
+          <span class="post-hero__cat-badge" id="postCategory"></span>
+          <h1 class="post-hero__title" id="postTitle"></h1>
+
+          <div class="post-hero__meta">
+            <span class="post-hero__meta-item">
+              <img id="postAuthorAvatar" src="assets/images/ImagemUsuario.jpg"
+                   alt="" class="post-hero__author-avatar" aria-hidden="true">
+              <span id="postAuthorName">Redação</span>
+            </span>
+            <span class="post-hero__meta-item">
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+              <time id="postDate" datetime=""></time>
+            </span>
+            <span class="post-hero__meta-item post-hero__read-time">
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              <span id="postReadTime"></span>
+            </span>
+            <span class="post-hero__meta-item">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+              <span id="postViews">0</span> visualizações
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── Artigo: layout 3 colunas ──────────────────────────── -->
+      <div class="post-content-outer">
+        <div class="post-content-grid container">
+
+          <!-- TOC – coluna esquerda -->
+          <aside class="post-toc" id="postTocSidebar" aria-label="Sumário do artigo" hidden>
+            <div class="post-toc__inner">
+              <p class="post-toc__label">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Neste artigo
+              </p>
+              <nav id="postTocList" aria-label="Sumário"></nav>
+            </div>
+          </aside>
+
+          <!-- Conteúdo principal – coluna central -->
+          <article class="post-main" aria-label="Conteúdo do artigo">
+
+            <!-- Body do post -->
+            <div class="post-body" id="postBody"></div>
+
+            <!-- Tags -->
+            <div class="post-tags" id="postTags" aria-label="Tags"></div>
+
+            <!-- Compartilhar (mobile/tablet) -->
+            <div class="post-share" id="postShare" role="group" aria-label="Compartilhar artigo">
+              <span class="post-share__label">Compartilhar</span>
+              <div class="post-share__btns">
+                <a id="shareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                   class="share-btn share-btn--whatsapp" aria-label="Compartilhar no WhatsApp">
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                </a>
+                <a id="shareFacebook" href="#" target="_blank" rel="noopener noreferrer"
+                   class="share-btn share-btn--facebook" aria-label="Compartilhar no Facebook">
+                  <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
+                </a>
+                <a id="shareTwitter" href="#" target="_blank" rel="noopener noreferrer"
+                   class="share-btn share-btn--twitter" aria-label="Compartilhar no Twitter/X">
+                  <i class="fab fa-x-twitter" aria-hidden="true"></i> Twitter
+                </a>
+                <button id="copyLink" type="button" class="share-btn share-btn--copy" aria-label="Copiar link">
+                  <i class="fas fa-link" aria-hidden="true"></i>
+                  <span id="copyLinkLabel">Copiar link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bio do Autor -->
+            <section class="post-author-card" id="postAuthorSection" aria-label="Sobre o autor" hidden>
+              <img id="authorBioAvatar" src="assets/images/ImagemUsuario.jpg"
+                   alt="" class="post-author-card__avatar">
+              <div>
+                <h2 class="post-author-card__name" id="authorBioName"></h2>
+                <p class="post-author-card__role">Colaborador(a) Passeios da Mantiqueira</p>
+                <p class="post-author-card__bio" id="authorBioBio"></p>
+              </div>
+            </section>
+
+            <!-- Navegação anterior / próximo -->
+            <nav class="post-nav" id="postNav" aria-label="Navegação entre artigos" hidden>
+              <a href="#" id="postNavPrev" class="post-nav__item post-nav__prev" hidden>
+                <span class="post-nav__dir">
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Anterior
+                </span>
+                <span class="post-nav__title" id="postNavPrevTitle"></span>
+              </a>
+              <a href="#" id="postNavNext" class="post-nav__item post-nav__next" hidden>
+                <span class="post-nav__dir">
+                  Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </span>
+                <span class="post-nav__title" id="postNavNextTitle"></span>
+              </a>
+            </nav>
+
+            <!-- Voltar ao blog -->
+            <div class="post-back-cta">
+              <a href="blog.html" class="post-back-btn">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                Voltar ao Blog
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Share float – coluna direita (desktop only) -->
+          <aside class="post-share-float" id="postShareFloat" aria-label="Compartilhar">
+            <div class="post-share-float__inner">
+              <span class="post-share-float__label">Compartilhar</span>
+              <a id="shareFloatWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                 class="share-float-btn share-float-btn--wa" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              </a>
+              <a id="shareFloatFacebook" href="#" target="_blank" rel="noopener noreferrer"
+                 class="share-float-btn share-float-btn--fb" aria-label="Facebook">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+              </a>
+              <a id="shareFloatTwitter" href="#" target="_blank" rel="noopener noreferrer"
+                 class="share-float-btn share-float-btn--tw" aria-label="Twitter">
+                <i class="fab fa-x-twitter" aria-hidden="true"></i>
+              </a>
+              <button id="copyLinkFloat" type="button"
+                      class="share-float-btn share-float-btn--copy" aria-label="Copiar link">
+                <i class="fas fa-link" aria-hidden="true"></i>
+              </button>
+              <div class="share-float-copied" id="shareFloatCopied" aria-live="polite">
+                <i class="fas fa-check" aria-hidden="true"></i>
+              </div>
+            </div>
+          </aside>
+
+        </div><!-- /.post-content-grid -->
+      </div><!-- /.post-content-outer -->
+
+      <!-- ── Posts Relacionados ─────────────────────────────────── -->
+      <section class="related-posts" id="relatedSection" aria-label="Artigos relacionados" hidden>
+        <div class="container">
+          <div class="related-posts__header">
+            <p class="related-posts__eyebrow">Continue explorando</p>
+            <h2 class="related-posts__title">Artigos Relacionados</h2>
+          </div>
+          <div class="related-posts__grid" id="relatedGrid" role="list"></div>
+          <div class="related-posts__cta">
+            <a href="blog.html" class="btn btn-primary">
+              Ver todos os artigos <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#postContent -->
+
+    <!-- Post não encontrado -->
+    <div class="post-not-found" id="postNotFound" hidden>
+      <div class="container">
+        <i class="fas fa-compass" aria-hidden="true"></i>
+        <h2>Artigo não encontrado</h2>
+        <p>O artigo que você procura não existe ou foi removido.</p>
+        <a href="blog.html" class="btn btn-primary">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar ao Blog
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/main.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/sidebar.js"></script>
+  <script src="assets/js/pages/blog-post.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

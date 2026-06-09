@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada - Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+    <link rel="stylesheet" href="assets/css/reserva-confirmada.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main id="main-content" class="confirmacao-main">
+
+        <!-- Estado: Carregando -->
+        <div class="confirmacao-wrapper" id="estadoCarregando">
+            <div class="confirmacao-loader">
+                <i class="fas fa-circle-notch fa-spin"></i>
+                <p>Confirmando seu pagamento...</p>
+            </div>
+        </div>
+
+        <!-- Estado: Sucesso -->
+        <div class="confirmacao-wrapper" id="estadoSucesso" style="display:none;">
+            <div class="confirmacao-card animate-on-scroll" data-animation="fadeInUp">
+
+                <div class="confirmacao-header">
+                    <div class="confirmacao-icon-sucesso">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Reserva Confirmada!</h1>
+                    <p class="confirmacao-subtitulo">Seu pagamento foi aprovado e sua vaga está garantida.</p>
+                </div>
+
+                <div class="confirmacao-codigo-wrapper">
+                    <span class="confirmacao-codigo-label">Código da Reserva</span>
+                    <span class="confirmacao-codigo" id="codigoReserva">—</span>
+                </div>
+
+                <div class="confirmacao-detalhes">
+                    <div class="confirmacao-detalhe-item">
+                        <i class="fas fa-hiking"></i>
+                        <div>
+                            <span class="detalhe-label">Passeio</span>
+                            <span class="detalhe-valor" id="detTitulo">—</span>
+                        </div>
+                    </div>
+                    <div class="confirmacao-detalhe-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <span class="detalhe-label">Data e Horário</span>
+                            <span class="detalhe-valor" id="detData">—</span>
+                        </div>
+                    </div>
+                    <div class="confirmacao-detalhe-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="detalhe-label">Participantes</span>
+                            <span class="detalhe-valor" id="detParticipantes">—</span>
+                        </div>
+                    </div>
+                    <div class="confirmacao-detalhe-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span class="detalhe-label">Local</span>
+                            <span class="detalhe-valor" id="detLocal">—</span>
+                        </div>
+                    </div>
+                    <div class="confirmacao-detalhe-item">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <span class="detalhe-label">Pagamento</span>
+                            <span class="detalhe-valor" id="detPagamento">—</span>
+                        </div>
+                    </div>
+                    <div class="confirmacao-detalhe-item confirmacao-total">
+                        <i class="fas fa-receipt"></i>
+                        <div>
+                            <span class="detalhe-label">Total Pago</span>
+                            <span class="detalhe-valor" id="detTotal">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confirmacao-aviso">
+                    <i class="fas fa-envelope"></i>
+                    <p>Um e-mail de confirmação foi enviado para você com todos os detalhes.</p>
+                </div>
+
+                <div class="confirmacao-proximos-passos">
+                    <h3><i class="fas fa-clipboard-list"></i> Próximos Passos</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Aguarde o contato do guia com informações de ponto de encontro.</li>
+                        <li><i class="fas fa-check"></i> Leve documento de identidade com foto no dia do passeio.</li>
+                        <li><i class="fas fa-check"></i> Vista roupas confortáveis e leve água.</li>
+                        <li><i class="fas fa-check"></i> Em caso de dúvidas, entre em <a href="contato.html" class="link-highlight">contato conosco</a>.</li>
+                    </ul>
+                </div>
+
+                <div class="confirmacao-acoes">
+                    <a href="perfil.html" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Minhas Reservas
+                    </a>
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Página Inicial
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado: Erro / Pagamento Pendente -->
+        <div class="confirmacao-wrapper" id="estadoErro" style="display:none;">
+            <div class="confirmacao-card confirmacao-card-erro animate-on-scroll" data-animation="fadeInUp">
+                <div class="confirmacao-header">
+                    <div class="confirmacao-icon-erro">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h1 id="erroTitulo">Pagamento não confirmado</h1>
+                    <p class="confirmacao-subtitulo" id="erroMensagem">Não foi possível confirmar o seu pagamento.</p>
+                </div>
+                <div class="confirmacao-acoes">
+                    <a href="pesquisa.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Ver Passeios
+                    </a>
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Página Inicial
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p></div>
+        </div>
+    </footer>
+
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/core/main.js"></script>
+    <script src="assets/js/pages/reserva-confirmada.js"></script>
+</body>
+</html>

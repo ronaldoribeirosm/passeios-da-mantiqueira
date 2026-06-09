@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#388E3C"/>
+      <stop offset="1" stop-color="#1B5E20"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath>
+  </defs>
+  <!-- Fundo verde floresta -->
+  <circle cx="50" cy="50" r="50" fill="url(#bg)"/>
+  <!-- Silhueta de montanhas (referência à Serra da Mantiqueira) -->
+  <path d="M0 80 L16 57 L28 68 L46 42 L60 60 L74 48 L100 70 L100 100 L0 100Z"
+        fill="rgba(0,0,0,0.13)" clip-path="url(#c)"/>
+  <!-- Anel sutil no topo -->
+  <circle cx="50" cy="50" r="49" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <!-- Cabeça do usuário -->
+  <circle cx="50" cy="36" r="13.5" fill="rgba(255,255,255,0.93)"/>
+  <!-- Ombros / corpo -->
+  <path d="M19 95 C19 73 33 64 50 64 C67 64 81 73 81 95"
+        fill="rgba(255,255,255,0.93)" clip-path="url(#c)"/>
+</svg>

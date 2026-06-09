@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passeios da Mantiqueira — Trilhas, Aventuras e Experiências em Campos do Jordão</title>
+    <meta name="description" content="Reserve passeios únicos na Serra da Mantiqueira: trilhas, gastronomia, cultura e aventura em Campos do Jordão. Guias locais certificados. Reserve online.">
+    <meta name="keywords" content="passeios Campos do Jordão, trilhas Serra da Mantiqueira, ecoturismo, guias locais, aventura na serra">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Passeios da Mantiqueira">
+    <link rel="canonical" href="https://passeiosdamantiqueira.com.br/">
+    <meta property="og:type"        content="website">
+    <meta property="og:site_name"   content="Passeios da Mantiqueira">
+    <meta property="og:title"       content="Passeios da Mantiqueira — Trilhas e Aventuras em Campos do Jordão">
+    <meta property="og:description" content="Reserve passeios únicos na Serra da Mantiqueira com guias locais certificados.">
+    <meta property="og:image"       content="https://passeiosdamantiqueira.com.br/assets/images/BannerPasseiosDaMantiqueira.jpg">
+    <meta property="og:url"         content="https://passeiosdamantiqueira.com.br/">
+    <meta property="og:locale"      content="pt_BR">
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="Passeios da Mantiqueira — Explore a Serra">
+    <meta name="twitter:description" content="Reserve trilhas, passeios gastronômicos e aventuras em Campos do Jordão e na Serra da Mantiqueira.">
+    <meta name="twitter:image"       content="https://passeiosdamantiqueira.com.br/assets/images/BannerPasseiosDaMantiqueira.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Passeios da Mantiqueira",
+      "description": "Plataforma de reservas de passeios, trilhas e experiências na Serra da Mantiqueira",
+      "url": "https://passeiosdamantiqueira.com.br",
+      "image": "https://passeiosdamantiqueira.com.br/assets/images/BannerPasseiosDaMantiqueira.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Campos do Jordão",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "telephone": "+551299671961",
+      "email": "contato@passeiosdamantiqueira.com.br",
+      "areaServed": "Serra da Mantiqueira",
+      "inLanguage": "pt-BR"
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+    <link rel="stylesheet" href="assets/css/home-features.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+
+    <style>
+        /* ── Navbar glassmorphism on scroll ──────────────────────── */
+        .main-navbar {
+            transition:
+                background 0.35s ease,
+                backdrop-filter 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+        .main-navbar.nav-scrolled {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(24px) saturate(1.6);
+            -webkit-backdrop-filter: blur(24px) saturate(1.6);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 4px 24px rgba(0,0,0,0.05) !important;
+        }
+
+        /* ── Hero: rich overlay + title ─────────────────────────── */
+        .hero-overlay {
+            background: linear-gradient(
+                158deg,
+                rgba(0,0,0,0.14) 0%,
+                rgba(22,76,26,0.24) 40%,
+                rgba(0,0,0,0.68) 100%
+            ) !important;
+        }
+        .hero-text h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem) !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.025em;
+            line-height: 1.14;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+        }
+        .hero-text .subtitle {
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem) !important;
+            letter-spacing: 0.005em;
+            line-height: 1.6;
+        }
+
+        /* ── Section headings ────────────────────────────────────── */
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 2.1rem) !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.015em;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            opacity: 0.72;
+        }
+
+        /* ── How it works: connecting line ───────────────────────── */
+        .steps-container { position: relative; }
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: calc(1.5rem + 40px);
+            left: calc(16.66% + 40px);
+            right: calc(16.66% + 40px);
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                var(--soft-gold) 20%,
+                var(--moss-green) 50%,
+                var(--soft-gold) 80%,
+                transparent 100%
+            );
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        @media (max-width: 992px) { .steps-container::before { display: none; } }
+
+        .step-icon {
+            background: linear-gradient(148deg, #ffffff 0%, #f4f1ec 100%);
+            box-shadow: 0 4px 20px rgba(46,125,50,0.1), 0 1px 0 rgba(255,255,255,0.9) inset;
+            transition: transform 0.3s var(--ease-out-strong, cubic-bezier(0.23,1,0.32,1)),
+                        box-shadow 0.3s ease !important;
+        }
+        .step:hover .step-icon {
+            transform: scale(1.1) !important;
+            box-shadow: 0 10px 28px rgba(46,125,50,0.18) !important;
+        }
+        .step { transition: transform 0.38s var(--ease-out-strong, cubic-bezier(0.23,1,0.32,1)) !important; }
+        .step:hover { transform: translateY(-6px) !important; }
+
+        /* ── Carousel buttons ────────────────────────────────────── */
+        .carousel-prev, .carousel-next {
+            width: 48px !important;
+            height: 48px !important;
+            transition:
+                transform 0.22s var(--ease-out-strong, cubic-bezier(0.23,1,0.32,1)),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease !important;
+        }
+        .carousel-prev:hover, .carousel-next:hover {
+            transform: translateY(-50%) scale(1.1) !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.14) !important;
+        }
+        .carousel-prev:active, .carousel-next:active {
+            transform: translateY(-50%) scale(0.94) !important;
+        }
+
+        /* ── Testimonial cards ───────────────────────────────────── */
+        .testimonial {
+            position: relative;
+            transition:
+                transform 0.38s var(--ease-out-strong, cubic-bezier(0.23,1,0.32,1)),
+                box-shadow 0.38s ease !important;
+        }
+        .testimonial:hover {
+            transform: translateY(-6px) !important;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.09) !important;
+        }
+        .testimonial::before {
+            content: '\201C';
+            position: absolute;
+            top: 0.4rem;
+            left: 1rem;
+            font-size: 4.5rem;
+            line-height: 1;
+            color: var(--soft-gold);
+            opacity: 0.18;
+            font-family: Georgia, 'Times New Roman', serif;
+            pointer-events: none;
+        }
+
+        /* ── Final CTA: warm radial glow ─────────────────────────── */
+        .final-cta { position: relative; overflow: hidden; }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -40%; left: 50%;
+            transform: translateX(-50%);
+            width: 65%; height: 180%;
+            background: radial-gradient(ellipse closest-side, rgba(196,154,108,0.12) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* ── Hero scroll indicator ───────────────────────────────── */
+        .hero-scroll-indicator {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            gap: 5px;
+        }
+        .hero-scroll-indicator i { font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="main-navbar" id="mainNavbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <img src="assets/images/logo.png" alt="Passeios da Mantiqueira">
+            </a>
+            <ul class="navbar-links">
+                <li><a href="pesquisa.html">Explorar Passeios</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hamburger (sidebar.js injects sidebar + overlay) -->
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main id="main-content">
+
+        <!-- ── HERO ──────────────────────────────────────────────── -->
+        <section class="hero-section">
+            <div class="hero-background">
+                <img src="assets/images/BannerPasseiosDaMantiqueira.jpg"
+                     alt="Paisagem da Serra da Mantiqueira em Campos do Jordão"
+                     class="hero-background-image">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-content container">
+                <div class="hero-text animate-on-scroll" data-animation="slideDown">
+                    <h1 class="type-animation">Explore Campos do Jordão como nunca antes!</h1>
+                    <p class="subtitle slide-in-left">Descubra experiências inesquecíveis com guias locais e aventure-se na natureza.</p>
+
+                    <div class="hero-search-bar animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
+                        <form id="heroSearchForm" role="search">
+                            <input type="search" id="heroSearchInput" name="q"
+                                   placeholder="O que você procura na serra? (Ex: Trilha, Gastronomia)"
+                                   aria-label="Buscar passeios">
+                            <button type="submit" aria-label="Buscar">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="hero-buttons slide-in-right">
+                        <a href="login.html" class="btn btn-primary pulse" id="heroCriarContaBtn">Criar Conta</a>
+                        <a href="pesquisa.html" class="btn btn-secondary">Explorar Tudo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-scroll-indicator" aria-hidden="true">
+                <span>Scroll</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ── STATS BAR ─────────────────────────────────────────── -->
+        <div class="home-stats-bar" aria-label="Números da plataforma">
+            <div class="container">
+                <div class="home-stats-row">
+                    <div class="home-stat">
+                        <i class="fas fa-map-signs home-stat-icon" aria-hidden="true"></i>
+                        <span class="home-stat-num" id="homeStatPasseios" aria-label="Passeios ativos">—</span>
+                        <span class="home-stat-label">Passeios ativos</span>
+                    </div>
+                    <div class="home-stat-divider" aria-hidden="true"></div>
+                    <div class="home-stat">
+                        <i class="fas fa-user-check home-stat-icon" aria-hidden="true"></i>
+                        <span class="home-stat-num" id="homeStatGuias" aria-label="Guias certificados">—</span>
+                        <span class="home-stat-label">Guias certificados</span>
+                    </div>
+                    <div class="home-stat-divider" aria-hidden="true"></div>
+                    <div class="home-stat">
+                        <i class="fas fa-star home-stat-icon" aria-hidden="true"></i>
+                        <span class="home-stat-num" id="homeStatReviews" aria-label="Avaliações">—</span>
+                        <span class="home-stat-label">Avaliações</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PASSEIOS EM DESTAQUE ───────────────────────────────── -->
+        <section class="featured-section container section-padding">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeIn">Passeios em Destaque</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeIn">As melhores experiências selecionadas para você</p>
+
+            <div class="passeios-carousel">
+                <div class="carousel-container">
+                    <div class="carousel-track" id="featuredToursTrack">
+                        <!-- Skeleton cards shown while API loads -->
+                        <div class="home-skeleton-card" aria-hidden="true">
+                            <div class="home-skel-img"></div>
+                            <div class="home-skel-content">
+                                <div class="home-skel-line home-skel-title"></div>
+                                <div class="home-skel-line home-skel-stars"></div>
+                                <div class="home-skel-line home-skel-desc"></div>
+                                <div class="home-skel-line home-skel-price"></div>
+                            </div>
+                        </div>
+                        <div class="home-skeleton-card" aria-hidden="true">
+                            <div class="home-skel-img"></div>
+                            <div class="home-skel-content">
+                                <div class="home-skel-line home-skel-title"></div>
+                                <div class="home-skel-line home-skel-stars"></div>
+                                <div class="home-skel-line home-skel-desc"></div>
+                                <div class="home-skel-line home-skel-price"></div>
+                            </div>
+                        </div>
+                        <div class="home-skeleton-card" aria-hidden="true">
+                            <div class="home-skel-img"></div>
+                            <div class="home-skel-content">
+                                <div class="home-skel-line home-skel-title"></div>
+                                <div class="home-skel-line home-skel-stars"></div>
+                                <div class="home-skel-line home-skel-desc"></div>
+                                <div class="home-skel-line home-skel-price"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-prev" aria-label="Passeio anterior">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="carousel-next" aria-label="Próximo passeio">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-cta animate-on-scroll" data-animation="fadeIn">
+                <a href="pesquisa.html" class="btn btn-primary">Ver Todos os Passeios</a>
+            </div>
+        </section>
+
+        <!-- ── COMO FUNCIONA ──────────────────────────────────────── -->
+        <section class="how-it-works container section-padding">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeIn">Como Funciona</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeIn">Encontre, reserve e aproveite passeios incríveis em poucos passos</p>
+
+            <div class="steps-container">
+                <div class="step animate-on-scroll" data-animation="slideInLeft">
+                    <div class="step-icon">
+                        <i class="fas fa-binoculars" aria-hidden="true"></i>
+                        <span class="step-number">1</span>
+                    </div>
+                    <h3>Encontre</h3>
+                    <p>Busque passeios que combinam com seu estilo e preferências.</p>
+                </div>
+                <div class="step animate-on-scroll" data-animation="slideUp">
+                    <div class="step-icon">
+                        <i class="fas fa-credit-card" aria-hidden="true"></i>
+                        <span class="step-number">2</span>
+                    </div>
+                    <h3>Reserve</h3>
+                    <p>Escolha a data e faça sua reserva de forma rápida e segura.</p>
+                </div>
+                <div class="step animate-on-scroll" data-animation="slideInRight">
+                    <div class="step-icon">
+                        <i class="fas fa-camera-retro" aria-hidden="true"></i>
+                        <span class="step-number">3</span>
+                    </div>
+                    <h3>Aproveite</h3>
+                    <p>Viva experiências únicas e crie memórias inesquecíveis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CATEGORIAS ─────────────────────────────────────────── -->
+        <section class="popular-categories-section container section-padding">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeIn">Explore por Categoria</h2>
+            <p class="section-subtitle animate-on-scroll" data-animation="fadeIn">Encontre o tipo de aventura que mais combina com você.</p>
+            <div class="categories-grid">
+                <a href="pesquisa.html?category=aventura" class="category-card animate-on-scroll"
+                   data-animation="fadeInUp" data-cat-slug="aventura">
+                    <i class="fas fa-hiking" aria-hidden="true"></i>
+                    <h3>Aventura</h3>
+                    <p>Trilhas, esportes radicais e natureza selvagem.</p>
+                </a>
+                <a href="pesquisa.html?category=cultural" class="category-card animate-on-scroll"
+                   data-animation="fadeInUp" data-cat-slug="cultural">
+                    <i class="fas fa-landmark" aria-hidden="true"></i>
+                    <h3>Cultural</h3>
+                    <p>Museus, história local e arquitetura encantadora.</p>
+                </a>
+                <a href="pesquisa.html?category=gastronomia" class="category-card animate-on-scroll"
+                   data-animation="fadeInUp" data-cat-slug="gastronomia">
+                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                    <h3>Gastronomia</h3>
+                    <p>Sabores da serra, restaurantes e produtos locais.</p>
+                </a>
+                <a href="pesquisa.html?category=natureza" class="category-card animate-on-scroll"
+                   data-animation="fadeInUp" data-cat-slug="natureza">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    <h3>Natureza</h3>
+                    <p>Paisagens, parques e contemplação.</p>
+                </a>
+                <a href="pesquisa.html?category=familia" class="category-card animate-on-scroll"
+                   data-animation="fadeInUp" data-cat-slug="familia">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    <h3>Família</h3>
+                    <p>Diversão garantida para todas as idades.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── DEPOIMENTOS ────────────────────────────────────────── -->
+        <section class="testimonials-section section-padding">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" data-animation="fadeIn">O Que Dizem Nossos Visitantes</h2>
+                <p class="section-subtitle animate-on-scroll" data-animation="fadeIn">Experiências reais de quem já explorou com a gente</p>
+
+                <div class="home-testimonials-grid" id="testimonialsContainer" aria-live="polite">
+                    <!-- Skeleton while loading -->
+                    <div class="home-skel-testimonial" aria-hidden="true"></div>
+                    <div class="home-skel-testimonial" aria-hidden="true"></div>
+                </div>
+
+                <div class="section-cta animate-on-scroll" data-animation="fadeIn">
+                    <a href="avaliacoes.html" class="btn btn-secondary">Ver Mais Depoimentos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── BLOG ───────────────────────────────────────────────── -->
+        <section class="latest-blog-section section-padding" id="latestBlogSection" hidden
+                 style="background-color: var(--white);">
+            <div class="container">
+                <h2 class="section-title animate-on-scroll" data-animation="fadeIn">Dicas e Histórias da Serra</h2>
+                <p class="section-subtitle animate-on-scroll" data-animation="fadeIn">Acompanhe nosso blog para inspirações e novidades.</p>
+                <div class="blog-preview-grid animate-on-scroll" data-animation="fadeInUp"
+                     id="latestBlogPostsContainer"></div>
+                <div class="section-cta animate-on-scroll" data-animation="fadeIn">
+                    <a href="blog.html" class="btn btn-secondary">Visitar Blog Completo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CALL TO ACTION ─────────────────────────────────────── -->
+        <section class="final-cta">
+            <div class="container">
+                <div class="cta-content animate-on-scroll" data-animation="fadeIn">
+                    <h2>Pronto para sua próxima aventura?</h2>
+                    <p>Descubra os melhores passeios de Campos do Jordão com guias locais certificados.</p>
+                    <div class="cta-buttons">
+                        <a href="pesquisa.html" class="btn btn-primary btn-lg">Explorar Passeios</a>
+                        <a href="criar-passeio.html" class="btn btn-secondary btn-lg protected-creator-link">Criar Passeio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>Sobre Nós</h3>
+                    <p>Passeios da Mantiqueira é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section links">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pesquisa.html">Passeios</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Av. Dr. Januário Miraglia, 1000 — Campos do Jordão, SP
+                        </li>
+                        <li>
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            (12) 99671-1961
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            contato@passeiosdamantiqueira.com.br
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/core/carousel.js"></script>
+    <script src="assets/js/pages/home-features.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // ── Navbar: hide/show on scroll ────────────────────────────
+        const navbar = document.getElementById('mainNavbar');
+        let lastY = 0;
+        window.addEventListener('scroll', function () {
+            const y = window.scrollY;
+            if (y > 50)  navbar.classList.add('nav-scrolled');
+            else         navbar.classList.remove('nav-scrolled');
+            lastY = y;
+        }, { passive: true });
+
+        // ── Scroll-reveal animations ───────────────────────────────
+        function animateOnScroll() {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    const cls = el.dataset.animation || 'fadeIn';
+                    if (!el.classList.contains(cls)) {
+                        const delay = el.dataset.delay;
+                        if (delay) el.style.animationDelay = delay;
+                        el.classList.add(cls);
+                    }
+                }
+            });
+        }
+        window.addEventListener('scroll', animateOnScroll, { passive: true });
+        animateOnScroll();
+
+        // ── Hero typing animation ──────────────────────────────────
+        document.querySelectorAll('.type-animation').forEach(el => {
+            const text = el.textContent;
+            el.textContent = '';
+            let i = 0;
+            const t = setInterval(() => {
+                if (i < text.length) el.textContent += text.charAt(i++);
+                else clearInterval(t);
+            }, 55);
+        });
+
+        // Testimonials use CSS grid — no carousel needed
+        window.initTestimonialsCarousel = function () {};
+    });
+    </script>
+</body>
+</html>

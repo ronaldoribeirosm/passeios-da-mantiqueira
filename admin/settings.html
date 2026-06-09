@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --cream:     #FAF8F5;
+      --sand:      #F0EBE3;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --info:      #2563EB;
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.10);
+      --shadow-lg: 0 8px 32px rgba(27,67,50,.14);
+      --ease:      cubic-bezier(0.23,1,0.32,1);
+    }
+    body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--text); }
+
+    /* ── SIDEBAR ─────────────────────────────── */
+    .sidebar {
+      position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+      background:var(--forest); display:flex; flex-direction:column; z-index:100;
+    }
+    .sidebar__brand { display:flex; align-items:center; gap:.65rem; padding:1.25rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .sidebar__brand-icon { width:38px; height:38px; background:rgba(255,255,255,.12); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--sage); font-size:1rem; }
+    .sidebar__brand-text { font-size:.9rem; font-weight:700; color:#fff; line-height:1.2; }
+    .sidebar__brand-sub  { font-size:.68rem; color:rgba(255,255,255,.5); }
+    .sidebar__nav { flex:1; overflow-y:auto; padding:1rem 0; }
+    .nav-section-label { font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.3); padding:.85rem 1.5rem .3rem; }
+    .nav-item a { display:flex; align-items:center; gap:.85rem; padding:.62rem 1.5rem; font-size:.85rem; font-weight:500; color:rgba(255,255,255,.65); text-decoration:none; transition:color .18s, background .18s; border-left:3px solid transparent; }
+    .nav-item a:hover, .nav-item.active a { color:#fff; background:rgba(255,255,255,.06); border-left-color:var(--sage); }
+    .nav-item.active a { color:var(--sage); }
+    .nav-item a i { width:18px; text-align:center; font-size:.9rem; }
+    .sidebar__footer { padding:1rem 1.5rem; border-top:1px solid rgba(255,255,255,.08); }
+    .sidebar__user { display:flex; align-items:center; gap:.75rem; padding:.5rem; border-radius:10px; cursor:pointer; transition:background .18s; }
+    .sidebar__user:hover { background:rgba(255,255,255,.06); }
+    .sidebar__user-avatar { width:36px; height:36px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff; font-size:.85rem; }
+    .sidebar__user-name { font-size:.82rem; font-weight:600; color:#fff; }
+    .sidebar__user-role { font-size:.68rem; color:rgba(255,255,255,.45); }
+
+    /* ── LAYOUT ──────────────────────────────── */
+    .page-wrap { margin-left:var(--sidebar-w); min-height:100dvh; display:flex; flex-direction:column; }
+    .topbar { height:var(--header-h); background:var(--white); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 2rem; position:sticky; top:0; z-index:50; }
+    .topbar__title { font-size:1.05rem; font-weight:700; color:var(--text); }
+    .topbar__sub   { font-size:.78rem; color:var(--muted); margin-top:.05rem; }
+    .topbar__actions { display:flex; align-items:center; gap:.75rem; }
+    .main { padding:2rem; flex:1; max-width:900px; }
+
+    /* ── BUTTONS ─────────────────────────────── */
+    .btn {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-family:inherit; font-size:.82rem; font-weight:600;
+      padding:.52rem 1.1rem; border-radius:8px; border:none;
+      cursor:pointer; transition:transform .16s var(--ease), opacity .16s;
+      text-decoration:none; white-space:nowrap;
+    }
+    .btn:active { transform:scale(.97); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .btn--primary { background:var(--primary); color:#fff; }
+    .btn--primary:hover { background:var(--forest); }
+    .btn--ghost { background:transparent; color:var(--text-mid); border:1px solid var(--border); }
+    .btn--ghost:hover { background:var(--sand); }
+    .btn--danger { background:var(--danger); color:#fff; }
+    .btn--danger:hover { background:#b91c1c; }
+    .btn--sm { font-size:.75rem; padding:.38rem .8rem; }
+
+    /* ── SETTINGS TABS ───────────────────────── */
+    .settings-nav {
+      display:flex; gap:.25rem; background:var(--sand); padding:.35rem;
+      border-radius:12px; margin-bottom:1.75rem; width:fit-content;
+    }
+    .settings-tab {
+      display:flex; align-items:center; gap:.45rem;
+      font-family:inherit; font-size:.82rem; font-weight:600;
+      padding:.55rem 1.1rem; border-radius:9px; border:none;
+      cursor:pointer; color:var(--muted); background:transparent;
+      transition:color .18s, background .18s, box-shadow .18s, transform .14s var(--ease);
+      white-space:nowrap;
+    }
+    .settings-tab:hover { color:var(--text); background:rgba(255,255,255,.6); }
+    .settings-tab:active { transform:scale(.97); }
+    .settings-tab.active { background:var(--white); color:var(--text); box-shadow:var(--shadow-sm); }
+    .settings-tab i { font-size:.8rem; }
+
+    /* ── SECTION CARD ────────────────────────── */
+    .section-card {
+      background:var(--white); border:1px solid var(--border); border-radius:14px;
+      padding:1.75rem; box-shadow:var(--shadow-sm);
+      opacity:0; transform:translateY(10px) scale(.98);
+      animation:sectionIn .28s var(--ease) forwards;
+    }
+    @keyframes sectionIn { to { opacity:1; transform:none; } }
+    .section-card + .section-card { margin-top:1.25rem; }
+    .section-card__header { margin-bottom:1.5rem; }
+    .section-card__title { font-size:.95rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:.6rem; }
+    .section-card__title i { color:var(--sage); }
+    .section-card__desc { font-size:.8rem; color:var(--muted); margin-top:.25rem; }
+
+    /* ── FORMS ───────────────────────────────── */
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+    .form-group { display:flex; flex-direction:column; gap:.4rem; }
+    .form-group.full { grid-column:1/-1; }
+    label { font-size:.78rem; font-weight:600; color:var(--text-mid); }
+    .form-input, .form-textarea {
+      font-family:inherit; font-size:.85rem; color:var(--text);
+      padding:.6rem .85rem; border:1px solid var(--border); border-radius:8px;
+      background:var(--white); outline:none;
+      transition:border-color .18s, box-shadow .18s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color:var(--sage); box-shadow:0 0 0 3px rgba(82,183,136,.15); }
+    .form-textarea { resize:vertical; min-height:90px; line-height:1.6; }
+    .form-hint { font-size:.72rem; color:var(--muted); }
+    .form-error { font-size:.72rem; color:var(--danger); display:none; }
+    .form-error.show { display:block; }
+    .input-wrap { position:relative; }
+    .input-wrap .toggle-pw {
+      position:absolute; right:.75rem; top:50%; transform:translateY(-50%);
+      cursor:pointer; color:var(--muted); font-size:.85rem; background:none; border:none;
+      transition:color .16s;
+    }
+    .input-wrap .toggle-pw:hover { color:var(--text); }
+    .form-actions { display:flex; justify-content:flex-end; gap:.65rem; margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border); }
+
+    /* ── AVATAR UPLOAD ───────────────────────── */
+    .avatar-section { display:flex; align-items:center; gap:1.25rem; margin-bottom:1.5rem; }
+    .avatar-preview {
+      width:72px; height:72px; border-radius:50%; background:var(--primary);
+      display:flex; align-items:center; justify-content:center; font-size:1.65rem;
+      font-weight:700; color:#fff; flex-shrink:0; overflow:hidden; border:3px solid var(--sand);
+    }
+    .avatar-preview img { width:100%; height:100%; object-fit:cover; }
+    .avatar-info h4 { font-size:.88rem; font-weight:700; color:var(--text); margin-bottom:.2rem; }
+    .avatar-info p { font-size:.76rem; color:var(--muted); }
+
+    /* ── TAG LIST (categorias/tags) ──────────── */
+    .add-row { display:flex; gap:.65rem; align-items:flex-end; margin-bottom:1.25rem; }
+    .add-row .form-group { flex:1; margin:0; }
+    .add-row .form-group label { margin-bottom:.3rem; display:block; }
+    .chip-list { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .chip {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-size:.78rem; font-weight:600; padding:.32rem .75rem;
+      border-radius:20px; background:var(--sage-lt); color:var(--primary);
+      border:1px solid rgba(82,183,136,.3);
+    }
+    .chip__icon { font-size:.7rem; color:var(--primary); margin-right:.1rem; }
+    .chip__count { font-size:.68rem; font-weight:700; color:var(--muted); background:var(--sand); padding:.1rem .4rem; border-radius:10px; }
+    .chip__del {
+      width:18px; height:18px; border-radius:50%; border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; font-size:.65rem;
+      background:rgba(220,38,38,.12); color:var(--danger); transition:background .16s, transform .14s var(--ease);
+      flex-shrink:0;
+    }
+    .chip__del:hover { background:rgba(220,38,38,.22); }
+    .chip__del:active { transform:scale(.9); }
+    .chip--empty { color:var(--muted); background:var(--sand); border-color:var(--border); font-size:.78rem; padding:.5rem 1rem; border-radius:10px; font-weight:400; }
+
+    /* ── SKELETON ────────────────────────────── */
+    .skel { height:14px; border-radius:6px; background:linear-gradient(90deg,var(--sand) 25%,var(--border) 50%,var(--sand) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+
+    /* ── MODAL ───────────────────────────────── */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(27,67,50,.4); backdrop-filter:blur(4px); z-index:300;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none; transition:opacity .22s var(--ease);
+    }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal {
+      background:var(--white); border-radius:16px; padding:2rem;
+      width:420px; max-width:calc(100vw - 2rem); box-shadow:var(--shadow-lg);
+      transform:scale(.96) translateY(8px); opacity:0;
+      transition:transform .26s var(--ease), opacity .26s var(--ease);
+    }
+    .modal-overlay.open .modal { transform:none; opacity:1; }
+    .modal__icon { width:52px; height:52px; border-radius:14px; margin:0 auto 1.1rem; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+    .modal__icon--danger { background:#FEE2E2; color:var(--danger); }
+    .modal__title { font-size:1.05rem; font-weight:700; text-align:center; margin-bottom:.55rem; }
+    .modal__desc  { font-size:.85rem; color:var(--muted); text-align:center; line-height:1.6; margin-bottom:1.5rem; }
+    .modal__actions { display:flex; gap:.65rem; justify-content:center; }
+
+    /* ── TOAST ───────────────────────────────── */
+    .toast-stack { position:fixed; bottom:1.5rem; right:1.5rem; z-index:400; display:flex; flex-direction:column; gap:.55rem; pointer-events:none; }
+    .toast { display:flex; align-items:center; gap:.65rem; background:var(--text); color:#fff; border-radius:10px; padding:.75rem 1rem; font-size:.83rem; font-weight:500; box-shadow:var(--shadow-lg); pointer-events:all; min-width:260px; animation:toastIn .28s var(--ease) forwards; }
+    .toast.out { animation:toastOut .22s var(--ease) forwards; }
+    .toast--success { background:var(--success); }
+    .toast--error   { background:var(--danger); }
+    .toast i { font-size:1rem; }
+    @keyframes toastIn  { from { opacity:0; transform:translateY(10px) scale(.96); } to { opacity:1; transform:none; } }
+    @keyframes toastOut { to   { opacity:0; transform:translateY(6px) scale(.96); } }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width:768px) {
+      :root { --sidebar-w:0px; }
+      .sidebar { transform:translateX(-260px); }
+      .main { padding:1.25rem; }
+      .form-grid { grid-template-columns:1fr; }
+      .settings-nav { width:100%; overflow-x:auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section-card, .toast, .modal { animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar__brand">
+    <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+    <div>
+      <div class="sidebar__brand-text">Mantiqueira</div>
+      <div class="sidebar__brand-sub">Painel Admin</div>
+    </div>
+  </div>
+  <nav class="sidebar__nav">
+    <div class="nav-section-label">Principal</div>
+    <div class="nav-item"><a href="../admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></div>
+    <div class="nav-section-label">Gestão</div>
+    <div class="nav-item"><a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a></div>
+    <div class="nav-item"><a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a></div>
+    <div class="nav-item"><a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a></div>
+    <div class="nav-item"><a href="financial.html"><i class="fas fa-dollar-sign"></i> Financeiro</a></div>
+    <div class="nav-section-label">Usuários</div>
+    <div class="nav-item"><a href="users.html"><i class="fas fa-users"></i> Usuários</a></div>
+    <div class="nav-item"><a href="guides.html"><i class="fas fa-hiking"></i> Guias</a></div>
+    <div class="nav-section-label">Sistema</div>
+    <div class="nav-item active"><a href="settings.html"><i class="fas fa-cog"></i> Configurações</a></div>
+  </nav>
+  <div class="sidebar__footer">
+    <div class="sidebar__user">
+      <div class="sidebar__user-avatar"><i class="fas fa-user"></i></div>
+      <div>
+        <div class="sidebar__user-name" id="userNameSidebar">Admin</div>
+        <div class="sidebar__user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="page-wrap">
+  <header class="topbar">
+    <div>
+      <div class="topbar__title">Configurações</div>
+      <div class="topbar__sub">Gerencie seu perfil, categorias e tags do sistema</div>
+    </div>
+    <div class="topbar__actions">
+      <button class="btn btn--ghost btn--sm" id="btnLogout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- TABS -->
+    <nav class="settings-nav" role="tablist">
+      <button class="settings-tab active" data-tab="perfil" role="tab" aria-selected="true">
+        <i class="fas fa-user-circle"></i> Meu Perfil
+      </button>
+      <button class="settings-tab" data-tab="categorias" role="tab" aria-selected="false">
+        <i class="fas fa-layer-group"></i> Categorias
+      </button>
+      <button class="settings-tab" data-tab="tags" role="tab" aria-selected="false">
+        <i class="fas fa-tags"></i> Tags
+      </button>
+      <button class="settings-tab" data-tab="senha" role="tab" aria-selected="false">
+        <i class="fas fa-lock"></i> Senha
+      </button>
+    </nav>
+
+    <!-- TAB: PERFIL -->
+    <div id="tab-perfil" role="tabpanel">
+      <div class="section-card">
+        <div class="section-card__header">
+          <div class="section-card__title"><i class="fas fa-user-circle"></i> Informações Pessoais</div>
+          <div class="section-card__desc">Atualize seu nome, telefone e bio visíveis no sistema.</div>
+        </div>
+
+        <div class="avatar-section">
+          <div class="avatar-preview" id="avatarPreview">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="avatar-info">
+            <h4 id="avatarName">Carregando...</h4>
+            <p id="avatarEmail">—</p>
+          </div>
+        </div>
+
+        <form id="formPerfil" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inNome">Nome completo <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="inNome" class="form-input" autocomplete="name" required>
+              <span class="form-error" id="errNome">Campo obrigatório</span>
+            </div>
+            <div class="form-group">
+              <label for="inTelefone">Telefone</label>
+              <input type="tel" id="inTelefone" class="form-input" autocomplete="tel" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group full">
+              <label for="inBio">Bio</label>
+              <textarea id="inBio" class="form-textarea" placeholder="Uma breve descrição sobre você…"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" onclick="loadPerfil()"><i class="fas fa-undo"></i> Descartar</button>
+            <button type="submit" class="btn btn--primary" id="btnSavePerfil"><i class="fas fa-check"></i> Salvar perfil</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB: CATEGORIAS -->
+    <div id="tab-categorias" role="tabpanel" style="display:none">
+      <div class="section-card">
+        <div class="section-card__header">
+          <div class="section-card__title"><i class="fas fa-layer-group"></i> Categorias de Passeios</div>
+          <div class="section-card__desc">Organize os passeios em categorias. Não é possível excluir uma categoria com passeios vinculados.</div>
+        </div>
+
+        <div class="add-row">
+          <div class="form-group">
+            <label for="inCatNome">Nome</label>
+            <input type="text" id="inCatNome" class="form-input" placeholder="Ex: Aventura">
+          </div>
+          <div class="form-group">
+            <label for="inCatSlug">Slug</label>
+            <input type="text" id="inCatSlug" class="form-input" placeholder="Ex: aventura">
+          </div>
+          <div class="form-group">
+            <label for="inCatIcone">Ícone FA</label>
+            <input type="text" id="inCatIcone" class="form-input" placeholder="Ex: fa-mountain">
+          </div>
+          <button class="btn btn--primary" onclick="addCategoria()" id="btnAddCat">
+            <i class="fas fa-plus"></i> Adicionar
+          </button>
+        </div>
+
+        <div class="chip-list" id="chipListCat">
+          <div class="skel" style="width:100px;height:32px;border-radius:20px"></div>
+          <div class="skel" style="width:80px;height:32px;border-radius:20px"></div>
+          <div class="skel" style="width:110px;height:32px;border-radius:20px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: TAGS -->
+    <div id="tab-tags" role="tabpanel" style="display:none">
+      <div class="section-card">
+        <div class="section-card__header">
+          <div class="section-card__title"><i class="fas fa-tags"></i> Tags de Passeios</div>
+          <div class="section-card__desc">Tags ajudam viajantes a filtrar passeios por características específicas.</div>
+        </div>
+
+        <div class="add-row">
+          <div class="form-group">
+            <label for="inTagNome">Nome</label>
+            <input type="text" id="inTagNome" class="form-input" placeholder="Ex: Família">
+          </div>
+          <div class="form-group">
+            <label for="inTagSlug">Slug</label>
+            <input type="text" id="inTagSlug" class="form-input" placeholder="Ex: familia">
+          </div>
+          <button class="btn btn--primary" onclick="addTag()" id="btnAddTag">
+            <i class="fas fa-plus"></i> Adicionar
+          </button>
+        </div>
+
+        <div class="chip-list" id="chipListTag">
+          <div class="skel" style="width:80px;height:32px;border-radius:20px"></div>
+          <div class="skel" style="width:100px;height:32px;border-radius:20px"></div>
+          <div class="skel" style="width:90px;height:32px;border-radius:20px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SENHA -->
+    <div id="tab-senha" role="tabpanel" style="display:none">
+      <div class="section-card">
+        <div class="section-card__header">
+          <div class="section-card__title"><i class="fas fa-lock"></i> Alterar Senha</div>
+          <div class="section-card__desc">Use uma senha forte com pelo menos 8 caracteres.</div>
+        </div>
+
+        <form id="formSenha" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="inSenhaAtual">Senha atual <span style="color:var(--danger)">*</span></label>
+              <div class="input-wrap">
+                <input type="password" id="inSenhaAtual" class="form-input" style="padding-right:2.5rem" autocomplete="current-password">
+                <button type="button" class="toggle-pw" onclick="togglePw('inSenhaAtual',this)" aria-label="Mostrar senha"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="form-error" id="errSenhaAtual">Campo obrigatório</span>
+            </div>
+            <div class="form-group">
+              <label for="inSenhaNova">Nova senha <span style="color:var(--danger)">*</span></label>
+              <div class="input-wrap">
+                <input type="password" id="inSenhaNova" class="form-input" style="padding-right:2.5rem" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+                <button type="button" class="toggle-pw" onclick="togglePw('inSenhaNova',this)" aria-label="Mostrar senha"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="form-error" id="errSenhaNova">Mínimo 8 caracteres</span>
+            </div>
+            <div class="form-group">
+              <label for="inSenhaConf">Confirmar nova senha <span style="color:var(--danger)">*</span></label>
+              <div class="input-wrap">
+                <input type="password" id="inSenhaConf" class="form-input" style="padding-right:2.5rem" autocomplete="new-password">
+                <button type="button" class="toggle-pw" onclick="togglePw('inSenhaConf',this)" aria-label="Mostrar senha"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="form-error" id="errSenhaConf">As senhas não coincidem</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" onclick="document.getElementById('formSenha').reset()"><i class="fas fa-undo"></i> Limpar</button>
+            <button type="submit" class="btn btn--primary" id="btnSaveSenha"><i class="fas fa-lock"></i> Alterar senha</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal__icon modal__icon--danger"><i class="fas fa-trash"></i></div>
+    <div class="modal__title" id="modalTitle">Confirmar exclusão</div>
+    <div class="modal__desc"  id="modalDesc">Tem certeza?</div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn--danger" id="modalConfirmBtn" onclick="confirmModalAction()">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script>
+  const API  = 'http://localhost:3001';
+  const AUTH = () => ({ Authorization: `Bearer ${localStorage.getItem('passeios-da-serra-token')}` });
+  const AUTHJSON = () => ({ ...AUTH(), 'Content-Type': 'application/json' });
+
+  /* ── AUTH GUARD ─────────────────────────── */
+  (function guard() {
+    const token = localStorage.getItem('passeios-da-serra-token');
+    const user  = JSON.parse(localStorage.getItem('passeios-da-serra-current-user') || 'null');
+    if (!token || !user || user.tipo_de_usuario !== 'admin') {
+      window.location.href = '../admin-login.html'; return;
+    }
+    document.getElementById('userNameSidebar').textContent = user.nome_completo || 'Admin';
+  })();
+
+  document.getElementById('btnLogout').addEventListener('click', () => {
+    localStorage.removeItem('passeios-da-serra-token');
+    localStorage.removeItem('passeios-da-serra-current-user');
+    window.location.href = '../admin-login.html';
+  });
+
+  /* ── TOAST ──────────────────────────────── */
+  function toast(msg, type = 'default') {
+    const stack = document.getElementById('toastStack');
+    const t = document.createElement('div');
+    t.className = `toast toast--${type}`;
+    const icons = { success:'fa-check-circle', error:'fa-exclamation-circle', default:'fa-info-circle' };
+    t.innerHTML = `<i class="fas ${icons[type]||icons.default}"></i><span>${msg}</span>`;
+    stack.appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 220); }, 4200);
+  }
+
+  /* ── MODAL ──────────────────────────────── */
+  let modalCallback = null;
+  function openModal(title, desc, cb) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent  = desc;
+    modalCallback = cb;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); modalCallback = null; }
+  function confirmModalAction() { closeModal(); if (modalCallback) modalCallback(); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+  /* ── TABS ───────────────────────────────── */
+  const tabs = { perfil:null, categorias:loadCategorias, tags:loadTags, senha:null };
+  let loaded = { perfil:false, categorias:false, tags:false };
+
+  document.querySelectorAll('.settings-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.settings-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('[id^="tab-"]').forEach(p => p.style.display = 'none');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      const id = btn.dataset.tab;
+      const panel = document.getElementById(`tab-${id}`);
+      panel.style.display = 'block';
+      panel.querySelector('.section-card').style.animation = 'none';
+      void panel.querySelector('.section-card').offsetWidth;
+      panel.querySelector('.section-card').style.animation = '';
+      if (!loaded[id] && tabs[id]) { tabs[id](); loaded[id] = true; }
+    });
+  });
+
+  /* ── PASSWORD TOGGLE ────────────────────── */
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    const showing = inp.type === 'text';
+    inp.type = showing ? 'password' : 'text';
+    btn.querySelector('i').className = showing ? 'fas fa-eye' : 'fas fa-eye-slash';
+  }
+
+  /* ── SLUG AUTO ──────────────────────────── */
+  function toSlug(str) {
+    return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  }
+  document.getElementById('inCatNome').addEventListener('input', e => {
+    if (!document.getElementById('inCatSlug').dataset.manual) document.getElementById('inCatSlug').value = toSlug(e.target.value);
+  });
+  document.getElementById('inCatSlug').addEventListener('input', e => { e.target.dataset.manual = '1'; });
+  document.getElementById('inTagNome').addEventListener('input', e => {
+    if (!document.getElementById('inTagSlug').dataset.manual) document.getElementById('inTagSlug').value = toSlug(e.target.value);
+  });
+  document.getElementById('inTagSlug').addEventListener('input', e => { e.target.dataset.manual = '1'; });
+
+  /* ── TAB: PERFIL ────────────────────────── */
+  async function loadPerfil() {
+    try {
+      const r = await fetch(`${API}/api/perfil`, { headers: AUTH() });
+      if (r.status === 401) { window.location.href = '../admin-login.html'; return; }
+      const u = await r.json();
+      document.getElementById('inNome').value     = u.nome_completo || '';
+      document.getElementById('inTelefone').value = u.telefone || '';
+      document.getElementById('inBio').value      = u.bio || '';
+      document.getElementById('avatarName').textContent  = u.nome_completo || '—';
+      document.getElementById('avatarEmail').textContent = u.email || '—';
+      const prev = document.getElementById('avatarPreview');
+      if (u.avatar_url) {
+        prev.innerHTML = `<img src="${u.avatar_url}" alt="${u.nome_completo}">`;
+      } else {
+        prev.textContent = (u.nome_completo || 'A')[0].toUpperCase();
+      }
+    } catch(e) { toast('Erro ao carregar perfil.', 'error'); }
+  }
+
+  document.getElementById('formPerfil').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = document.getElementById('inNome').value.trim();
+    const errNome = document.getElementById('errNome');
+    errNome.classList.remove('show');
+    if (!nome) { errNome.classList.add('show'); document.getElementById('inNome').focus(); return; }
+    const btn = document.getElementById('btnSavePerfil');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando…';
+    try {
+      const r = await fetch(`${API}/api/perfil`, {
+        method: 'PUT', headers: AUTHJSON(),
+        body: JSON.stringify({ nome_completo: nome, telefone: document.getElementById('inTelefone').value.trim() || null, bio: document.getElementById('inBio').value.trim() || null }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.message);
+      document.getElementById('avatarName').textContent = nome;
+      const stored = JSON.parse(localStorage.getItem('passeios-da-serra-current-user') || '{}');
+      stored.nome_completo = nome;
+      localStorage.setItem('passeios-da-serra-current-user', JSON.stringify(stored));
+      document.getElementById('userNameSidebar').textContent = nome;
+      toast('Perfil atualizado com sucesso!', 'success');
+    } catch(e) {
+      toast(`Erro: ${e.message}`, 'error');
+    } finally {
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Salvar perfil';
+    }
+  });
+
+  /* ── TAB: CATEGORIAS ────────────────────── */
+  async function loadCategorias() {
+    const list = document.getElementById('chipListCat');
+    list.innerHTML = `<div class="skel" style="width:100px;height:32px;border-radius:20px"></div><div class="skel" style="width:80px;height:32px;border-radius:20px"></div>`;
+    try {
+      const r = await fetch(`${API}/api/admin/categorias`, { headers: AUTH() });
+      const cats = await r.json();
+      renderChips('chipListCat', cats, 'cat');
+    } catch { list.innerHTML = `<span class="chip--empty">Erro ao carregar categorias.</span>`; }
+  }
+
+  async function addCategoria() {
+    const nome  = document.getElementById('inCatNome').value.trim();
+    const slug  = document.getElementById('inCatSlug').value.trim();
+    const icone = document.getElementById('inCatIcone').value.trim();
+    if (!nome || !slug) { toast('Nome e slug são obrigatórios.', 'error'); return; }
+    const btn = document.getElementById('btnAddCat');
+    btn.disabled = true;
+    try {
+      const r = await fetch(`${API}/api/admin/categorias`, {
+        method: 'POST', headers: AUTHJSON(),
+        body: JSON.stringify({ nome, slug, icone: icone || null }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.message);
+      document.getElementById('inCatNome').value = '';
+      document.getElementById('inCatSlug').value = '';
+      document.getElementById('inCatIcone').value = '';
+      delete document.getElementById('inCatSlug').dataset.manual;
+      toast(`Categoria "${nome}" criada!`, 'success');
+      loadCategorias();
+    } catch(e) {
+      toast(`Erro: ${e.message}`, 'error');
+    } finally { btn.disabled = false; }
+  }
+
+  function deleteCategoria(id, nome) {
+    openModal('Excluir Categoria', `Remover a categoria "${nome}"? Só é possível excluir categorias sem passeios vinculados.`, async () => {
+      try {
+        const r = await fetch(`${API}/api/admin/categorias/${id}`, { method:'DELETE', headers: AUTH() });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.message);
+        toast('Categoria removida.', 'success');
+        loadCategorias();
+      } catch(e) { toast(`Erro: ${e.message}`, 'error'); }
+    });
+  }
+
+  /* ── TAB: TAGS ──────────────────────────── */
+  async function loadTags() {
+    const list = document.getElementById('chipListTag');
+    list.innerHTML = `<div class="skel" style="width:80px;height:32px;border-radius:20px"></div><div class="skel" style="width:100px;height:32px;border-radius:20px"></div>`;
+    try {
+      const r = await fetch(`${API}/api/admin/tags`, { headers: AUTH() });
+      const tags = await r.json();
+      renderChips('chipListTag', tags, 'tag');
+    } catch { list.innerHTML = `<span class="chip--empty">Erro ao carregar tags.</span>`; }
+  }
+
+  async function addTag() {
+    const nome = document.getElementById('inTagNome').value.trim();
+    const slug = document.getElementById('inTagSlug').value.trim();
+    if (!nome || !slug) { toast('Nome e slug são obrigatórios.', 'error'); return; }
+    const btn = document.getElementById('btnAddTag');
+    btn.disabled = true;
+    try {
+      const r = await fetch(`${API}/api/admin/tags`, {
+        method: 'POST', headers: AUTHJSON(),
+        body: JSON.stringify({ nome, slug }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.message);
+      document.getElementById('inTagNome').value = '';
+      document.getElementById('inTagSlug').value = '';
+      delete document.getElementById('inTagSlug').dataset.manual;
+      toast(`Tag "${nome}" criada!`, 'success');
+      loadTags();
+    } catch(e) {
+      toast(`Erro: ${e.message}`, 'error');
+    } finally { btn.disabled = false; }
+  }
+
+  function deleteTag(id, nome) {
+    openModal('Excluir Tag', `Remover a tag "${nome}"?`, async () => {
+      try {
+        const r = await fetch(`${API}/api/admin/tags/${id}`, { method:'DELETE', headers: AUTH() });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.message);
+        toast('Tag removida.', 'success');
+        loadTags();
+      } catch(e) { toast(`Erro: ${e.message}`, 'error'); }
+    });
+  }
+
+  /* ── RENDER CHIPS ───────────────────────── */
+  function renderChips(containerId, items, type) {
+    const list = document.getElementById(containerId);
+    if (!items.length) {
+      list.innerHTML = `<span class="chip--empty">Nenhum item cadastrado ainda.</span>`; return;
+    }
+    list.innerHTML = items.map(item => {
+      const count = item._count?.passeios ?? 0;
+      const iconHtml = (type === 'cat' && item.icone)
+        ? `<i class="fas ${item.icone} chip__icon"></i>` : '';
+      const delFn = type === 'cat'
+        ? `deleteCategoria(${item.id},'${item.nome.replace(/'/g,"\\'")}')`
+        : `deleteTag(${item.id},'${item.nome.replace(/'/g,"\\'")}')`;
+      return `<span class="chip">
+        ${iconHtml}${item.nome}
+        <span class="chip__count">${count}</span>
+        <button class="chip__del" onclick="${delFn}" aria-label="Remover ${item.nome}"><i class="fas fa-times"></i></button>
+      </span>`;
+    }).join('');
+  }
+
+  /* ── TAB: SENHA ─────────────────────────── */
+  document.getElementById('formSenha').addEventListener('submit', async e => {
+    e.preventDefault();
+    const atual = document.getElementById('inSenhaAtual').value;
+    const nova  = document.getElementById('inSenhaNova').value;
+    const conf  = document.getElementById('inSenhaConf').value;
+    let ok = true;
+    document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+    if (!atual) { document.getElementById('errSenhaAtual').classList.add('show'); ok = false; }
+    if (nova.length < 8) { document.getElementById('errSenhaNova').classList.add('show'); ok = false; }
+    if (nova !== conf) { document.getElementById('errSenhaConf').classList.add('show'); ok = false; }
+    if (!ok) return;
+    const btn = document.getElementById('btnSaveSenha');
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Alterando…';
+    try {
+      const r = await fetch(`${API}/api/admin/senha`, {
+        method: 'PUT', headers: AUTHJSON(),
+        body: JSON.stringify({ senha_atual: atual, senha_nova: nova }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.message);
+      document.getElementById('formSenha').reset();
+      toast('Senha alterada com sucesso!', 'success');
+    } catch(e) {
+      toast(`Erro: ${e.message}`, 'error');
+    } finally {
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-lock"></i> Alterar senha';
+    }
+  });
+
+  /* ── INIT ───────────────────────────────── */
+  loadPerfil();
+  loaded.perfil = true;
+</script>
+</body>
+</html>

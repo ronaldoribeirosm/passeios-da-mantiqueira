@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar Passeios - Passeios da Mantiqueira</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pesquisa-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="ep-page">
+
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- Hero -->
+    <section class="ep-hero">
+        <div class="container ep-hero-inner">
+            <h1>Explorar Passeios</h1>
+            <p>Descubra as melhores experiências na Serra da Mantiqueira</p>
+            <form class="ep-search-bar" id="epSearchForm" role="search">
+                <input type="search" id="epSearchInput" placeholder="Buscar por nome, local..." autocomplete="off" aria-label="Buscar passeios">
+                <button type="submit"><i class="fas fa-search" aria-hidden="true"></i> Buscar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Mobile filter overlay -->
+    <div class="ep-filters-overlay" id="epFiltersOverlay" role="presentation"></div>
+
+    <main id="main-content">
+        <div class="container">
+            <div class="ep-layout">
+
+                <!-- ── Sidebar Filters ── -->
+                <aside class="ep-filters" id="epFilters" aria-label="Filtros de busca">
+
+                    <!-- drag handle (mobile) -->
+                    <div class="ep-drag-handle" aria-hidden="true"></div>
+
+                    <div class="ep-filters-header">
+                        <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> Filtros</h3>
+                        <button class="ep-clear-btn" id="epClearBtn" type="button">Limpar tudo</button>
+                    </div>
+
+                    <!-- Categorias -->
+                    <div class="ep-filter-group">
+                        <p class="ep-filter-title">Categorias</p>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="trilha-caminhada">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Trilha / Caminhada</span>
+                        </label>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="gastronomia">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Gastronomia</span>
+                        </label>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="esportes-aventura">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Esportes / Aventura</span>
+                        </label>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="contemplacao">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Contemplação</span>
+                        </label>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="natureza">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Natureza</span>
+                        </label>
+                        <label class="ep-check-label">
+                            <input type="checkbox" name="category" value="aventura">
+                            <span class="ep-checkmark" aria-hidden="true"></span>
+                            <span>Aventura</span>
+                        </label>
+                    </div>
+
+                    <!-- Dificuldade -->
+                    <div class="ep-filter-group">
+                        <p class="ep-filter-title">Dificuldade</p>
+                        <div class="ep-diff-options">
+                            <label class="ep-radio-label">
+                                <input type="radio" name="difficulty" value="" checked>
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span>Todas</span>
+                            </label>
+                            <label class="ep-radio-label">
+                                <input type="radio" name="difficulty" value="facil">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span>Fácil</span>
+                                <span class="ep-diff-pill facil">Fácil</span>
+                            </label>
+                            <label class="ep-radio-label">
+                                <input type="radio" name="difficulty" value="moderado">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span>Moderado</span>
+                                <span class="ep-diff-pill moderado">Moderado</span>
+                            </label>
+                            <label class="ep-radio-label">
+                                <input type="radio" name="difficulty" value="dificil">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span>Difícil</span>
+                                <span class="ep-diff-pill dificil">Difícil</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Preço -->
+                    <div class="ep-filter-group">
+                        <p class="ep-filter-title">Preço máximo</p>
+                        <div class="ep-price-display">
+                            <span>R$ 0</span>
+                            <span class="ep-price-max" id="epPriceMax">R$ 500+</span>
+                        </div>
+                        <input type="range" class="ep-slider" id="epPriceSlider"
+                               min="0" max="500" step="25" value="500"
+                               aria-label="Preço máximo">
+                    </div>
+
+                    <!-- Avaliação -->
+                    <div class="ep-filter-group">
+                        <p class="ep-filter-title">Avaliação mínima</p>
+                        <div class="ep-rating-options">
+                            <label class="ep-rating-row">
+                                <input type="radio" name="rating" value="0" checked>
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span class="ep-rating-label">Todas</span>
+                            </label>
+                            <label class="ep-rating-row">
+                                <input type="radio" name="rating" value="3">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span class="ep-stars-mini" aria-hidden="true">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <i class="far fa-star empty"></i><i class="far fa-star empty"></i>
+                                </span>
+                                <span class="ep-rating-label">3+ estrelas</span>
+                            </label>
+                            <label class="ep-rating-row">
+                                <input type="radio" name="rating" value="4">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span class="ep-stars-mini" aria-hidden="true">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <i class="far fa-star empty"></i>
+                                </span>
+                                <span class="ep-rating-label">4+ estrelas</span>
+                            </label>
+                            <label class="ep-rating-row">
+                                <input type="radio" name="rating" value="5">
+                                <span class="ep-radio-dot" aria-hidden="true"></span>
+                                <span class="ep-stars-mini" aria-hidden="true">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </span>
+                                <span class="ep-rating-label">5 estrelas</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Apply (mobile only) -->
+                    <button class="ep-apply-btn" id="epApplyFilters" type="button">
+                        <i class="fas fa-check" aria-hidden="true"></i> Aplicar Filtros
+                    </button>
+
+                </aside>
+
+                <!-- ── Results ── -->
+                <div class="ep-results">
+
+                    <!-- Mobile filter button -->
+                    <button class="ep-filter-toggle-btn" id="epFilterToggle" type="button" aria-expanded="false" aria-controls="epFilters">
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i> Filtros
+                        <span id="epFilterCount" class="ep-filter-badge" style="display:none;"></span>
+                    </button>
+
+                    <!-- Results bar -->
+                    <div class="ep-results-bar">
+                        <p class="ep-results-count">
+                            <strong id="epResultsCount">0</strong> passeios encontrados
+                        </p>
+                        <label for="epSortBy" class="sr-only">Ordenar por</label>
+                        <select class="ep-sort-select" id="epSortBy" aria-label="Ordenar resultados">
+                            <option value="relevance">Mais relevantes</option>
+                            <option value="price-asc">Menor preço</option>
+                            <option value="price-desc">Maior preço</option>
+                            <option value="rating">Melhor avaliados</option>
+                        </select>
+                    </div>
+
+                    <!-- Active filter chips -->
+                    <div class="ep-chips" id="epChips" aria-live="polite" aria-label="Filtros ativos"></div>
+
+                    <!-- Cards grid -->
+                    <div class="ep-grid" id="epGrid" aria-live="polite" aria-label="Resultados dos passeios"></div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/pages/pesquisa.js"></script>
+</body>
+</html>

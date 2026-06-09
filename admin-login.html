@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Administrador | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --forest:  #1B4332;
+      --primary: #2D6A4F;
+      --sage:    #52B788;
+      --gold:    #C49A6C;
+      --cream:   #FAF8F5;
+      --text:    #1A2620;
+      --muted:   #7A8A80;
+      --border:  #D4E0D8;
+      --error:   #DC2626;
+      --ease:    cubic-bezier(0.23,1,0.32,1);
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--forest);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(82,183,136,.15) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 70%, rgba(196,154,108,.1) 0%, transparent 60%);
+    }
+
+    /* Floating decoration */
+    .bg-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .bg-shapes span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.03);
+      animation: float 8s ease-in-out infinite;
+    }
+    .bg-shapes span:nth-child(1) { width: 300px; height: 300px; top: -80px; left: -80px; animation-delay: 0s; }
+    .bg-shapes span:nth-child(2) { width: 200px; height: 200px; bottom: -60px; right: -60px; animation-delay: 3s; }
+    .bg-shapes span:nth-child(3) { width: 150px; height: 150px; top: 40%; right: 10%; animation-delay: 1.5s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-20px); }
+    }
+
+    /* Card */
+    .login-card {
+      position: relative;
+      background: #fff;
+      border-radius: 24px;
+      padding: 3rem 2.75rem 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.15);
+      animation: cardIn .5s var(--ease) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Badge + logo */
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(45,106,79,.1);
+      color: var(--primary);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .85rem;
+      border-radius: 20px;
+      margin-bottom: 1.75rem;
+    }
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .4rem;
+    }
+    .login-logo__icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--forest), var(--primary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .login-logo__text { font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .login-logo__sub  { font-size: .72rem; color: var(--muted); font-weight: 500; }
+    .login-headline {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.5rem 0 .35rem;
+    }
+    .login-sub {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 1.15rem; }
+    label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: .4rem;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap i {
+      position: absolute;
+      left: 1rem;
+      color: var(--muted);
+      font-size: .85rem;
+      pointer-events: none;
+      transition: color .2s;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: .75rem 1rem .75rem 2.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .92rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--cream);
+    }
+    .input-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(45,106,79,.12);
+      background: #fff;
+    }
+    .input-wrap input:focus + i,
+    .input-wrap:focus-within i { color: var(--primary); }
+    .input-wrap .toggle-pwd {
+      position: absolute;
+      right: .85rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: .3rem;
+      pointer-events: auto;
+      font-size: .85rem;
+    }
+    .input-wrap .toggle-pwd:hover { color: var(--primary); }
+
+    /* Error */
+    .error-box {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      margin-bottom: 1.25rem;
+      color: var(--error);
+      font-size: .83rem;
+      align-items: center;
+      gap: .5rem;
+    }
+    .error-box.show { display: flex; }
+
+    /* Submit */
+    .btn-login {
+      width: 100%;
+      padding: .85rem;
+      background: linear-gradient(135deg, var(--forest), var(--primary));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: .4rem;
+      transition: opacity .2s, transform .15s var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+    }
+    .btn-login:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+    .btn-login:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-login .spinner { display: none; }
+    .btn-login.loading .spinner { display: inline-block; animation: spin .7s linear infinite; }
+    .btn-login.loading .btn-label { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Footer link */
+    .login-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .login-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .login-footer a:hover { text-decoration: underline; }
+
+    /* Success overlay */
+    .success-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      border-radius: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+    }
+    .success-overlay.show { display: flex; }
+    .success-overlay .check {
+      width: 64px; height: 64px;
+      background: #D1FAE5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.75rem;
+      color: #059669;
+    }
+    .success-overlay p { font-size: 1rem; font-weight: 600; color: var(--text); }
+    .success-overlay small { font-size: .8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes"><span></span><span></span><span></span></div>
+
+  <div class="login-card">
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="check"><i class="fas fa-check"></i></div>
+      <p>Login realizado!</p>
+      <small>Redirecionando para o painel...</small>
+    </div>
+
+    <div class="admin-badge"><i class="fas fa-shield-alt"></i> Área Restrita</div>
+
+    <div class="login-logo">
+      <div class="login-logo__icon"><i class="fas fa-mountain"></i></div>
+      <div>
+        <div class="login-logo__text">Passeios da Mantiqueira</div>
+        <div class="login-logo__sub">Painel Administrativo</div>
+      </div>
+    </div>
+
+    <h1 class="login-headline">Bem-vindo de volta</h1>
+    <p class="login-sub">Entre com suas credenciais de administrador para acessar o painel de controle.</p>
+
+    <div class="error-box" id="errorBox">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="errorMsg"></span>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" name="email" placeholder="admin@passeiosdamantiqueira.com.br" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="senha" name="senha" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Mostrar/ocultar senha">
+            <i class="fas fa-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" id="submitBtn">
+        <i class="fas fa-spinner spinner"></i>
+        <span class="btn-label"><i class="fas fa-sign-in-alt"></i> Entrar no Painel</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar ao site</a>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const API = 'http://localhost:3001';
+    const TOKEN_KEY = 'passeios-da-serra-token';
+    const USER_KEY  = 'passeios-da-serra-current-user';
+
+    const form        = document.getElementById('loginForm');
+    const emailInput  = document.getElementById('email');
+    const senhaInput  = document.getElementById('senha');
+    const submitBtn   = document.getElementById('submitBtn');
+    const errorBox    = document.getElementById('errorBox');
+    const errorMsg    = document.getElementById('errorMsg');
+    const eyeIcon     = document.getElementById('eyeIcon');
+    const togglePwd   = document.getElementById('togglePwd');
+    const successOverlay = document.getElementById('successOverlay');
+
+    // Toggle password visibility
+    togglePwd.addEventListener('click', () => {
+      const show = senhaInput.type === 'password';
+      senhaInput.type = show ? 'text' : 'password';
+      eyeIcon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    });
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorBox.classList.add('show');
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      const email = emailInput.value.trim();
+      const senha = senhaInput.value;
+
+      if (!email || !senha) { showError('Preencha e-mail e senha.'); return; }
+
+      try {
+        // 1. Login
+        const loginRes = await fetch(`${API}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, senha }),
+        });
+        const loginData = await loginRes.json();
+        if (!loginRes.ok) { showError(loginData.message || 'Credenciais inválidas.'); return; }
+
+        const token = loginData.token;
+
+        // 2. Busca perfil para verificar se é admin
+        const perfilRes = await fetch(`${API}/api/perfil`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        if (!perfilRes.ok) { showError('Erro ao verificar permissões.'); return; }
+        const user = await perfilRes.json();
+
+        if (user.tipo_de_usuario !== 'admin') {
+          showError('Acesso negado. Esta área é restrita a administradores.');
+          return;
+        }
+
+        // 3. Salva token e usuário
+        localStorage.setItem(TOKEN_KEY, token);
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+
+        // 4. Sucesso
+        submitBtn.classList.remove('loading');
+        successOverlay.classList.add('show');
+        setTimeout(() => { window.location.href = 'admin-dashboard.html'; }, 1200);
+
+      } catch (err) {
+        showError('Não foi possível conectar ao servidor. Verifique se o backend está rodando.');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

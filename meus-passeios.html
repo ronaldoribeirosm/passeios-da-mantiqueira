@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Passeios - Passeios da Serra</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .meus-passeios-main {
+            min-height: 100vh;
+            padding: 80px 0 60px;
+            background: #f8f9fa;
+        }
+        .mp-header {
+            margin-bottom: 2rem;
+        }
+        .mp-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 6px;
+        }
+        .mp-header p {
+            color: #777;
+            font-size: .9rem;
+            margin: 0;
+        }
+        .mp-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,.06);
+            transition: box-shadow .2s;
+        }
+        .mp-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+        .mp-card-img {
+            flex-shrink: 0;
+            width: 96px;
+            height: 96px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .mp-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .mp-card-body { flex: 1; min-width: 0; }
+        .mp-card-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 6px;
+            color: #1a1a1a;
+        }
+        .mp-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: .84rem;
+            color: #666;
+            margin-bottom: .85rem;
+        }
+        .mp-meta i { width: 15px; color: #999; }
+        .btn-ver-codigo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .btn-ver-codigo:hover { background: #1b5e20; }
+        .mp-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+        .mp-empty i { font-size: 3rem; margin-bottom: 1rem; display: block; color: #ccc; }
+        .mp-empty p { margin: 0 0 1.25rem; font-size: .95rem; }
+        .mp-loading { color: #888; padding: 2rem 0; text-align: center; }
+
+        /* Modal */
+        #modalCodigo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-codigo-box {
+            background: #fff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 360px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,.25);
+        }
+        .modal-codigo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-codigo-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-codigo-header h3 i { color: #2e7d32; }
+        .btn-fechar-modal {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #888;
+            line-height: 1;
+        }
+        .modal-codigo-body { padding: 1.5rem; text-align: center; }
+        .modal-codigo-instrucao { margin: 0 0 .25rem; font-size: .85rem; color: #777; }
+        .modal-codigo-nome { margin: 0 0 1.25rem; font-size: .9rem; font-weight: 600; color: #333; }
+        .modal-codigo-display {
+            background: #f0f7f0;
+            border: 2px dashed #4caf50;
+            border-radius: 10px;
+            padding: 1.25rem .75rem;
+            margin-bottom: .75rem;
+        }
+        .modal-codigo-valor {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #1b5e20;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        .modal-codigo-data { font-size: .8rem; color: #888; margin: 0 0 1rem; }
+        .btn-copiar-codigo {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: .85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .2s;
+        }
+        .btn-copiar-codigo:hover { background: #c8e6c9; }
+
+        @media (max-width: 480px) {
+            .mp-card { flex-direction: column; }
+            .mp-card-img { width: 100%; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <main class="meus-passeios-main">
+        <div class="container">
+            <div class="mp-header">
+                <h1><i class="fas fa-map-marked-alt" style="color:#2e7d32;margin-right:8px;"></i>Meus Passeios</h1>
+                <p>Passeios confirmados que ainda vão acontecer. Mostre o código ao guia no início do passeio.</p>
+            </div>
+
+            <div id="mpLoading" class="mp-loading">
+                <i class="fas fa-circle-notch fa-spin"></i> Carregando seus passeios...
+            </div>
+
+            <div id="mpLista" style="display:none;"></div>
+
+            <div id="mpVazio" class="mp-empty" style="display:none;">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Você não tem passeios confirmados nos próximos dias.</p>
+                <a href="pesquisa.html" class="btn btn-primary">Explorar Passeios</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal do Código -->
+    <div id="modalCodigo">
+        <div class="modal-codigo-box">
+            <div class="modal-codigo-header">
+                <h3><i class="fas fa-qrcode"></i> Código de Check-in</h3>
+                <button class="btn-fechar-modal" id="btnFecharCodigo">&times;</button>
+            </div>
+            <div class="modal-codigo-body">
+                <p class="modal-codigo-instrucao">Mostre este código ao guia no início do passeio</p>
+                <p class="modal-codigo-nome" id="modalCodigoNome"></p>
+                <div class="modal-codigo-display">
+                    <div class="modal-codigo-valor" id="modalCodigoValor"></div>
+                </div>
+                <p class="modal-codigo-data" id="modalCodigoData"></p>
+                <button class="btn-copiar-codigo" id="btnCopiarCodigo">
+                    <i class="fas fa-copy"></i> Copiar Código
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/core/auth.js"></script>
+    <script src="assets/js/core/sidebar.js"></script>
+    <script src="assets/js/core/sidebarMenuHandler.js"></script>
+    <script>
+    function resolveImgUrl(url) {
+        if (!url) return 'assets/images/BannerPasseiosDaMantiqueira.jpg';
+        const clean = url.replace(/\\/g, '/');
+        if (/^https?:\/\//i.test(clean)) return clean;
+        // paths como ../assets/... ou assets/... → servido pelo frontend
+        if (clean.startsWith('../assets/')) return clean.replace('../', '');
+        if (clean.startsWith('assets/')) return clean;
+        // paths como uploads/... → servido pelo backend
+        return 'http://localhost:3001/' + clean;
+    }
+
+    document.addEventListener('DOMContentLoaded', async function () {
+        const auth = new Auth();
+        const token = auth.getTokenFromStorage();
+
+        if (!token) {
+            window.location.href = 'login.html?redirect=meus-passeios.html';
+            return;
+        }
+
+        const loadingEl = document.getElementById('mpLoading');
+        const listaEl   = document.getElementById('mpLista');
+        const vazioEl   = document.getElementById('mpVazio');
+        const modal     = document.getElementById('modalCodigo');
+
+        // Fechar modal
+        document.getElementById('btnFecharCodigo').addEventListener('click', () => modal.style.display = 'none');
+        modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+
+        // Copiar código
+        document.getElementById('btnCopiarCodigo').addEventListener('click', function () {
+            const val = document.getElementById('modalCodigoValor').textContent;
+            navigator.clipboard.writeText(val).then(() => {
+                this.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+                setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> Copiar Código'; }, 2000);
+            });
+        });
+
+        function abrirModal(codigo, nome, data) {
+            document.getElementById('modalCodigoValor').textContent = codigo;
+            document.getElementById('modalCodigoNome').textContent  = nome;
+            document.getElementById('modalCodigoData').textContent  = data;
+            modal.style.display = 'flex';
+        }
+
+        try {
+            const res = await fetch('http://localhost:3001/api/reservas/proximos', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (res.status === 401) {
+                auth.logout();
+                window.location.href = 'login.html?redirect=meus-passeios.html';
+                return;
+            }
+
+            if (!res.ok) throw new Error('Falha na API');
+
+            const reservas = await res.json();
+
+            loadingEl.style.display = 'none';
+
+            if (reservas.length === 0) {
+                vazioEl.style.display = 'block';
+                return;
+            }
+
+            listaEl.style.display = 'block';
+            listaEl.innerHTML = reservas.map(r => {
+                const imgSrc = resolveImgUrl(r.passeio?.imagem_principal_url);
+
+                const dataFormatada = r.data_disponivel?.data_hora_inicio
+                    ? new Date(r.data_disponivel.data_hora_inicio).toLocaleString('pt-BR', {
+                        weekday: 'long', day: '2-digit', month: 'long',
+                        year: 'numeric', hour: '2-digit', minute: '2-digit'
+                      })
+                    : 'Data indisponível';
+
+                const guia = r.passeio?.guia?.nome_publico || 'Guia';
+
+                return `
+                <div class="mp-card">
+                    <div class="mp-card-img">
+                        <img src="${imgSrc}" alt="${r.passeio?.titulo || ''}"
+                             onerror="this.src='assets/images/ImagemUsuario.jpg'">
+                    </div>
+                    <div class="mp-card-body">
+                        <h3>${r.passeio?.titulo || 'Passeio'}</h3>
+                        <div class="mp-meta">
+                            <span><i class="fas fa-calendar-alt"></i> ${dataFormatada}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${r.passeio?.localizacao_geral || ''}</span>
+                            <span><i class="fas fa-user-tie"></i> Guia: ${guia}</span>
+                        </div>
+                        <button class="btn-ver-codigo"
+                                data-codigo="${r.codigo_reserva}"
+                                data-nome="${(r.passeio?.titulo || '').replace(/"/g, '&quot;')}"
+                                data-data="${dataFormatada}">
+                            <i class="fas fa-qrcode"></i> Ver Código
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            listaEl.querySelectorAll('.btn-ver-codigo').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    abrirModal(this.dataset.codigo, this.dataset.nome, this.dataset.data);
+                });
+            });
+
+        } catch (err) {
+            console.error(err);
+            loadingEl.style.display = 'none';
+            vazioEl.style.display = 'block';
+        }
+    });
+    </script>
+</body>
+</html>

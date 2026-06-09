@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --cream:     #FAF8F5;
+      --sand:      #F0EBE3;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --info:      #2563EB;
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.10);
+      --shadow-lg: 0 8px 32px rgba(27,67,50,.14);
+      --ease:      cubic-bezier(0.23,1,0.32,1);
+    }
+    body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--text); }
+
+    /* ── SIDEBAR ─────────────────────────────── */
+    .sidebar {
+      position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+      background:var(--forest); display:flex; flex-direction:column;
+      z-index:100; transition:transform .32s var(--ease);
+    }
+    .sidebar__brand {
+      display:flex; align-items:center; gap:.65rem;
+      padding:1.25rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .sidebar__brand-icon {
+      width:38px; height:38px; background:rgba(255,255,255,.12); border-radius:10px;
+      display:flex; align-items:center; justify-content:center; color:var(--sage); font-size:1rem;
+    }
+    .sidebar__brand-text { font-size:.9rem; font-weight:700; color:#fff; line-height:1.2; }
+    .sidebar__brand-sub  { font-size:.68rem; color:rgba(255,255,255,.5); }
+    .sidebar__nav { flex:1; overflow-y:auto; padding:1rem 0; }
+    .nav-section-label {
+      font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:rgba(255,255,255,.3); padding:.85rem 1.5rem .3rem;
+    }
+    .nav-item a {
+      display:flex; align-items:center; gap:.85rem; padding:.62rem 1.5rem;
+      font-size:.85rem; font-weight:500; color:rgba(255,255,255,.65);
+      text-decoration:none; transition:color .18s, background .18s;
+      border-left:3px solid transparent;
+    }
+    .nav-item a:hover, .nav-item.active a { color:#fff; background:rgba(255,255,255,.06); border-left-color:var(--sage); }
+    .nav-item.active a { color:var(--sage); }
+    .nav-item a i { width:18px; text-align:center; font-size:.9rem; }
+    .nav-badge {
+      margin-left:auto; background:var(--gold); color:var(--forest);
+      font-size:.62rem; font-weight:700; padding:.15rem .5rem;
+      border-radius:10px; min-width:20px; text-align:center;
+    }
+    .sidebar__footer { padding:1rem 1.5rem; border-top:1px solid rgba(255,255,255,.08); }
+    .sidebar__user {
+      display:flex; align-items:center; gap:.75rem; padding:.5rem;
+      border-radius:10px; cursor:pointer; transition:background .18s;
+    }
+    .sidebar__user:hover { background:rgba(255,255,255,.06); }
+    .sidebar__user-avatar {
+      width:36px; height:36px; border-radius:50%; background:var(--primary);
+      display:flex; align-items:center; justify-content:center; color:#fff; font-size:.85rem;
+    }
+    .sidebar__user-name  { font-size:.82rem; font-weight:600; color:#fff; }
+    .sidebar__user-role  { font-size:.68rem; color:rgba(255,255,255,.45); }
+
+    /* ── LAYOUT ──────────────────────────────── */
+    .page-wrap { margin-left:var(--sidebar-w); min-height:100dvh; display:flex; flex-direction:column; }
+    .topbar {
+      height:var(--header-h); background:var(--white); border-bottom:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 2rem; position:sticky; top:0; z-index:50;
+    }
+    .topbar__title { font-size:1.05rem; font-weight:700; color:var(--text); }
+    .topbar__sub   { font-size:.78rem; color:var(--muted); margin-top:.05rem; }
+    .topbar__actions { display:flex; align-items:center; gap:.75rem; }
+    .main { padding:2rem; flex:1; }
+
+    /* ── BUTTONS ─────────────────────────────── */
+    .btn {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-family:inherit; font-size:.82rem; font-weight:600;
+      padding:.52rem 1.1rem; border-radius:8px; border:none;
+      cursor:pointer; transition:transform .16s var(--ease), box-shadow .16s, opacity .16s;
+      text-decoration:none; white-space:nowrap;
+    }
+    .btn:active { transform:scale(.97); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .btn--primary { background:var(--primary); color:#fff; box-shadow:var(--shadow-sm); }
+    .btn--primary:hover { background:var(--forest); }
+    .btn--ghost { background:transparent; color:var(--text-mid); border:1px solid var(--border); }
+    .btn--ghost:hover { background:var(--sand); }
+    .btn--danger { background:var(--danger); color:#fff; }
+    .btn--danger:hover { background:#b91c1c; }
+    .btn--warning { background:var(--warning); color:#fff; }
+    .btn--warning:hover { background:#b45309; }
+    .btn--success { background:var(--success); color:#fff; }
+    .btn--success:hover { background:#047857; }
+    .btn--info { background:var(--info); color:#fff; }
+    .btn--info:hover { background:#1d4ed8; }
+    .btn--sm { font-size:.75rem; padding:.38rem .8rem; }
+
+    /* ── KPI CARDS ───────────────────────────── */
+    .kpi-grid {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.75rem;
+    }
+    .kpi-card {
+      background:var(--white); border:1px solid var(--border); border-radius:14px;
+      padding:1.25rem 1.4rem; box-shadow:var(--shadow-sm);
+      opacity:0; transform:translateY(12px) scale(.97);
+      animation:cardIn .32s var(--ease) forwards;
+    }
+    .kpi-card:nth-child(1) { animation-delay:0ms; }
+    .kpi-card:nth-child(2) { animation-delay:55ms; }
+    .kpi-card:nth-child(3) { animation-delay:110ms; }
+    .kpi-card:nth-child(4) { animation-delay:165ms; }
+    @keyframes cardIn { to { opacity:1; transform:none; } }
+    .kpi-card__icon {
+      width:40px; height:40px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center; font-size:1rem; margin-bottom:.9rem;
+    }
+    .kpi-card__icon--green  { background:var(--sage-lt); color:var(--primary); }
+    .kpi-card__icon--gold   { background:#FFF3E0; color:var(--warning); }
+    .kpi-card__icon--blue   { background:#EFF6FF; color:var(--info); }
+    .kpi-card__icon--purple { background:#F5F3FF; color:#7C3AED; }
+    .kpi-card__val   { font-size:1.85rem; font-weight:700; color:var(--text); line-height:1; margin-bottom:.25rem; }
+    .kpi-card__label { font-size:.75rem; color:var(--muted); font-weight:500; }
+
+    /* ── TOOLBAR ─────────────────────────────── */
+    .toolbar { display:flex; align-items:center; gap:.75rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+    .search-wrap { position:relative; flex:1; min-width:220px; max-width:360px; }
+    .search-wrap i { position:absolute; left:.85rem; top:50%; transform:translateY(-50%); color:var(--muted); font-size:.85rem; pointer-events:none; }
+    .search-input {
+      width:100%; padding:.58rem .9rem .58rem 2.4rem;
+      border:1px solid var(--border); border-radius:9px; background:var(--white);
+      font-family:inherit; font-size:.83rem; color:var(--text);
+      transition:border-color .18s, box-shadow .18s; outline:none;
+    }
+    .search-input:focus { border-color:var(--sage); box-shadow:0 0 0 3px rgba(82,183,136,.15); }
+    .filter-tabs { display:flex; gap:.35rem; flex-wrap:wrap; }
+    .tab-pill {
+      display:inline-flex; align-items:center; gap:.35rem;
+      font-family:inherit; font-size:.78rem; font-weight:600;
+      padding:.42rem .9rem; border-radius:20px; border:1px solid var(--border);
+      cursor:pointer; background:var(--white); color:var(--muted);
+      transition:color .18s, background .18s, border-color .18s, transform .14s var(--ease);
+      white-space:nowrap;
+    }
+    .tab-pill:hover { background:var(--sand); color:var(--text-mid); }
+    .tab-pill:active { transform:scale(.97); }
+    .tab-pill.active { background:var(--forest); border-color:var(--forest); color:#fff; }
+    .tab-count { font-size:.68rem; font-weight:700; padding:.1rem .42rem; border-radius:10px; background:rgba(255,255,255,.22); color:inherit; }
+    .tab-pill:not(.active) .tab-count { background:var(--sand); color:var(--muted); }
+
+    /* ── TABLE CARD ──────────────────────────── */
+    .table-card { background:var(--white); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.83rem; }
+    thead th {
+      padding:.75rem 1rem; text-align:left; font-size:.7rem; font-weight:700;
+      letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+      background:var(--sand); border-bottom:1px solid var(--border);
+    }
+    tbody tr { border-bottom:1px solid var(--border); transition:background .14s; }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:hover { background:rgba(82,183,136,.04); cursor:pointer; }
+    tbody td { padding:.82rem 1rem; vertical-align:middle; }
+
+    .user-cell { display:flex; align-items:center; gap:.75rem; }
+    .user-avatar {
+      width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0;
+      background:var(--primary); display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:.85rem; font-weight:700;
+    }
+    .user-avatar img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
+    .user-name  { font-weight:600; color:var(--text); font-size:.83rem; }
+    .user-id    { font-size:.7rem; color:var(--muted); }
+
+    /* badges */
+    .badge {
+      display:inline-flex; align-items:center; gap:.3rem;
+      font-size:.7rem; font-weight:700; padding:.25rem .65rem;
+      border-radius:20px; white-space:nowrap;
+    }
+    .badge--green  { background:#DCFCE7; color:#166534; }
+    .badge--gold   { background:#FEF3C7; color:#92400E; }
+    .badge--blue   { background:#DBEAFE; color:#1E40AF; }
+    .badge--purple { background:#EDE9FE; color:#5B21B6; }
+    .badge--gray   { background:#F3F4F6; color:#4B5563; }
+    .badge--red    { background:#FEE2E2; color:#991B1B; }
+
+    /* ── PAGINATION ──────────────────────────── */
+    .pagination { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.25rem; border-top:1px solid var(--border); }
+    .pagination__info { font-size:.78rem; color:var(--muted); }
+    .pagination__btns { display:flex; gap:.4rem; }
+
+    /* ── SKELETON ────────────────────────────── */
+    .skel {
+      height:14px; border-radius:6px;
+      background:linear-gradient(90deg,var(--sand) 25%,var(--border) 50%,var(--sand) 75%);
+      background-size:200% 100%; animation:shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+    .empty-state { text-align:center; padding:4rem 2rem; color:var(--muted); }
+    .empty-state i { font-size:2.5rem; margin-bottom:.85rem; color:var(--border); display:block; }
+    .empty-state p { font-size:.9rem; }
+
+    /* ── DRAWER ──────────────────────────────── */
+    .drawer-overlay {
+      position:fixed; inset:0; background:rgba(27,67,50,.35);
+      backdrop-filter:blur(3px); z-index:200;
+      opacity:0; pointer-events:none; transition:opacity .28s var(--ease);
+    }
+    .drawer-overlay.open { opacity:1; pointer-events:all; }
+    .drawer {
+      position:fixed; top:0; right:-500px; bottom:0; width:500px;
+      background:var(--white); box-shadow:var(--shadow-lg); z-index:201;
+      display:flex; flex-direction:column;
+      transition:right .32s cubic-bezier(0.32,0.72,0,1);
+    }
+    .drawer.open { right:0; }
+    .drawer__header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.25rem 1.5rem; border-bottom:1px solid var(--border); flex-shrink:0;
+    }
+    .drawer__title { font-size:1rem; font-weight:700; color:var(--text); }
+    .drawer__close {
+      width:34px; height:34px; border-radius:8px; border:1px solid var(--border);
+      background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      color:var(--muted); transition:background .16s, color .16s, transform .16s var(--ease);
+    }
+    .drawer__close:hover { background:var(--sand); color:var(--text); }
+    .drawer__close:active { transform:scale(.94); }
+    .drawer__body { flex:1; overflow-y:auto; padding:1.5rem; }
+    .drawer__footer {
+      padding:1.1rem 1.5rem; border-top:1px solid var(--border);
+      display:flex; gap:.65rem; flex-wrap:wrap; flex-shrink:0;
+    }
+
+    /* Drawer user hero */
+    .drawer-hero {
+      display:flex; align-items:center; gap:1rem;
+      padding:1.25rem; background:var(--sand); border-radius:14px; margin-bottom:1.5rem;
+    }
+    .drawer-hero__avatar {
+      width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0;
+      background:var(--primary); display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:1.5rem; font-weight:700; border:3px solid var(--white);
+    }
+    .drawer-hero__avatar img { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+    .drawer-hero__name { font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:.3rem; }
+    .drawer-hero__email { font-size:.8rem; color:var(--muted); display:flex; align-items:center; gap:.35rem; }
+
+    .drawer__section { margin-bottom:1.4rem; }
+    .drawer__section-label {
+      font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:.65rem;
+    }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; }
+    .info-item__key { font-size:.7rem; color:var(--muted); margin-bottom:.18rem; }
+    .info-item__val { font-size:.85rem; font-weight:600; color:var(--text); }
+
+    .stat-row {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem;
+    }
+    .stat-box {
+      text-align:center; padding:.85rem .5rem; background:var(--sand); border-radius:10px;
+    }
+    .stat-box__val   { font-size:1.4rem; font-weight:700; color:var(--text); line-height:1; }
+    .stat-box__label { font-size:.68rem; color:var(--muted); margin-top:.2rem; }
+
+    .guia-card {
+      padding:.85rem 1rem; background:var(--sage-lt); border-radius:10px;
+      border:1px solid rgba(82,183,136,.3);
+    }
+    .guia-card__name  { font-size:.88rem; font-weight:700; color:var(--primary); margin-bottom:.25rem; }
+    .guia-card__meta  { font-size:.76rem; color:var(--text-mid); display:flex; gap:.75rem; flex-wrap:wrap; }
+
+    /* ── MODAL ───────────────────────────────── */
+    .modal-overlay {
+      position:fixed; inset:0; background:rgba(27,67,50,.4);
+      backdrop-filter:blur(4px); z-index:300;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none; transition:opacity .22s var(--ease);
+    }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal {
+      background:var(--white); border-radius:16px; padding:2rem;
+      width:420px; max-width:calc(100vw - 2rem); box-shadow:var(--shadow-lg);
+      transform:scale(.96) translateY(8px); opacity:0;
+      transition:transform .26s var(--ease), opacity .26s var(--ease);
+    }
+    .modal-overlay.open .modal { transform:none; opacity:1; }
+    .modal__icon { width:52px; height:52px; border-radius:14px; margin:0 auto 1.1rem; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+    .modal__icon--warn   { background:#FEF3C7; color:var(--warning); }
+    .modal__icon--danger { background:#FEE2E2; color:var(--danger); }
+    .modal__icon--info   { background:#EFF6FF; color:var(--info); }
+    .modal__title { font-size:1.05rem; font-weight:700; text-align:center; margin-bottom:.55rem; }
+    .modal__desc  { font-size:.85rem; color:var(--muted); text-align:center; line-height:1.6; margin-bottom:1.5rem; }
+    .modal__actions { display:flex; gap:.65rem; justify-content:center; }
+
+    /* ── TOAST ───────────────────────────────── */
+    .toast-stack { position:fixed; bottom:1.5rem; right:1.5rem; z-index:400; display:flex; flex-direction:column; gap:.55rem; pointer-events:none; }
+    .toast {
+      display:flex; align-items:center; gap:.65rem;
+      background:var(--text); color:#fff; border-radius:10px;
+      padding:.75rem 1rem; font-size:.83rem; font-weight:500;
+      box-shadow:var(--shadow-lg); pointer-events:all; min-width:260px;
+      animation:toastIn .28s var(--ease) forwards;
+    }
+    .toast.out { animation:toastOut .22s var(--ease) forwards; }
+    .toast--success { background:var(--success); }
+    .toast--error   { background:var(--danger); }
+    .toast i { font-size:1rem; }
+    @keyframes toastIn  { from { opacity:0; transform:translateY(10px) scale(.96); } to { opacity:1; transform:none; } }
+    @keyframes toastOut { to   { opacity:0; transform:translateY(6px) scale(.96); } }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width:900px) { .kpi-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:768px) {
+      :root { --sidebar-w:0px; }
+      .sidebar { transform:translateX(-260px); }
+      .main { padding:1.25rem; }
+      .drawer { width:100%; right:-100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kpi-card, .toast, .modal, .drawer { animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__brand">
+    <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+    <div>
+      <div class="sidebar__brand-text">Mantiqueira</div>
+      <div class="sidebar__brand-sub">Painel Admin</div>
+    </div>
+  </div>
+  <nav class="sidebar__nav">
+    <div class="nav-section-label">Principal</div>
+    <div class="nav-item"><a href="../admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></div>
+    <div class="nav-section-label">Gestão</div>
+    <div class="nav-item"><a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a></div>
+    <div class="nav-item"><a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a></div>
+    <div class="nav-item"><a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a></div>
+    <div class="nav-item"><a href="financial.html"><i class="fas fa-dollar-sign"></i> Financeiro</a></div>
+    <div class="nav-section-label">Usuários</div>
+    <div class="nav-item active"><a href="users.html"><i class="fas fa-users"></i> Usuários</a></div>
+    <div class="nav-item"><a href="guides.html"><i class="fas fa-hiking"></i> Guias</a></div>
+  </nav>
+  <div class="sidebar__footer">
+    <div class="sidebar__user" id="sidebarUser">
+      <div class="sidebar__user-avatar" id="userAvatarSidebar"><i class="fas fa-user"></i></div>
+      <div>
+        <div class="sidebar__user-name" id="userNameSidebar">Admin</div>
+        <div class="sidebar__user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="page-wrap">
+  <header class="topbar">
+    <div>
+      <div class="topbar__title">Gestão de Usuários</div>
+      <div class="topbar__sub" id="topbarSub">Carregando...</div>
+    </div>
+    <div class="topbar__actions">
+      <button class="btn btn--ghost btn--sm" onclick="loadData()">
+        <i class="fas fa-sync-alt"></i> Atualizar
+      </button>
+      <button class="btn btn--ghost btn--sm" id="btnLogout">
+        <i class="fas fa-sign-out-alt"></i> Sair
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-card__icon kpi-card__icon--green"><i class="fas fa-users"></i></div><div class="kpi-card__val" id="kpiTotal">—</div><div class="kpi-card__label">Total de Usuários</div></div>
+      <div class="kpi-card"><div class="kpi-card__icon kpi-card__icon--blue"><i class="fas fa-user"></i></div><div class="kpi-card__val" id="kpiClientes">—</div><div class="kpi-card__label">Clientes</div></div>
+      <div class="kpi-card"><div class="kpi-card__icon kpi-card__icon--gold"><i class="fas fa-hiking"></i></div><div class="kpi-card__val" id="kpiGuias">—</div><div class="kpi-card__label">Guias</div></div>
+      <div class="kpi-card"><div class="kpi-card__icon kpi-card__icon--purple"><i class="fas fa-shield-alt"></i></div><div class="kpi-card__val" id="kpiAdmins">—</div><div class="kpi-card__label">Administradores</div></div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="search" class="search-input" id="searchInput" placeholder="Buscar por nome ou e-mail…" aria-label="Buscar usuários">
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-pill active" data-tipo="">Todos <span class="tab-count" id="cnt-">—</span></button>
+        <button class="tab-pill" data-tipo="cliente">Clientes <span class="tab-count" id="cnt-cliente">—</span></button>
+        <button class="tab-pill" data-tipo="guia">Guias <span class="tab-count" id="cnt-guia">—</span></button>
+        <button class="tab-pill" data-tipo="admin">Admins <span class="tab-count" id="cnt-admin">—</span></button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>E-mail</th>
+              <th>Tipo</th>
+              <th>Reservas</th>
+              <th>Cadastro</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td><div class="skel" style="width:160px"></div></td><td><div class="skel" style="width:180px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+            <tr><td><div class="skel" style="width:140px"></div></td><td><div class="skel" style="width:160px"></div></td><td><div class="skel" style="width:60px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+            <tr><td><div class="skel" style="width:170px"></div></td><td><div class="skel" style="width:190px"></div></td><td><div class="skel" style="width:55px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination" style="display:none">
+        <span class="pagination__info" id="paginationInfo"></span>
+        <div class="pagination__btns">
+          <button class="btn btn--ghost btn--sm" id="btnPrev" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="btn btn--ghost btn--sm" id="btnNext" onclick="changePage(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- DRAWER -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Detalhes do usuário">
+  <div class="drawer__header">
+    <span class="drawer__title" id="drawerTitle">Detalhes do Usuário</span>
+    <button class="drawer__close" onclick="closeDrawer()" aria-label="Fechar"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="drawer__body" id="drawerBody">
+    <div class="empty-state"><i class="fas fa-user"></i><p>Selecione um usuário</p></div>
+  </div>
+  <div class="drawer__footer" id="drawerFooter"></div>
+</aside>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal__icon" id="modalIcon"><i id="modalIconI" class="fas fa-question-circle"></i></div>
+    <div class="modal__title" id="modalTitle">Confirmar ação</div>
+    <div class="modal__desc"  id="modalDesc">Tem certeza?</div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn" id="modalConfirmBtn" onclick="confirmModalAction()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script>
+  const API  = 'http://localhost:3001';
+  const AUTH = () => ({ Authorization: `Bearer ${localStorage.getItem('passeios-da-serra-token')}` });
+
+  /* ── AUTH GUARD ─────────────────────────── */
+  (function guard() {
+    const token = localStorage.getItem('passeios-da-serra-token');
+    const user  = JSON.parse(localStorage.getItem('passeios-da-serra-current-user') || 'null');
+    if (!token || !user || user.tipo_de_usuario !== 'admin') {
+      window.location.href = '../admin-login.html'; return;
+    }
+    const nm = document.getElementById('userNameSidebar');
+    if (nm) nm.textContent = user.nome_completo || 'Admin';
+  })();
+
+  document.getElementById('btnLogout').addEventListener('click', () => {
+    localStorage.removeItem('passeios-da-serra-token');
+    localStorage.removeItem('passeios-da-serra-current-user');
+    window.location.href = '../admin-login.html';
+  });
+
+  /* ── STATE ──────────────────────────────── */
+  let currentPage = 1;
+  let currentTipo = '';
+  let totalPages  = 1;
+  let totalItems  = 0;
+  let searchQuery = '';
+  let activeUser  = null;
+  let searchTimer = null;
+  let modalCallback = null;
+
+  /* ── TOAST ──────────────────────────────── */
+  function toast(msg, type = 'default') {
+    const stack = document.getElementById('toastStack');
+    const t = document.createElement('div');
+    t.className = `toast toast--${type}`;
+    const icons = { success:'fa-check-circle', error:'fa-exclamation-circle', default:'fa-info-circle' };
+    t.innerHTML = `<i class="fas ${icons[type] || icons.default}"></i><span>${msg}</span>`;
+    stack.appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 220); }, 4200);
+  }
+
+  /* ── MODAL ──────────────────────────────── */
+  function openModal({ title, desc, icon = 'fa-question-circle', danger = false, info = false, callback }) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent  = desc;
+    document.getElementById('modalIconI').className = `fas ${icon}`;
+    const iconEl = document.getElementById('modalIcon');
+    iconEl.className = `modal__icon ${danger ? 'modal__icon--danger' : info ? 'modal__icon--info' : 'modal__icon--warn'}`;
+    const btn = document.getElementById('modalConfirmBtn');
+    btn.className = `btn ${danger ? 'btn--danger' : info ? 'btn--info' : 'btn--primary'}`;
+    btn.textContent = 'Confirmar';
+    modalCallback = callback;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); modalCallback = null; }
+  function confirmModalAction() { closeModal(); if (modalCallback) modalCallback(); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+  /* ── DRAWER ─────────────────────────────── */
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('drawerOverlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('open');
+  }
+
+  /* ── TIPO HELPERS ───────────────────────── */
+  const TIPO_LABEL = { cliente:'Cliente', guia:'Guia', admin:'Admin' };
+  const TIPO_BADGE = { cliente:'badge--blue', guia:'badge--gold', admin:'badge--purple' };
+  const TIPO_ICON  = { cliente:'fa-user', guia:'fa-hiking', admin:'fa-shield-alt' };
+
+  /* ── LOAD ───────────────────────────────── */
+  async function loadData() {
+    await Promise.all([loadKpis(), loadTabCounts(), loadUsuarios()]);
+  }
+
+  async function loadKpis() {
+    try {
+      const r = await fetch(`${API}/api/admin/stats`, { headers: AUTH() });
+      if (r.status === 401 || r.status === 403) { window.location.href = '../admin-login.html'; return; }
+      const s = await r.json();
+      document.getElementById('kpiTotal').textContent = s.usuarios?.total ?? '—';
+      document.getElementById('kpiGuias').textContent = s.usuarios?.guias ?? '—';
+      document.getElementById('topbarSub').textContent = `${s.usuarios?.total ?? 0} usuários cadastrados · ${s.usuarios?.guias ?? 0} guias`;
+    } catch { /* silent */ }
+  }
+
+  async function loadTabCounts() {
+    const tipos = ['', 'cliente', 'guia', 'admin'];
+    try {
+      const results = await Promise.all(tipos.map(t =>
+        fetch(`${API}/api/admin/usuarios?limite=1${t ? `&tipo=${t}` : ''}`, { headers: AUTH() })
+          .then(r => r.json()).then(d => d.total ?? 0).catch(() => 0)
+      ));
+      tipos.forEach((t, i) => {
+        const el = document.getElementById(`cnt-${t}`);
+        if (el) el.textContent = results[i];
+      });
+      document.getElementById('kpiClientes').textContent = results[1];
+      document.getElementById('kpiAdmins').textContent   = results[3];
+    } catch { /* silent */ }
+  }
+
+  async function loadUsuarios() {
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = `
+      <tr><td><div class="skel" style="width:160px"></div></td><td><div class="skel" style="width:180px"></div></td><td><div class="skel" style="width:70px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+      <tr><td><div class="skel" style="width:140px"></div></td><td><div class="skel" style="width:160px"></div></td><td><div class="skel" style="width:60px"></div></td><td><div class="skel" style="width:40px"></div></td><td><div class="skel" style="width:80px"></div></td><td><div class="skel" style="width:60px"></div></td></tr>
+    `;
+    try {
+      let url = `${API}/api/admin/usuarios?pagina=${currentPage}&limite=15`;
+      if (currentTipo) url += `&tipo=${currentTipo}`;
+      if (searchQuery) url += `&busca=${encodeURIComponent(searchQuery)}`;
+      const r = await fetch(url, { headers: AUTH() });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.message);
+      totalPages = d.paginas || 1;
+      totalItems = d.total   || 0;
+      renderTable(d.usuarios || []);
+    } catch(e) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar: ${e.message}</p></div></td></tr>`;
+    }
+  }
+
+  function renderTable(usuarios) {
+    const tbody = document.getElementById('tableBody');
+    const pag   = document.getElementById('pagination');
+    if (!usuarios.length) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-users"></i><p>Nenhum usuário encontrado</p></div></td></tr>`;
+      pag.style.display = 'none'; return;
+    }
+    tbody.innerHTML = usuarios.map(u => {
+      const avatarHtml = u.avatar_url
+        ? `<img src="${u.avatar_url}" alt="${u.nome_completo}" style="width:38px;height:38px;border-radius:50%;object-fit:cover">`
+        : `<div class="user-avatar">${(u.nome_completo || '?')[0].toUpperCase()}</div>`;
+      const tipoBadge = `<span class="badge ${TIPO_BADGE[u.tipo_de_usuario] || 'badge--gray'}"><i class="fas ${TIPO_ICON[u.tipo_de_usuario] || 'fa-user'}" style="font-size:.6rem"></i>${TIPO_LABEL[u.tipo_de_usuario] || u.tipo_de_usuario}</span>`;
+      const data = u.criado_em ? new Date(u.criado_em).toLocaleDateString('pt-BR') : '—';
+      return `<tr onclick="openUserDrawer(${u.id})">
+        <td>
+          <div class="user-cell">
+            ${avatarHtml}
+            <div>
+              <div class="user-name">${u.nome_completo}</div>
+              <div class="user-id">#${u.id}</div>
+            </div>
+          </div>
+        </td>
+        <td style="color:var(--muted);font-size:.82rem">${u.email}</td>
+        <td>${tipoBadge}</td>
+        <td style="font-weight:600;font-variant-numeric:tabular-nums">${u._count?.reservas ?? 0}</td>
+        <td style="font-size:.8rem;color:var(--muted)">${data}</td>
+        <td onclick="event.stopPropagation()">
+          <button class="btn btn--ghost btn--sm" onclick="openUserDrawer(${u.id})" aria-label="Ver detalhes">
+            <i class="fas fa-eye"></i> Ver
+          </button>
+        </td>
+      </tr>`;
+    }).join('');
+    pag.style.display = 'flex';
+    const from = (currentPage - 1) * 15 + 1;
+    const to   = Math.min(currentPage * 15, totalItems);
+    document.getElementById('paginationInfo').textContent = `Exibindo ${from}–${to} de ${totalItems}`;
+    document.getElementById('btnPrev').disabled = currentPage <= 1;
+    document.getElementById('btnNext').disabled = currentPage >= totalPages;
+  }
+
+  /* ── PAGINATION ─────────────────────────── */
+  function changePage(dir) {
+    const next = currentPage + dir;
+    if (next < 1 || next > totalPages) return;
+    currentPage = next;
+    loadUsuarios();
+  }
+
+  /* ── SEARCH ─────────────────────────────── */
+  document.getElementById('searchInput').addEventListener('input', e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchQuery = e.target.value.trim();
+      currentPage = 1;
+      loadUsuarios();
+    }, 400);
+  });
+
+  /* ── FILTER TABS ────────────────────────── */
+  document.getElementById('filterTabs').addEventListener('click', e => {
+    const pill = e.target.closest('.tab-pill');
+    if (!pill) return;
+    document.querySelectorAll('.tab-pill').forEach(t => t.classList.remove('active'));
+    pill.classList.add('active');
+    currentTipo = pill.dataset.tipo;
+    currentPage = 1;
+    loadUsuarios();
+  });
+
+  /* ── DRAWER DETAIL ──────────────────────── */
+  async function openUserDrawer(id) {
+    document.getElementById('drawerTitle').textContent = 'Carregando…';
+    document.getElementById('drawerBody').innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Buscando dados…</p></div>`;
+    document.getElementById('drawerFooter').innerHTML = '';
+    openDrawer();
+    try {
+      const r = await fetch(`${API}/api/admin/usuarios/${id}`, { headers: AUTH() });
+      const u = await r.json();
+      if (!r.ok) throw new Error(u.message);
+      activeUser = u;
+      renderDrawer(u);
+    } catch(e) {
+      document.getElementById('drawerBody').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erro: ${e.message}</p></div>`;
+    }
+  }
+
+  function renderDrawer(u) {
+    document.getElementById('drawerTitle').textContent = u.nome_completo;
+
+    const avatarHtml = u.avatar_url
+      ? `<img src="${u.avatar_url}" alt="${u.nome_completo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--white)">`
+      : `<div class="drawer-hero__avatar">${(u.nome_completo || '?')[0].toUpperCase()}</div>`;
+
+    const emailVerif = u.email_verificado_em
+      ? `<i class="fas fa-check-circle" style="color:var(--success)" title="E-mail verificado"></i>`
+      : `<i class="fas fa-clock" style="color:var(--warning)" title="E-mail não verificado"></i>`;
+
+    const tipoBadge = `<span class="badge ${TIPO_BADGE[u.tipo_de_usuario] || 'badge--gray'}"><i class="fas ${TIPO_ICON[u.tipo_de_usuario] || 'fa-user'}" style="font-size:.6rem"></i>${TIPO_LABEL[u.tipo_de_usuario] || u.tipo_de_usuario}</span>`;
+
+    const localizacao = [u.endereco_cidade, u.endereco_estado].filter(Boolean).join(', ') || '—';
+
+    const guiaHtml = u.perfil_guia ? `
+      <div class="drawer__section">
+        <div class="drawer__section-label">Perfil de Guia</div>
+        <div class="guia-card">
+          <div class="guia-card__name">${u.perfil_guia.nome_publico || '—'}</div>
+          <div class="guia-card__meta">
+            ${u.perfil_guia.numero_cadastur ? `<span><i class="fas fa-id-card" style="margin-right:.25rem"></i>${u.perfil_guia.numero_cadastur}</span>` : ''}
+            <span>Verificação: <strong>${u.perfil_guia.status_verificacao || '—'}</strong></span>
+          </div>
+        </div>
+      </div>` : '';
+
+    document.getElementById('drawerBody').innerHTML = `
+      <div class="drawer-hero">
+        ${avatarHtml}
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">
+            <div class="drawer-hero__name">${u.nome_completo}</div>
+            ${tipoBadge}
+          </div>
+          <div class="drawer-hero__email">${emailVerif} ${u.email}</div>
+        </div>
+      </div>
+
+      <div class="drawer__section">
+        <div class="drawer__section-label">Atividade</div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-box__val">${u._count?.reservas ?? 0}</div><div class="stat-box__label">Reservas</div></div>
+          <div class="stat-box"><div class="stat-box__val">${u._count?.avaliacoes ?? 0}</div><div class="stat-box__label">Avaliações</div></div>
+          <div class="stat-box"><div class="stat-box__val">${u._count?.favoritos ?? 0}</div><div class="stat-box__label">Favoritos</div></div>
+        </div>
+      </div>
+
+      <div class="drawer__section">
+        <div class="drawer__section-label">Informações</div>
+        <div class="info-grid">
+          <div class="info-item"><div class="info-item__key">Telefone</div><div class="info-item__val">${u.telefone || '—'}</div></div>
+          <div class="info-item"><div class="info-item__key">Localização</div><div class="info-item__val">${localizacao}</div></div>
+          <div class="info-item"><div class="info-item__key">Cadastrado em</div><div class="info-item__val">${u.criado_em ? new Date(u.criado_em).toLocaleDateString('pt-BR') : '—'}</div></div>
+          <div class="info-item"><div class="info-item__key">E-mail verificado</div><div class="info-item__val">${u.email_verificado_em ? new Date(u.email_verificado_em).toLocaleDateString('pt-BR') : 'Não'}</div></div>
+        </div>
+      </div>
+
+      ${u.bio ? `<div class="drawer__section"><div class="drawer__section-label">Bio</div><div style="font-size:.83rem;color:var(--text-mid);line-height:1.65;background:var(--sand);border-radius:10px;padding:.85rem 1rem">${u.bio}</div></div>` : ''}
+
+      ${guiaHtml}
+    `;
+
+    renderDrawerFooter(u);
+  }
+
+  function renderDrawerFooter(u) {
+    const footer = document.getElementById('drawerFooter');
+    let btns = [];
+    const tipo = u.tipo_de_usuario;
+
+    if (tipo === 'cliente') {
+      btns.push(`<button class="btn btn--warning btn--sm" onclick="changeTipo(${u.id},'guia','Promover a Guia','Tem certeza que deseja promover este usuário a Guia?',false)"><i class="fas fa-hiking"></i> Promover a Guia</button>`);
+      btns.push(`<button class="btn btn--info btn--sm" onclick="changeTipo(${u.id},'admin','Promover a Admin','Tem certeza que deseja dar acesso de administrador a este usuário?',false)"><i class="fas fa-shield-alt"></i> Promover a Admin</button>`);
+    } else if (tipo === 'guia') {
+      btns.push(`<button class="btn btn--ghost btn--sm" onclick="changeTipo(${u.id},'cliente','Rebaixar a Cliente','Remover o perfil de guia e tornar este usuário um cliente?',false)"><i class="fas fa-user"></i> Rebaixar a Cliente</button>`);
+      btns.push(`<button class="btn btn--info btn--sm" onclick="changeTipo(${u.id},'admin','Promover a Admin','Tem certeza que deseja dar acesso de administrador?',false)"><i class="fas fa-shield-alt"></i> Promover a Admin</button>`);
+    } else if (tipo === 'admin') {
+      btns.push(`<button class="btn btn--ghost btn--sm" onclick="changeTipo(${u.id},'cliente','Rebaixar a Cliente','Remover permissões de admin e tornar este usuário um cliente?',true)"><i class="fas fa-user"></i> Rebaixar a Cliente</button>`);
+    }
+
+    btns.push(`<button class="btn btn--danger btn--sm" onclick="deleteUser(${u.id},'${u.nome_completo.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i> Excluir</button>`);
+    btns.push(`<button class="btn btn--ghost btn--sm" onclick="closeDrawer()"><i class="fas fa-times"></i> Fechar</button>`);
+    footer.innerHTML = btns.join('');
+  }
+
+  /* ── CHANGE TIPO ────────────────────────── */
+  function changeTipo(id, novoTipo, title, desc, danger) {
+    openModal({
+      title, desc, danger, info: !danger,
+      icon: danger ? 'fa-exclamation-triangle' : 'fa-user-cog',
+      callback: async () => {
+        try {
+          const r = await fetch(`${API}/api/admin/usuarios/${id}/tipo`, {
+            method: 'PATCH',
+            headers: { ...AUTH(), 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tipo: novoTipo }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.message);
+          toast(`Tipo alterado para "${TIPO_LABEL[novoTipo]}"`, 'success');
+          closeDrawer();
+          await loadData();
+        } catch(e) {
+          toast(`Erro: ${e.message}`, 'error');
+        }
+      }
+    });
+  }
+
+  /* ── DELETE ─────────────────────────────── */
+  function deleteUser(id, nome) {
+    openModal({
+      title: 'Excluir Usuário',
+      desc:  `Tem certeza que deseja excluir "${nome}"? Esta ação não pode ser desfeita.`,
+      danger: true, icon: 'fa-trash',
+      callback: async () => {
+        try {
+          const r = await fetch(`${API}/api/admin/usuarios/${id}`, {
+            method: 'DELETE', headers: AUTH(),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.message);
+          toast('Usuário excluído com sucesso.', 'success');
+          closeDrawer();
+          await loadData();
+        } catch(e) {
+          toast(`Erro: ${e.message}`, 'error');
+        }
+      }
+    });
+  }
+
+  /* ── INIT ───────────────────────────────── */
+  loadData();
+</script>
+</body>
+</html>

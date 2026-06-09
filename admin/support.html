@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suporte | Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sidebar-w: 260px;
+      --header-h:  64px;
+      --forest:    #1B4332;
+      --primary:   #2D6A4F;
+      --sage:      #52B788;
+      --sage-lt:   #D8F3DC;
+      --gold:      #C49A6C;
+      --cream:     #FAF8F5;
+      --sand:      #F0EBE3;
+      --text:      #1A2620;
+      --text-mid:  #3D5245;
+      --muted:     #7A8A80;
+      --border:    #E0E8E2;
+      --white:     #FFFFFF;
+      --danger:    #DC2626;
+      --warning:   #D97706;
+      --success:   #059669;
+      --info:      #2563EB;
+      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
+      --shadow-md: 0 4px 16px rgba(27,67,50,.10);
+      --shadow-lg: 0 8px 32px rgba(27,67,50,.14);
+      --ease:      cubic-bezier(0.23,1,0.32,1);
+    }
+    body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--text); }
+
+    /* ── SIDEBAR ─────────────────────────────── */
+    .sidebar {
+      position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+      background:var(--forest); display:flex; flex-direction:column;
+      z-index:100; transition:transform .32s var(--ease);
+    }
+    .sidebar__brand {
+      display:flex; align-items:center; gap:.65rem;
+      padding:1.25rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .sidebar__brand-icon {
+      width:38px; height:38px; background:rgba(255,255,255,.12); border-radius:10px;
+      display:flex; align-items:center; justify-content:center; color:var(--sage); font-size:1rem;
+    }
+    .sidebar__brand-text { font-size:.9rem; font-weight:700; color:#fff; line-height:1.2; }
+    .sidebar__brand-sub  { font-size:.68rem; color:rgba(255,255,255,.5); }
+    .sidebar__nav { flex:1; overflow-y:auto; padding:1rem 0; }
+    .nav-section-label {
+      font-size:.64rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:rgba(255,255,255,.3); padding:.85rem 1.5rem .3rem;
+    }
+    .nav-item a {
+      display:flex; align-items:center; gap:.85rem; padding:.62rem 1.5rem;
+      font-size:.85rem; font-weight:500; color:rgba(255,255,255,.65);
+      text-decoration:none; transition:color .18s, background .18s;
+      border-left:3px solid transparent;
+    }
+    .nav-item a:hover, .nav-item.active a { color:#fff; background:rgba(255,255,255,.06); border-left-color:var(--sage); }
+    .nav-item.active a { color:var(--sage); }
+    .nav-item a i { width:18px; text-align:center; font-size:.9rem; }
+    .sidebar__footer { padding:1rem 1.5rem; border-top:1px solid rgba(255,255,255,.08); }
+    .sidebar__user {
+      display:flex; align-items:center; gap:.75rem; padding:.5rem;
+      border-radius:10px; cursor:pointer; transition:background .18s;
+    }
+    .sidebar__user:hover { background:rgba(255,255,255,.06); }
+    .sidebar__user-avatar {
+      width:36px; height:36px; border-radius:50%; background:var(--primary);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:.9rem; font-weight:700; flex-shrink:0;
+    }
+    .sidebar__user-name { font-size:.82rem; font-weight:600; color:#fff; }
+    .sidebar__user-role { font-size:.68rem; color:rgba(255,255,255,.45); }
+    .sidebar__logout {
+      display:flex; align-items:center; gap:.4rem; font-size:.76rem;
+      color:rgba(255,255,255,.4); background:none; border:none; cursor:pointer;
+      padding:.4rem .5rem; margin-top:.4rem; width:100%; border-radius:6px;
+      transition:color .18s, background .18s;
+    }
+    .sidebar__logout:hover { color:#fff; background:rgba(255,255,255,.06); }
+
+    /* ── HEADER ──────────────────────────────── */
+    .header {
+      position:fixed; top:0; left:var(--sidebar-w); right:0; height:var(--header-h);
+      background:var(--white); border-bottom:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 2rem; z-index:90; box-shadow:var(--shadow-sm);
+      transition:left .32s var(--ease);
+    }
+    .header__left { display:flex; align-items:center; gap:1rem; }
+    .header__menu-btn {
+      display:none; background:none; border:none; color:var(--muted); font-size:1.1rem;
+      cursor:pointer; padding:.4rem; border-radius:6px; transition:color .18s, background .18s;
+    }
+    .header__menu-btn:hover { color:var(--text); background:var(--sand); }
+    .header__title { font-size:1.05rem; font-weight:700; color:var(--text); }
+    .header__right { display:flex; align-items:center; gap:1rem; }
+    .header__date  { font-size:.78rem; color:var(--muted); }
+    .header__site-link {
+      display:inline-flex; align-items:center; gap:.35rem; font-size:.8rem; font-weight:600;
+      color:var(--primary); text-decoration:none; padding:.4rem .85rem;
+      border:1.5px solid var(--primary); border-radius:20px;
+      transition:background .18s, color .18s;
+    }
+    .header__site-link:hover { background:var(--primary); color:#fff; }
+
+    /* ── MAIN ────────────────────────────────── */
+    .main {
+      margin-left:var(--sidebar-w); margin-top:var(--header-h);
+      padding:2rem; min-height:calc(100vh - var(--header-h));
+      transition:margin-left .32s var(--ease);
+    }
+    .page-header { margin-bottom:1.75rem; }
+    .page-header h1 { font-family:'Playfair Display',serif; font-size:1.85rem; color:var(--text); }
+    .page-header p  { font-size:.85rem; color:var(--muted); margin-top:.3rem; }
+
+    /* ── KPI GRID ────────────────────────────── */
+    .kpi-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+      gap:1.25rem; margin-bottom:2rem;
+    }
+    .kpi-card {
+      background:var(--white); border-radius:16px; padding:1.4rem 1.6rem;
+      box-shadow:var(--shadow-sm); display:flex; align-items:flex-start; gap:1rem;
+      transition:transform .25s var(--ease), box-shadow .25s;
+      animation:cardIn .35s var(--ease) both;
+    }
+    .kpi-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+    .kpi-card:nth-child(1){animation-delay:0ms}
+    .kpi-card:nth-child(2){animation-delay:55ms}
+    .kpi-card:nth-child(3){animation-delay:110ms}
+    .kpi-card:nth-child(4){animation-delay:165ms}
+    @keyframes cardIn {
+      from{opacity:0;transform:translateY(12px) scale(.97)}
+      to  {opacity:1;transform:translateY(0) scale(1)}
+    }
+    .kpi-icon {
+      width:48px; height:48px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0;
+    }
+    .kpi-icon--green  { background:var(--sage-lt); color:var(--primary); }
+    .kpi-icon--blue   { background:rgba(37,99,235,.1); color:var(--info); }
+    .kpi-icon--orange { background:rgba(217,119,6,.12); color:var(--warning); }
+    .kpi-icon--gold   { background:rgba(196,154,108,.15); color:var(--gold); }
+    .kpi-label { font-size:.75rem; color:var(--muted); font-weight:500; margin-bottom:.25rem; }
+    .kpi-value { font-size:1.6rem; font-weight:700; color:var(--text); line-height:1; font-variant-numeric:tabular-nums; }
+    .kpi-sub   { font-size:.72rem; color:var(--muted); margin-top:.35rem; }
+
+    /* ── FILTER BAR ──────────────────────────── */
+    .filter-bar { display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+    .filter-tabs {
+      display:flex; gap:.25rem; background:var(--sand); border-radius:10px; padding:3px;
+    }
+    .filter-tab {
+      display:flex; align-items:center; gap:.4rem; padding:.5rem 1rem; border-radius:8px;
+      font-size:.8rem; font-weight:600; color:var(--muted); background:none; border:none;
+      cursor:pointer; transition:color .18s, background .18s, transform .15s var(--ease);
+      white-space:nowrap;
+    }
+    .filter-tab:hover  { color:var(--text); }
+    .filter-tab.active { background:var(--white); color:var(--primary); box-shadow:var(--shadow-sm); }
+    .filter-tab:active { transform:scale(0.97); }
+    .tab-count {
+      background:var(--sage-lt); color:var(--primary); font-size:.65rem; font-weight:700;
+      padding:.1rem .45rem; border-radius:10px; min-width:18px; text-align:center;
+    }
+    .filter-spacer { flex:1; }
+    .search-wrap { position:relative; display:flex; align-items:center; }
+    .search-wrap i { position:absolute; left:.75rem; color:var(--muted); font-size:.82rem; pointer-events:none; }
+    .search-input {
+      padding:.45rem .9rem .45rem 2.1rem; border:1.5px solid var(--border); border-radius:8px;
+      font-family:inherit; font-size:.82rem; color:var(--text); background:var(--white);
+      outline:none; transition:border-color .18s, box-shadow .18s; width:220px;
+    }
+    .search-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(45,106,79,.1); }
+
+    /* ── CONVERSATION LIST ───────────────────── */
+    .conv-list { display:flex; flex-direction:column; gap:.5rem; }
+    .conv-item {
+      background:var(--white); border-radius:14px; padding:1rem 1.25rem;
+      box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:1rem;
+      cursor:pointer; border:1.5px solid transparent;
+      transition:border-color .18s, box-shadow .18s, transform .15s var(--ease);
+    }
+    .conv-item:hover { border-color:var(--border); box-shadow:var(--shadow-md); }
+    .conv-item:active { transform:scale(0.99); }
+    .conv-item.unread { border-left:3px solid var(--primary); }
+
+    /* avatar: text initial as base, img overlays on top when loaded */
+    .conv-avatar, .msg-avatar {
+      position:relative; border-radius:50%; overflow:hidden;
+      background:var(--sage-lt); color:var(--primary);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; flex-shrink:0;
+    }
+    .conv-avatar { width:46px; height:46px; font-size:1rem; }
+    .msg-avatar  { width:28px; height:28px; font-size:.65rem; }
+    .conv-avatar img, .msg-avatar img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%;
+    }
+
+    .conv-body { flex:1; min-width:0; }
+    .conv-name {
+      font-size:.88rem; font-weight:700; color:var(--text);
+      display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;
+    }
+    .conv-preview {
+      font-size:.79rem; color:var(--muted); margin-top:.22rem;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .conv-preview.bold { font-weight:600; color:var(--text-mid); }
+    .conv-meta { display:flex; flex-direction:column; align-items:flex-end; gap:.35rem; flex-shrink:0; }
+    .conv-time { font-size:.7rem; color:var(--muted); white-space:nowrap; }
+    .conv-unread-badge {
+      background:var(--primary); color:#fff; font-size:.6rem; font-weight:700;
+      padding:.12rem .45rem; border-radius:10px; min-width:18px; text-align:center;
+    }
+    .conv-passeio-chip {
+      display:inline-flex; align-items:center; gap:.25rem; font-size:.66rem; font-weight:600;
+      background:var(--sage-lt); color:var(--primary); padding:.1rem .5rem; border-radius:8px;
+      max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+
+    /* ── SKELETON ────────────────────────────── */
+    @keyframes shimmer {
+      0%  { background-position:-600px 0; }
+      100%{ background-position:600px 0; }
+    }
+    .skeleton {
+      background:linear-gradient(90deg,#e8ede9 25%,#f2f6f3 50%,#e8ede9 75%);
+      background-size:1200px 100%; animation:shimmer 1.6s infinite linear; border-radius:6px;
+    }
+    .sk-line { height:12px; margin:4px 0; border-radius:4px; }
+    .sk-val  { height:28px; width:80px; border-radius:6px; }
+    .sk-conv {
+      background:var(--white); border-radius:14px; padding:1rem 1.25rem;
+      box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:1rem; margin-bottom:.5rem;
+    }
+    .sk-circ { width:46px; height:46px; border-radius:50%; flex-shrink:0; }
+    .sk-body { flex:1; }
+
+    /* ── EMPTY STATE ─────────────────────────── */
+    .empty-state { text-align:center; padding:3.5rem 2rem; color:var(--muted); }
+    .empty-state i { font-size:2.5rem; margin-bottom:.75rem; color:var(--border); display:block; }
+    .empty-state p { font-size:.88rem; }
+
+    /* ── TOAST ───────────────────────────────── */
+    .toast-container {
+      position:fixed; bottom:1.5rem; right:1.5rem;
+      display:flex; flex-direction:column; gap:.6rem; z-index:9999; pointer-events:none;
+    }
+    .toast {
+      display:flex; align-items:center; gap:.75rem; background:var(--white); border-radius:12px;
+      padding:.85rem 1.1rem; min-width:280px; max-width:380px; box-shadow:var(--shadow-lg);
+      border-left:4px solid var(--primary); pointer-events:auto;
+      animation:toastIn .28s var(--ease) both;
+    }
+    .toast.removing { animation:toastOut .22s var(--ease) forwards; }
+    .toast--success { border-left-color:var(--success); }
+    .toast--error   { border-left-color:var(--danger); }
+    .toast--info    { border-left-color:var(--info); }
+    .toast__icon { font-size:1rem; flex-shrink:0; }
+    .toast--success .toast__icon { color:var(--success); }
+    .toast--error   .toast__icon { color:var(--danger); }
+    .toast--info    .toast__icon { color:var(--info); }
+    .toast__msg  { font-size:.84rem; font-weight:500; color:var(--text); flex:1; line-height:1.4; }
+    .toast__close { background:none; border:none; cursor:pointer; color:var(--muted); font-size:.75rem; padding:.2rem; border-radius:4px; flex-shrink:0; }
+    @keyframes toastIn  { from{opacity:0;transform:translateY(14px) scale(.96)} }
+    @keyframes toastOut { to  {opacity:0;transform:translateY(10px)  scale(.96)} }
+
+    /* ── DRAWER ──────────────────────────────── */
+    .drawer-overlay {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,.4);
+      backdrop-filter:blur(3px); z-index:200;
+    }
+    .drawer-overlay.open { display:block; }
+    .drawer {
+      position:fixed; top:0; right:-560px; bottom:0; width:100%; max-width:560px;
+      background:var(--white); box-shadow:var(--shadow-lg); z-index:201;
+      display:flex; flex-direction:column;
+      transition:right .32s cubic-bezier(0.32,0.72,0,1); overflow:hidden;
+    }
+    .drawer.open { right:0; }
+
+    .drawer__header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.1rem 1.4rem; border-bottom:1px solid var(--border);
+      background:var(--cream); flex-shrink:0;
+    }
+    .drawer__header-left { display:flex; align-items:center; gap:.85rem; min-width:0; }
+    .drawer__header-avatar {
+      width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0;
+      background:var(--sage-lt); color:var(--primary);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.9rem; font-weight:700; position:relative;
+    }
+    .drawer__header-avatar img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%;
+    }
+    .drawer__title {
+      font-size:.95rem; font-weight:700; color:var(--text);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:260px;
+    }
+    .drawer__subtitle { font-size:.73rem; color:var(--muted); margin-top:.1rem; }
+    .drawer__close {
+      width:36px; height:36px; border-radius:8px; background:none; border:none; flex-shrink:0;
+      cursor:pointer; color:var(--muted); font-size:1.1rem;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .18s, color .18s, transform .15s var(--ease);
+    }
+    .drawer__close:hover  { background:var(--sand); color:var(--text); }
+    .drawer__close:active { transform:scale(0.9); }
+
+    /* ── CHAT THREAD ─────────────────────────── */
+    .chat-thread {
+      flex:1; overflow-y:auto; padding:1.1rem 1.25rem;
+      display:flex; flex-direction:column; gap:.3rem;
+      background:var(--cream);
+    }
+    .chat-thread::-webkit-scrollbar { width:4px; }
+    .chat-thread::-webkit-scrollbar-track { background:transparent; }
+    .chat-thread::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+
+    .msg-row { display:flex; align-items:flex-end; gap:.45rem; margin-top:.15rem; }
+    .msg-row.mine { flex-direction:row-reverse; }
+
+    .msg-bubble {
+      max-width:78%; padding:.6rem .9rem; border-radius:14px;
+      font-size:.83rem; line-height:1.55; word-break:break-word;
+      box-shadow:var(--shadow-sm);
+    }
+    .msg-row:not(.mine) .msg-bubble {
+      background:var(--white); color:var(--text);
+      border-bottom-left-radius:3px;
+    }
+    .msg-row.mine .msg-bubble {
+      background:var(--primary); color:#fff;
+      border-bottom-right-radius:3px;
+    }
+
+    .msg-meta {
+      display:flex; align-items:center; gap:.4rem; margin:.1rem 0 .5rem;
+      font-size:.66rem; color:var(--muted);
+    }
+    .msg-meta.mine { flex-direction:row-reverse; }
+    .msg-meta-name { font-weight:600; }
+    .msg-spacer-avatar { width:28px; flex-shrink:0; }
+
+    .chat-date-divider {
+      display:flex; align-items:center; gap:.65rem; margin:.65rem 0 .4rem;
+    }
+    .chat-date-divider::before, .chat-date-divider::after {
+      content:''; flex:1; height:1px; background:var(--border);
+    }
+    .chat-date-divider span { font-size:.68rem; color:var(--muted); font-weight:600; white-space:nowrap; }
+
+    .chat-loading {
+      text-align:center; padding:2.5rem; color:var(--muted); font-size:.84rem;
+    }
+    .chat-loading i { display:block; font-size:1.4rem; margin-bottom:.5rem; }
+
+    /* ── REPLY FORM ──────────────────────────── */
+    .chat-reply {
+      padding:1rem 1.25rem; border-top:1px solid var(--border);
+      background:var(--white); flex-shrink:0;
+    }
+    .reply-textarea {
+      width:100%; min-height:68px; max-height:140px; resize:vertical;
+      border:1.5px solid var(--border); border-radius:10px;
+      padding:.65rem .9rem; font-family:inherit; font-size:.83rem;
+      color:var(--text); outline:none; background:var(--cream);
+      transition:border-color .18s, box-shadow .18s; line-height:1.5;
+    }
+    .reply-textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(45,106,79,.1); background:var(--white); }
+    .reply-footer { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; margin-top:.65rem; }
+    .reply-hint { font-size:.7rem; color:var(--muted); flex:1; }
+    .btn-send {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.58rem 1.2rem; background:var(--primary); color:#fff;
+      border:none; border-radius:10px; font-family:inherit; font-size:.84rem; font-weight:600;
+      cursor:pointer; transition:opacity .18s, transform .15s var(--ease);
+    }
+    .btn-send:hover { opacity:.9; }
+    .btn-send:active { transform:scale(0.97); }
+    .btn-send:disabled { opacity:.45; cursor:not-allowed; }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media(max-width:900px){
+      .sidebar{transform:translateX(-100%)}
+      .sidebar.open{transform:translateX(0)}
+      .main,.header{margin-left:0!important;left:0!important}
+      .header__menu-btn{display:flex}
+      .kpi-grid{grid-template-columns:repeat(2,1fr)}
+      .search-input{width:160px}
+    }
+    @media(max-width:600px){
+      .kpi-grid{grid-template-columns:1fr}
+      .main{padding:1rem}
+      .filter-tabs{overflow-x:auto}
+      .drawer{max-width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .kpi-card,.toast,.drawer{animation:none!important;transition-duration:.01ms!important}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+      <div>
+        <div class="sidebar__brand-text">Mantiqueira</div>
+        <div class="sidebar__brand-sub">Painel Administrativo</div>
+      </div>
+    </div>
+    <div class="sidebar__nav">
+      <p class="nav-section-label">Principal</p>
+      <div class="nav-item"><a href="../admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></div>
+      <div class="nav-item"><a href="users.html"><i class="fas fa-users"></i> Usuários</a></div>
+      <div class="nav-item"><a href="passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios</a></div>
+      <div class="nav-item"><a href="bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a></div>
+      <div class="nav-item"><a href="reviews.html"><i class="fas fa-star"></i> Avaliações</a></div>
+      <div class="nav-item"><a href="financial.html"><i class="fas fa-chart-line"></i> Financeiro</a></div>
+      <p class="nav-section-label">Conteúdo</p>
+      <div class="nav-item"><a href="blog.html"><i class="fas fa-newspaper"></i> Blog</a></div>
+      <p class="nav-section-label">Sistema</p>
+      <div class="nav-item"><a href="settings.html"><i class="fas fa-cog"></i> Configurações</a></div>
+      <div class="nav-item active"><a href="support.html"><i class="fas fa-headset"></i> Suporte</a></div>
+    </div>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__user-avatar" id="adminInitials">A</div>
+        <div>
+          <div class="sidebar__user-name" id="adminName">Administrador</div>
+          <div class="sidebar__user-role">Admin</div>
+        </div>
+      </div>
+      <button class="sidebar__logout" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Sair da conta
+      </button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <button class="header__menu-btn" id="menuBtn" aria-label="Abrir menu"><i class="fas fa-bars"></i></button>
+      <span class="header__title">Central de Suporte</span>
+    </div>
+    <div class="header__right">
+      <span class="header__date" id="headerDate"></span>
+      <a href="../index.html" target="_blank" class="header__site-link">
+        <i class="fas fa-external-link-alt"></i> Ver Site
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-header">
+      <h1>Central de Suporte</h1>
+      <p>Acompanhe e responda todas as conversas da plataforma.</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--blue"><i class="fas fa-comments"></i></div>
+        <div>
+          <div class="kpi-label">Total de Conversas</div>
+          <div class="kpi-value sk-val skeleton" id="kpiTotal"></div>
+          <div class="kpi-sub">na plataforma</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--orange"><i class="fas fa-envelope-open-text"></i></div>
+        <div>
+          <div class="kpi-label">Não Lidas</div>
+          <div class="kpi-value sk-val skeleton" id="kpiUnread"></div>
+          <div class="kpi-sub">aguardando atenção</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--green"><i class="fas fa-calendar-day"></i></div>
+        <div>
+          <div class="kpi-label">Ativas Hoje</div>
+          <div class="kpi-value sk-val skeleton" id="kpiToday"></div>
+          <div class="kpi-sub">com mensagens hoje</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-icon--gold"><i class="fas fa-route"></i></div>
+        <div>
+          <div class="kpi-label">Com Passeio</div>
+          <div class="kpi-value sk-val skeleton" id="kpiTour"></div>
+          <div class="kpi-sub">vinculadas a passeio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar conversas">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+          Todas <span class="tab-count" id="cAll">—</span>
+        </button>
+        <button class="filter-tab" data-filter="unread" role="tab" aria-selected="false">
+          Não Lidas <span class="tab-count" id="cUnread">—</span>
+        </button>
+        <button class="filter-tab" data-filter="tour" role="tab" aria-selected="false">
+          Com Passeio <span class="tab-count" id="cTour">—</span>
+        </button>
+        <button class="filter-tab" data-filter="noTour" role="tab" aria-selected="false">
+          Sem Passeio <span class="tab-count" id="cNoTour">—</span>
+        </button>
+      </div>
+      <div class="filter-spacer"></div>
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="search" class="search-input" id="searchInput" placeholder="Buscar participante…" aria-label="Buscar conversas">
+      </div>
+    </div>
+
+    <!-- Conversation list -->
+    <div id="convList">
+      <div class="sk-conv"><div class="sk-circ skeleton"></div><div class="sk-body"><div class="skeleton sk-line" style="width:38%"></div><div class="skeleton sk-line" style="width:66%;margin-top:8px"></div></div></div>
+      <div class="sk-conv"><div class="sk-circ skeleton"></div><div class="sk-body"><div class="skeleton sk-line" style="width:52%"></div><div class="skeleton sk-line" style="width:80%;margin-top:8px"></div></div></div>
+      <div class="sk-conv"><div class="sk-circ skeleton"></div><div class="sk-body"><div class="skeleton sk-line" style="width:44%"></div><div class="skeleton sk-line" style="width:72%;margin-top:8px"></div></div></div>
+    </div>
+  </main>
+
+  <!-- DRAWER: CHAT THREAD -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" role="complementary" aria-label="Conversa">
+    <div class="drawer__header">
+      <div class="drawer__header-left">
+        <div class="drawer__header-avatar" id="drawerAvatar">?</div>
+        <div style="min-width:0">
+          <div class="drawer__title" id="drawerTitle">Conversa</div>
+          <div class="drawer__subtitle" id="drawerSubtitle"></div>
+        </div>
+      </div>
+      <button class="drawer__close" onclick="closeDrawer()" aria-label="Fechar painel">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="chat-thread" id="chatThread" aria-live="polite" aria-label="Mensagens da conversa"></div>
+
+    <div class="chat-reply">
+      <textarea
+        class="reply-textarea"
+        id="replyInput"
+        placeholder="Escreva uma mensagem como admin…"
+        aria-label="Escrever resposta"
+        rows="3"
+      ></textarea>
+      <div class="reply-footer">
+        <span class="reply-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> para enviar</span>
+        <button class="btn-send" id="btnSend" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i> Enviar
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+  const API = 'http://localhost:3001';
+  const TOKEN = localStorage.getItem('passeios-da-serra-token');
+
+  let allConversas = [];
+  let activeFilter = 'all';
+  let searchQuery  = '';
+  let activeConvId = null;
+  let adminId      = null;
+  let searchTimer  = null;
+
+  // ── INIT ─────────────────────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!TOKEN) { location.href = '../login.html'; return; }
+    const user = JSON.parse(localStorage.getItem('passeios-da-serra-current-user') || '{}');
+    if (user.tipo_de_usuario !== 'admin') { location.href = '../index.html'; return; }
+    adminId = user.id;
+
+    document.getElementById('headerDate').textContent =
+      new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
+
+    document.getElementById('adminName').textContent    = user.nome_completo || 'Admin';
+    document.getElementById('adminInitials').textContent = (user.nome_completo || 'A').charAt(0).toUpperCase();
+
+    document.getElementById('logoutBtn').onclick = () => {
+      localStorage.removeItem('passeios-da-serra-token');
+      localStorage.removeItem('passeios-da-serra-current-user');
+      location.href = '../login.html';
+    };
+
+    document.getElementById('menuBtn').onclick = () =>
+      document.getElementById('sidebar').classList.toggle('open');
+
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderList();
+      }, 260);
+    });
+
+    document.getElementById('replyInput').addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+    });
+
+    loadConversas();
+  });
+
+  // ── API ───────────────────────────────────────────────────────────────────────
+  async function apiFetch(path, opts = {}) {
+    const res = await fetch(API + path, {
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN },
+      ...opts
+    });
+    if (res.status === 401) { location.href = '../login.html'; return null; }
+    return res;
+  }
+
+  async function loadConversas() {
+    const res = await apiFetch('/api/admin/conversas');
+    if (!res) return;
+    if (!res.ok) { showToast('Erro ao carregar conversas.', 'error'); return; }
+    allConversas = await res.json();
+    updateKPIs();
+    updateTabCounts();
+    renderList();
+  }
+
+  // ── KPIS & COUNTS ────────────────────────────────────────────────────────────
+  function updateKPIs() {
+    setKpi('kpiTotal',  allConversas.length);
+    setKpi('kpiUnread', allConversas.filter(c => c.naoLidas > 0).length);
+    setKpi('kpiToday',  allConversas.filter(c => isToday(c.atualizado_em)).length);
+    setKpi('kpiTour',   allConversas.filter(c => c.passeio).length);
+  }
+
+  function setKpi(id, val) {
+    const el = document.getElementById(id);
+    el.classList.remove('skeleton', 'sk-val');
+    el.textContent = val;
+  }
+
+  function updateTabCounts() {
+    document.getElementById('cAll').textContent    = allConversas.length;
+    document.getElementById('cUnread').textContent = allConversas.filter(c => c.naoLidas > 0).length;
+    document.getElementById('cTour').textContent   = allConversas.filter(c => c.passeio).length;
+    document.getElementById('cNoTour').textContent = allConversas.filter(c => !c.passeio).length;
+  }
+
+  // ── RENDER LIST ───────────────────────────────────────────────────────────────
+  function getFiltered() {
+    let list = [...allConversas];
+    if      (activeFilter === 'unread') list = list.filter(c => c.naoLidas > 0);
+    else if (activeFilter === 'tour')   list = list.filter(c => c.passeio);
+    else if (activeFilter === 'noTour') list = list.filter(c => !c.passeio);
+
+    if (searchQuery) {
+      list = list.filter(c =>
+        c.participantes.some(p => p.nome.toLowerCase().includes(searchQuery)) ||
+        (c.passeio?.titulo || '').toLowerCase().includes(searchQuery) ||
+        (c.ultimaMensagem?.conteudo || '').toLowerCase().includes(searchQuery)
+      );
+    }
+    return list;
+  }
+
+  function renderList() {
+    const list = getFiltered();
+    const container = document.getElementById('convList');
+
+    if (!list.length) {
+      container.innerHTML = `<div class="empty-state">
+        <i class="fas fa-comments"></i>
+        <p>Nenhuma conversa encontrada.</p>
+      </div>`;
+      return;
+    }
+
+    container.innerHTML = '<div class="conv-list">' +
+      list.map(c => renderConvItem(c)).join('') +
+    '</div>';
+  }
+
+  function renderConvItem(c) {
+    const parts     = c.participantes || [];
+    const first     = parts[0];
+    const isUnread  = c.naoLidas > 0;
+    const initial   = first ? first.nome.charAt(0).toUpperCase() : '?';
+    const namesStr  = parts.length
+      ? parts.map(p => p.nome.split(' ')[0]).join(', ')
+      : '(sem participantes)';
+
+    const avatarSrc = first?.avatar_url
+      ? (first.avatar_url.startsWith('http') ? first.avatar_url : API + '/' + first.avatar_url)
+      : null;
+
+    const preview = c.ultimaMensagem
+      ? esc(c.ultimaMensagem.remetente.split(' ')[0] + ': ' + c.ultimaMensagem.conteudo)
+      : '<em>Nenhuma mensagem ainda</em>';
+
+    const timeStr = c.ultimaMensagem
+      ? timeAgo(c.ultimaMensagem.criado_em)
+      : timeAgo(c.criado_em);
+
+    const passeioChip = c.passeio
+      ? `<span class="conv-passeio-chip"><i class="fas fa-route"></i> ${esc(c.passeio.titulo)}</span>`
+      : '';
+
+    const badge = isUnread
+      ? `<span class="conv-unread-badge" aria-label="${c.naoLidas} não lidas">${c.naoLidas}</span>`
+      : '';
+
+    return `<div class="conv-item${isUnread ? ' unread' : ''}"
+        role="button" tabindex="0"
+        aria-label="Abrir conversa com ${esc(namesStr)}"
+        onclick="openConv(${c.id})"
+        onkeydown="if(event.key==='Enter')openConv(${c.id})">
+      <div class="conv-avatar">
+        ${avatarSrc ? `<img src="${avatarSrc}" alt="${esc(first.nome)}" onerror="this.remove()">` : ''}
+        ${initial}
+      </div>
+      <div class="conv-body">
+        <div class="conv-name">${esc(namesStr)} ${passeioChip}</div>
+        <div class="conv-preview${isUnread ? ' bold' : ''}">${preview}</div>
+      </div>
+      <div class="conv-meta">
+        <span class="conv-time">${timeStr}</span>
+        ${badge}
+      </div>
+    </div>`;
+  }
+
+  // ── DRAWER ────────────────────────────────────────────────────────────────────
+  async function openConv(id) {
+    activeConvId = id;
+    const conv = allConversas.find(c => c.id === id);
+    if (!conv) return;
+
+    const parts    = conv.participantes || [];
+    const first    = parts[0];
+    const namesStr = parts.length ? parts.map(p => p.nome).join(', ') : '(sem participantes)';
+    const initial  = first ? first.nome.charAt(0).toUpperCase() : '?';
+
+    // Header
+    const da = document.getElementById('drawerAvatar');
+    const avatarSrc = first?.avatar_url
+      ? (first.avatar_url.startsWith('http') ? first.avatar_url : API + '/' + first.avatar_url)
+      : null;
+    da.textContent = initial;
+    if (avatarSrc) {
+      const img = document.createElement('img');
+      img.src = avatarSrc;
+      img.alt = first.nome;
+      img.onerror = () => img.remove();
+      da.appendChild(img);
+    }
+
+    document.getElementById('drawerTitle').textContent    = namesStr;
+    document.getElementById('drawerSubtitle').textContent = conv.passeio
+      ? 'Passeio: ' + conv.passeio.titulo
+      : 'Conversa #' + id;
+
+    document.getElementById('replyInput').value = '';
+
+    // Open drawer
+    document.getElementById('chatThread').innerHTML =
+      '<div class="chat-loading"><i class="fas fa-spinner fa-spin"></i>Carregando mensagens…</div>';
+    document.getElementById('drawerOverlay').classList.add('open');
+    document.getElementById('drawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Load messages
+    const res = await apiFetch('/api/admin/conversas/' + id + '/mensagens');
+    if (!res || !res.ok) { showToast('Erro ao carregar mensagens.', 'error'); return; }
+    const msgs = await res.json();
+
+    // Mark as locally read
+    const idx = allConversas.findIndex(c => c.id === id);
+    if (idx !== -1) allConversas[idx].naoLidas = 0;
+    updateKPIs();
+    updateTabCounts();
+    renderList();
+
+    renderMessages(msgs);
+  }
+
+  function renderMessages(msgs) {
+    const thread = document.getElementById('chatThread');
+
+    if (!msgs.length) {
+      thread.innerHTML = '<div style="text-align:center;padding:2.5rem;color:var(--muted);font-size:.83rem">Nenhuma mensagem nesta conversa.</div>';
+      return;
+    }
+
+    let html = '';
+    let lastDate = '';
+    let lastSenderId = null;
+
+    msgs.forEach(m => {
+      const d = new Date(m.criado_em);
+      const dateLabel = d.toLocaleDateString('pt-BR', { day:'numeric', month:'long', year:'numeric' });
+      const timeLabel = d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+      const isMe = m.remetente_id === adminId;
+
+      if (dateLabel !== lastDate) {
+        html += `<div class="chat-date-divider"><span>${dateLabel}</span></div>`;
+        lastDate = dateLabel;
+        lastSenderId = null;
+      }
+
+      const showSender = m.remetente_id !== lastSenderId;
+      lastSenderId = m.remetente_id;
+
+      const avatarSrc = m.remetente.avatar_url
+        ? (m.remetente.avatar_url.startsWith('http') ? m.remetente.avatar_url : API + '/' + m.remetente.avatar_url)
+        : null;
+      const initial = m.remetente.nome.charAt(0).toUpperCase();
+      const avatarEl = `<div class="msg-avatar" title="${esc(m.remetente.nome)}">
+        ${avatarSrc ? `<img src="${avatarSrc}" alt="${esc(m.remetente.nome)}" onerror="this.remove()">` : ''}
+        ${initial}
+      </div>`;
+      const spacerEl = `<div class="msg-spacer-avatar"></div>`;
+
+      if (showSender) {
+        const metaName = isMe ? 'Você (Admin)' : m.remetente.nome;
+        html += `<div class="msg-meta${isMe ? ' mine' : ''}">
+          ${isMe ? spacerEl : avatarEl}
+          <span class="msg-meta-name">${esc(metaName)}</span>
+          <span>${timeLabel}</span>
+        </div>`;
+      }
+
+      html += `<div class="msg-row${isMe ? ' mine' : ''}">
+        ${!isMe ? (showSender ? spacerEl : spacerEl) : ''}
+        <div class="msg-bubble">${esc(m.conteudo)}</div>
+        ${isMe ? spacerEl : ''}
+      </div>`;
+    });
+
+    thread.innerHTML = html;
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    activeConvId = null;
+  }
+
+  // ── SEND ─────────────────────────────────────────────────────────────────────
+  async function sendMessage() {
+    if (!activeConvId) return;
+    const input = document.getElementById('replyInput');
+    const msg = input.value.trim();
+    if (!msg) { input.focus(); return; }
+
+    const btn = document.getElementById('btnSend');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando…';
+
+    const res = await apiFetch('/api/admin/conversas/' + activeConvId + '/mensagens', {
+      method: 'POST',
+      body: JSON.stringify({ conteudo: msg })
+    });
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar';
+
+    if (!res || !res.ok) {
+      const err = res ? await res.json().catch(() => ({})) : {};
+      showToast(err.message || 'Erro ao enviar mensagem.', 'error');
+      return;
+    }
+
+    input.value = '';
+    input.focus();
+
+    // Reload messages and refresh list in parallel
+    const [msgsRes, listRes] = await Promise.all([
+      apiFetch('/api/admin/conversas/' + activeConvId + '/mensagens'),
+      apiFetch('/api/admin/conversas')
+    ]);
+
+    if (msgsRes && msgsRes.ok) renderMessages(await msgsRes.json());
+    if (listRes && listRes.ok) {
+      allConversas = await listRes.json();
+      updateKPIs(); updateTabCounts(); renderList();
+    }
+  }
+
+  // ── UTILS ─────────────────────────────────────────────────────────────────────
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function isToday(iso) {
+    const d = new Date(iso), n = new Date();
+    return d.getDate() === n.getDate() && d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
+  }
+
+  function timeAgo(iso) {
+    const diff = Math.floor((Date.now() - new Date(iso)) / 1000);
+    if (diff < 60)     return 'agora';
+    if (diff < 3600)   return Math.floor(diff / 60) + 'm';
+    if (diff < 86400)  return Math.floor(diff / 3600) + 'h';
+    if (diff < 604800) return Math.floor(diff / 86400) + 'd';
+    return new Date(iso).toLocaleDateString('pt-BR', { day:'numeric', month:'short' });
+  }
+
+  function showToast(msg, type = 'info') {
+    const icons = { success:'check-circle', error:'exclamation-circle', info:'info-circle' };
+    const container = document.getElementById('toastContainer');
+    const id = 't' + Date.now();
+    const div = document.createElement('div');
+    div.className = 'toast toast--' + type;
+    div.id = id;
+    div.setAttribute('role', 'status');
+    div.innerHTML =
+      `<i class="fas fa-${icons[type] || 'info-circle'} toast__icon"></i>` +
+      `<span class="toast__msg">${esc(msg)}</span>` +
+      `<button class="toast__close" onclick="removeToast('${id}')" aria-label="Fechar"><i class="fas fa-times"></i></button>`;
+    container.appendChild(div);
+    setTimeout(() => removeToast(id), 4200);
+  }
+
+  function removeToast(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('removing');
+    el.addEventListener('animationend', () => el.remove(), { once: true });
+  }
+  </script>
+</body>
+</html>

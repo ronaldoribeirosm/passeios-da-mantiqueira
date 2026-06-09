@@ -1,0 +1,1586 @@
+/* --- Estilos para o Painel do Guia/Anfitrião (guia-painel.css) --- */
+
+/* Variáveis de cor específicas para o painel do guia, se desejar uma identidade visual um pouco diferente */
+:root {
+    --guide-primary: var(--dark-green); /* Pode ser a mesma do admin ou uma variação */
+    --guide-secondary: var(--soft-gold);
+    --guide-text: var(--dark-gray);
+    --guide-bg-light: #f9f9f9; /* Um pouco diferente do --light-gray global */
+    --guide-header-height: 60px;
+    --guide-sidebar-width: 260px;
+    --guide-sidebar-collapsed-width: 70px;
+    /* Adicionar variáveis RGB para usar em 'rgba' para fundos de ícones nos KPIs */
+    --admin-info-rgb: 25, 118, 210; /* Azul de --admin-info */
+    --admin-warning-rgb: 251, 192, 45; /* Amarelo de --admin-warning */
+    --admin-success-rgb: 56, 142, 60; /* Verde de --admin-success */
+
+}
+
+.guide-panel-body {
+    background-color: var(--guide-bg-light);
+    font-family: var(--font-primary);
+    color: var(--guide-text);
+    margin-left: var(--guide-sidebar-width); /* Espaço para a sidebar */
+    padding-top: var(--guide-header-height); /* Espaço para o header fixo */
+    transition: margin-left 0.3s ease;
+}
+.guide-panel-body.sidebar-collapsed {
+    margin-left: var(--guide-sidebar-collapsed-width);
+}
+
+
+/* Header do Painel do Guia */
+.guide-panel-header {
+    position: fixed;
+    top: 0;
+    left: var(--guide-sidebar-width); /* Alinhado com o conteúdo principal */
+    right: 0;
+    height: var(--guide-header-height);
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    z-index: 990; /* Abaixo da sidebar quando ela sobrepõe em mobile */
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-lg, 1.5rem);
+    transition: left 0.3s ease;
+}
+.guide-panel-body.sidebar-collapsed .guide-panel-header {
+    left: var(--guide-sidebar-collapsed-width);
+}
+
+.guide-menu-toggle { /* Similar ao .menu-toggle do admin.css */
+    display: none; /* Visível apenas em telas menores */
+    font-size: 1.5rem;
+    color: var(--guide-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    margin-right: var(--space-md);
+}
+.guide-menu-toggle span { /* Reutiliza estilo das barras do hamburger */
+    display: block; width: 22px; height: 2px;
+    background-color: var(--guide-text); margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+.guide-header-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--guide-primary);
+}
+
+.guide-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg, 1.5rem);
+}
+.guide-header-actions .notification-btn { /* Reutiliza de admin.css se existir */
+    font-size: 1.3rem; color: var(--guide-text); position: relative;
+    background: none; border: none; cursor: pointer;
+}
+.guide-header-actions .notification-badge { /* Reutiliza de admin.css */
+    position: absolute; top: -5px; right: -8px; background-color: var(--admin-danger);
+    color: white; border-radius: 50%; width: 18px; height: 18px;
+    font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: bold;
+}
+.notification-badge-inline { /* Para badges dentro de texto de link */
+    background-color: var(--admin-danger); color: white;
+    border-radius: 0.5rem; padding: 1px 5px; font-size: 0.75rem;
+    margin-left: 5px; display: inline-block; line-height: 1;
+}
+
+
+.guide-profile-dropdown {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.guide-avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: var(--space-sm, 0.5rem);
+    border: 2px solid var(--guide-secondary);
+}
+.guide-profile-dropdown span {
+    font-weight: 500;
+    margin-right: var(--space-xs, 0.25rem);
+}
+.guide-profile-dropdown i.fa-chevron-down {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+
+/* ── SIDEBAR OVERLAY (slide-in, igual ao site principal) ─────────────────── */
+.guide-panel-body {
+    background-color: var(--guide-bg-light);
+    margin-left: 0 !important;
+    padding-top: var(--guide-header-height);
+}
+
+.admin-sidebar.guide-sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--dark-green);
+    color: var(--white);
+    z-index: 1050;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: left 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+}
+.admin-sidebar.guide-sidebar.open { left: 0; }
+
+/* Overlay escuro */
+.guide-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease-out, visibility 0.28s ease-out;
+}
+.guide-sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+/* Botão fechar */
+.guide-sidebar-close {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: none; border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.guide-sidebar-close:hover { color: var(--white); }
+
+/* Perfil */
+.guide-sidebar-profile-block {
+    padding: 2rem 1rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    text-align: center;
+}
+.guide-sidebar-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--guide-secondary);
+    margin-bottom: .5rem;
+}
+.guide-sidebar-name {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0 0 4px;
+    display: block;
+}
+.guide-sidebar-badge {
+    background: var(--guide-secondary);
+    color: var(--dark-gray);
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Nav */
+.guide-sidebar-nav {
+    list-style: none;
+    padding: .5rem 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+.guide-sidebar-nav li {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+.guide-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: .93rem;
+    position: relative;
+    transition: background 0.2s, color 0.2s, padding-left 0.2s;
+}
+.guide-sidebar-nav a::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 4px; height: 70%;
+    background: var(--guide-secondary);
+    border-radius: 0 2px 2px 0;
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+.guide-sidebar-nav a:hover { background: rgba(255,255,255,0.08); color: var(--white); padding-left: 26px; }
+.guide-sidebar-nav a:hover::before { transform: translateY(-50%) scaleY(1); }
+.guide-sidebar-nav a:hover i { transform: translateX(3px) scale(1.1); }
+.guide-sidebar-nav li.active > a,
+.guide-sidebar-nav a.active {
+    background: rgba(212,175,55,0.18);
+    color: var(--white);
+    font-weight: 600;
+}
+.guide-sidebar-nav li.active > a::before,
+.guide-sidebar-nav a.active::before { transform: translateY(-50%) scaleY(1); }
+.guide-sidebar-nav i {
+    margin-right: 14px; width: 20px;
+    text-align: center;
+    color: var(--guide-secondary);
+    transition: transform 0.2s;
+}
+
+/* Rodapé */
+.guide-sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+/* Header — ocupa largura total */
+.guide-panel-header { left: 0 !important; right: 0 !important; z-index: 1030; }
+.guide-menu-toggle  { display: flex !important; }
+
+/* Conteúdo sem margem esquerda */
+.guide-main-content {
+    margin-left: 0 !important;
+    padding: var(--space-lg, 1.5rem);
+    padding-top: calc(var(--guide-header-height) + 1rem);
+}
+.guide-main-content .admin-page-header { margin-bottom: var(--space-lg); }
+.guide-main-content .admin-page-header p.text-muted {
+    font-size: 1.1rem; color: var(--dark-gray); opacity: 0.7;
+}
+
+/* Calendário */
+.calendar-header-row { display: grid; grid-template-columns: repeat(7,1fr); }
+.calendar-day-header { text-align:center; padding:6px 0; font-size:.78rem; font-weight:700; color:#888; }
+.calendar-body { display:grid; grid-template-columns: repeat(7,1fr); gap:3px; }
+.calendar-day {
+    min-height:56px; border:1px solid #eee; border-radius:6px;
+    padding:4px; cursor:pointer; position:relative;
+    transition: background 0.15s;
+}
+.calendar-day:hover { background:#f5f5f5; }
+.calendar-day.empty { background:transparent; border:none; cursor:default; }
+.calendar-day.day-today { border-color:#388e3c; background:#e8f5e9; }
+.calendar-day.day-has-events { background:#f1f8e9; }
+.calendar-day.day-blocked { background:#fff3e0; border-color:#ffcc02; }
+.day-number { font-size:.85rem; font-weight:600; color:#555; }
+.day-badge {
+    position:absolute; top:4px; right:4px;
+    background:#388e3c; color:#fff;
+    font-size:.65rem; font-weight:700;
+    width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+}
+.day-lock-icon { position:absolute; bottom:4px; right:4px; color:#f57f17; font-size:.75rem; }
+
+/* Calendar layout: grid + side list */
+.guide-calendar-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: var(--space-md);
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .guide-calendar-layout { grid-template-columns: 1fr; }
+}
+.calendar-side-list {
+    padding: 1rem 1.25rem;
+}
+.calendar-side-list h4 {
+    margin: 0 0 .75rem;
+    font-size: .9rem;
+    color: var(--guide-primary);
+    border-bottom: 1px solid #eee;
+    padding-bottom: .5rem;
+}
+.calendar-modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    z-index: 2000; align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-close-x {
+    background: none; border: none; font-size: 1.4rem;
+    cursor: pointer; color: #888; line-height: 1; padding: 0 4px;
+}
+.modal-close-x:hover { color: #333; }
+
+/* Modal do calendário */
+#calendarDayModal, #blockDateModal {
+    position:fixed; inset:0; background:rgba(0,0,0,.5);
+    z-index:2000; display:none; align-items:center; justify-content:center; padding:1rem;
+}
+.calendar-modal-box {
+    background:#fff; border-radius:12px; max-width:520px; width:100%;
+    max-height:80vh; overflow-y:auto; box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+.calendar-modal-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 1.25rem; border-bottom:1px solid #eee; position:sticky; top:0; background:#fff; z-index:1;
+}
+.calendar-modal-header h3 { margin:0; font-size:1rem; }
+.calendar-modal-body { padding:1.25rem; }
+.kpi-link {
+    font-size: 0.85rem;
+    color: var(--guide-primary);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: var(--space-sm);
+    display: inline-block;
+}
+.kpi-link:hover {
+    text-decoration: underline;
+}
+.kpi-link i { margin-left: 5px; }
+
+
+
+
+/* Lista Rápida */
+.quick-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 320px; /* Mesma altura do chart container */
+    overflow-y: auto;
+}
+.quick-list li {
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm, 0.5rem) 0;
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+}
+.quick-list li:last-child {
+    border-bottom: none;
+}
+.quick-list-date {
+    background-color: var(--guide-secondary);
+    color: var(--dark-gray);
+    padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-right: var(--space-md, 1rem);
+    min-width: 50px; /* Largura mínima para a data */
+}
+.quick-list-info {
+    flex-grow: 1;
+}
+.quick-list-info strong {
+    display: block;
+    font-weight: 600;
+    color: var(--guide-text);
+    margin-bottom: 2px;
+}
+.quick-list-info span {
+    font-size: 0.85rem;
+    color: var(--dark-gray);
+    opacity: 0.8;
+}
+.quick-list-info span i { margin-right: 5px; }
+.quick-list .btn-sm {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+}
+.empty-list-item {
+    text-align: center;
+    padding: var(--space-lg);
+    color: var(--dark-gray);
+    opacity: 0.6;
+}
+
+/* Ações Rápidas no Fim do Dashboard */
+.guide-panel-actions-quick {
+    margin-top: var(--space-xl, 2rem);
+    padding-top: var(--space-lg, 1.5rem);
+    border-top: 1px solid var(--admin-gray, #e0e0e0);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md, 1rem);
+    flex-wrap: wrap;
+}
+.guide-panel-actions-quick .btn-lg i { margin-right: var(--space-sm); }
+
+
+/* Responsividade para o Painel do Guia */
+@media (max-width: 992px) {
+    .guide-panel-body { margin-left: 0; }
+    .guide-panel-header { left: 0; }
+    .guide-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        height: 24px;
+    }
+    .guide-main-content { margin-left: 0; }
+}
+
+@media (max-width: 768px) {
+    .guide-header-title {
+        display: none; /* Ocultar título do header para mais espaço */
+    }
+    .guide-profile-dropdown span, .guide-profile-dropdown i.fa-chevron-down {
+        display: none; /* Mostrar apenas o avatar no header */
+    }
+    .guide-kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .admin-chart-row {
+         grid-template-columns: 1fr; /* Empilhar gráficos */
+    }
+}
+/* --- Estilos para guia-painel/meus-passeios.html --- */
+
+/* Barra de Ações e Filtros específica do Guia */
+.guide-actions-bar {
+    /* Reutiliza .admin-actions-bar, mas pode ter ajustes */
+    margin-bottom: var(--space-lg, 1.5rem);
+}
+
+.guide-actions-bar .btn-primary i {
+    margin-right: var(--space-xs);
+}
+
+
+.guide-my-tours-table .table-thumbnail { /* Já definido em admin.css, mas reforça */
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm, 4px);
+    vertical-align: middle;
+}
+.guide-my-tours-table th, .guide-my-tours-table td {
+    vertical-align: middle; /* Centraliza verticalmente o conteúdo das células */
+}
+
+/* Badges de Status para Passeios */
+.badge-status-active {
+    background-color: rgba(var(--admin-success-rgb), 0.1); /* Usando variável RGB de guia-painel.css */
+    color: var(--admin-success);
+    padding: 5px 8px; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 500;
+}
+.badge-status-inactive, .badge-status-pending {
+    background-color: rgba(var(--admin-warning-rgb), 0.1);
+    color: var(--admin-warning);
+     padding: 5px 8px; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 500;
+}
+.badge-status-draft {
+    background-color: var(--admin-gray, #e0e0e0);
+    color: var(--dark-gray);
+     padding: 5px 8px; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 500;
+}
+.badge-status-rejected {
+    background-color: rgba(var(--admin-danger-rgb, 229, 57, 53), 0.1); /* Definir --admin-danger-rgb */
+    color: var(--admin-danger, #E53935);
+     padding: 5px 8px; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 500;
+}
+
+
+.guide-my-tours-table .text-warning { /* Para estrela de avaliação */
+    color: var(--admin-warning, #FBC02D);
+}
+.guide-my-tours-table .text-danger { /* Para ícone de lixeira */
+    color: var(--admin-danger, #E53935);
+}
+.guide-my-tours-table .text-danger:hover {
+    color: #c62828; /* Tom mais escuro de vermelho */
+}
+
+.guide-my-tours-table .actions-cell .btn-icon { /* Reutiliza .btn-icon de admin.css */
+    font-size: 1.1rem; /* Ajuste se necessário */
+    margin: 0 3px;
+}
+.guide-my-tours-table .btn-toggle-status i.fa-toggle-on {
+    color: var(--admin-success);
+}
+.guide-my-tours-table .btn-toggle-status i.fa-toggle-off {
+    color: var(--dark-gray);
+    opacity: 0.6;
+}
+
+
+
+/* Responsividade para a tabela de Meus Passeios */
+@media (max-width: 992px) {
+    .guide-my-tours-table th:nth-child(3), /* Categoria */
+    .guide-my-tours-table td:nth-child(3),
+    .guide-my-tours-table th:nth-child(6), /* Avaliação */
+    .guide-my-tours-table td:nth-child(6),
+    .guide-my-tours-table th:nth-child(7), /* Reservas */
+    .guide-my-tours-table td:nth-child(7) {
+        display: none; /* Ocultar colunas menos críticas em telas menores */
+    }
+}
+
+@media (max-width: 768px) {
+    .guide-actions-bar {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    .guide-actions-bar .filter-group {
+        width: 100%;
+    }
+    .guide-actions-bar .btn-primary {
+        width: 100%;
+        margin-top: var(--space-sm);
+    }
+
+    .guide-my-tours-table th:nth-child(4), /* Preço */
+    .guide-my-tours-table td:nth-child(4) {
+        display: none;
+    }
+    .guide-my-tours-table .actions-cell {
+        white-space: nowrap; /* Para os botões não quebrarem tanto */
+    }
+}
+/* --- Estilos para guia-painel/minhas-reservas.html --- */
+
+/* KPIs mais compactos para esta página */
+.short-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Permite mais KPIs na linha */
+}
+.short-kpi-grid .admin-kpi-card .kpi-content h3 {
+    font-size: 0.9rem; /* Texto do título do KPI menor */
+}
+.short-kpi-grid .admin-kpi-card .kpi-value {
+    font-size: 1.8rem; /* Valor do KPI menor */
+}
+
+/* Barra de Ações e Filtros */
+.guide-actions-bar {
+    /* Reutiliza .admin-actions-bar, mas pode ter ajustes */
+    align-items: flex-end; /* Alinha itens na base se tiverem alturas diferentes */
+}
+.guide-actions-bar .filter-group {
+    /* Reutiliza .filter-group */
+    display: flex;
+    flex-direction: column; /* Label acima do input/select */
+}
+.guide-actions-bar .filter-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--dark-gray);
+    opacity: 0.9;
+}
+.guide-actions-bar .form-control {
+    min-width: 180px; /* Largura mínima para os filtros */
+}
+.guide-actions-bar .btn i {
+    margin-right: var(--space-xs);
+}
+
+
+/* Tabela de Reservas do Guia */
+.guide-my-bookings-table th, .guide-my-bookings-table td {
+    padding: var(--space-sm, 0.5rem) var(--space-md, 1rem); /* Mais padding vertical */
+    font-size: 0.9rem; /* Texto da tabela um pouco menor */
+}
+.guide-my-bookings-table th {
+    white-space: nowrap; /* Evita quebra de linha nos cabeçalhos */
+}
+.guide-my-bookings-table .client-name-cell { /* Para o nome do cliente, se precisar de estilo */
+    font-weight: 500;
+}
+.guide-my-bookings-table .booking-value-cell {
+    font-weight: 600;
+    color: var(--dark-green); /* Ou var(--guide-primary) */
+}
+
+/* Badges de Status para Reservas (alguns podem ser reutilizados/adaptados de guia-meus-passeios.css) */
+.badge-status-confirmed { background-color: rgba(var(--admin-success-rgb), 0.1); color: var(--admin-success); }
+.badge-status-pending { background-color: rgba(var(--admin-warning-rgb), 0.1); color: var(--admin-warning); }
+.badge-status-completed { background-color: rgba(var(--admin-info-rgb), 0.1); color: var(--admin-info); }
+.badge-status-cancelled_user, .badge-status-cancelled_guide {
+    background-color: rgba(var(--admin-danger-rgb, 229, 57, 53), 0.1);
+    color: var(--admin-danger, #E53935);
+}
+.badge-status-no_show {
+    background-color: var(--admin-gray, #e0e0e0);
+    color: var(--dark-gray);
+}
+
+.guide-my-bookings-table .actions-cell .btn-icon {
+    /* Reutiliza .btn-icon de admin.css */
+    font-size: 1rem; /* Um pouco menor para caber mais */
+}
+.guide-my-bookings-table .btn-confirm-booking i { color: var(--admin-success); }
+.guide-my-bookings-table .btn-view-client i { color: var(--admin-info); }
+.guide-my-bookings-table .btn-mark-noshow i { color: var(--admin-danger); }
+.guide-my-bookings-table .btn-message-client i { color: var(--guide-primary); }
+/* Estilos para Modal (Básico) - pode ser melhorado com um componente modal mais robusto */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1050; /* Acima de outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Fundo escuro translúcido */
+    align-items: center;
+    justify-content: center;
+}
+.modal.active {
+    display: flex; /* Mostrar modal */
+}
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: var(--space-xl, 2rem);
+    border-radius: var(--border-radius-lg, 12px);
+    box-shadow: var(--shadow-lg);
+    width: 90%;
+    max-width: 600px; /* Largura padrão do modal */
+    position: relative;
+}
+.modal-content.medium-modal { max-width: 700px; }
+.modal-content.large-modal { max-width: 900px; }
+
+.close-modal-btn {
+    color: #aaa;
+    position: absolute;
+    top: var(--space-sm, 0.5rem);
+    right: var(--space-md, 1rem);
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-modal-btn:hover,
+.close-modal-btn:focus {
+    color: var(--dark-gray);
+    text-decoration: none;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: var(--space-lg, 1.5rem);
+    color: var(--dark-green);
+    font-size: 1.6rem;
+}
+#modalBookingDetailsContent {
+    /* Estilos para o conteúdo do modal (ex: lista de detalhes) */
+    line-height: 1.6;
+}
+#modalBookingDetailsContent .detail-item {
+    margin-bottom: var(--space-sm);
+}
+#modalBookingDetailsContent .detail-item strong {
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.modal-actions {
+    margin-top: var(--space-lg, 1.5rem);
+    text-align: right;
+    padding-top: var(--space-md, 1rem);
+    border-top: 1px solid var(--admin-gray, #e0e0e0);
+}
+/* Ajustes para o date range picker (se usar a biblioteca daterangepicker.js) */
+/* input#filterGuideBookingDateRange { min-width: 280px; } */
+
+/* --- Estilos para guia-painel/meu-financeiro.html --- */
+
+/* KPIs Financeiros (podem ser um pouco mais largos) */
+.financial-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.financial-kpi-grid .admin-kpi-card .kpi-value {
+    font-size: 2rem; /* Um pouco maior para valores financeiros */
+}
+.financial-kpi-grid .admin-kpi-card .kpi-subtext {
+    font-size: 0.8rem;
+    color: var(--dark-gray);
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+/* Barra de Configurações de Pagamento e Filtros */
+.guide-financial-config-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end; /* Alinha na base */
+    gap: var(--space-lg, 1.5rem);
+    margin-bottom: var(--space-lg, 1.5rem);
+    padding: var(--space-md, 1rem);
+    background-color: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.payment-info-summary {
+    flex-grow: 1;
+    padding: var(--space-md, 1rem); /* Reutiliza card-style implicitamente */
+    border: 1px solid var(--admin-gray, #e0e0e0);
+    min-width: 280px;
+}
+.payment-info-summary h4 {
+    font-size: 1.1rem;
+    color: var(--dark-green);
+    margin: 0 0 var(--space-xs, 0.25rem) 0;
+}
+.payment-info-summary p {
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    margin-bottom: var(--space-sm, 0.5rem);
+}
+.payment-info-summary .btn-sm i {
+    margin-right: var(--space-xs);
+}
+
+.financial-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md, 1rem);
+    align-items: flex-end; /* Alinha itens na base */
+}
+.financial-filters .filter-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.financial-filters .form-control {
+    min-width: 200px;
+}
+.financial-filters .btn i {
+    margin-right: var(--space-xs);
+}
+
+
+/* Tabela Financeira do Guia */
+.guide-financial-table th, .guide-financial-table td {
+    padding: var(--space-md, 1rem); /* Mais espaçamento vertical */
+    font-size: 0.9rem;
+}
+.guide-financial-table .transaction-value-positive {
+    color: var(--admin-success);
+    font-weight: 600;
+}
+.guide-financial-table .transaction-value-negative { /* Para estornos, etc. */
+    color: var(--admin-danger);
+    font-weight: 600;
+}
+.guide-financial-table .status-paid { /* Badge para Status */
+    background-color: rgba(var(--admin-success-rgb), 0.1);
+    color: var(--admin-success);
+}
+.guide-financial-table .status-pending {
+    background-color: rgba(var(--admin-warning-rgb), 0.1);
+    color: var(--admin-warning);
+}
+.guide-financial-table .status-processing {
+    background-color: rgba(var(--admin-info-rgb), 0.1);
+    color: var(--admin-info);
+}
+.guide-financial-table .btn-details i {
+    color: var(--guide-primary);
+}
+.guide-financial-table .btn-details:hover i {
+    color: var(--dark-green); /* Exemplo de cor no hover */
+}
+
+
+
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .financial-kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .financial-kpi-grid .admin-kpi-card .kpi-value {
+        font-size: 1.6rem;
+    }
+    .guide-financial-config-bar {
+        flex-direction: column;
+        align-items: stretch; /* Itens ocupam largura total */
+    }
+    .financial-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .financial-filters .filter-group, .financial-filters .form-control, .financial-filters .btn {
+        width: 100%;
+    }
+}
+
+/* --- Estilos para guia-painel/calendario-guia.html --- */
+
+.calendar-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md, 1rem);
+    margin-bottom: var(--space-lg, 1.5rem);
+    padding: var(--space-md, 1rem);
+    background-color: var(--white);
+    border-radius: var(--border-radius-md, 8px);
+    box-shadow: var(--shadow-sm);
+}
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md, 1rem);
+}
+.current-month-year {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--guide-primary);
+    min-width: 180px; /* Para evitar que o layout salte com nomes de meses diferentes */
+    text-align: center;
+}
+.calendar-nav .btn-sm i {
+    font-size: 0.8em;
+}
+.calendar-actions {
+    display: flex;
+    gap: var(--space-sm, 0.5rem);
+}
+.calendar-actions .btn i {
+    margin-right: var(--space-xs);
+}
+
+
+.guide-calendar-wrapper {
+    padding: var(--space-lg, 1.5rem);
+    /* Reutiliza .card-style implicitamente (background, shadow, radius) */
+}
+
+.calendar-header-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    color: var(--dark-gray);
+    opacity: 0.8;
+    padding-bottom: var(--space-sm, 0.5rem);
+    margin-bottom: var(--space-sm, 0.5rem);
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+    font-size: 0.9rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px; /* Espaçamento entre os dias */
+}
+
+.calendar-day {
+    position: relative;
+    min-height: 100px; /* Altura mínima para cada célula do dia */
+    background-color: var(--white);
+    border: 1px solid var(--admin-gray, #e0e0e0);
+    padding: var(--space-xs, 0.25rem);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.calendar-day:hover {
+    background-color: #f0f8ff; /* Azul claro no hover */
+}
+.calendar-day.other-month {
+    background-color: var(--light-gray, #f5f5f5);
+    color: #aaa;
+    cursor: default;
+}
+.calendar-day.today .day-number {
+    background-color: var(--guide-secondary);
+    color: var(--dark-gray); /* Ou var(--white) dependendo do contraste */
+    font-weight: bold;
+}
+
+.day-number {
+    display: inline-block;
+    padding: 3px 6px;
+    border-radius: 50%;
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+}
+
+.day-events {
+    font-size: 0.75rem;
+    max-height: 60px; /* Limita altura dos eventos, adiciona scroll se necessário */
+    overflow-y: auto;
+}
+.day-event {
+    display: block;
+    background-color: rgba(var(--admin-info-rgb), 0.8); /* Default event color */
+    color: white;
+    padding: 2px 4px;
+    border-radius: var(--border-radius-sm, 4px);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.7rem; /* Menor para caber mais eventos */
+}
+.day-event.event-booked-tour { /* Cor específica para passeio */
+    background-color: rgba(var(--admin-success-rgb), 0.8);
+}
+.day-event.event-blocked-date { /* Cor para data bloqueada */
+    background-color: rgba(var(--admin-danger-rgb, 229, 57, 53), 0.7);
+}
+.day-event.event-multiple { /* Cor para quando há múltiplos tipos de evento */
+     background-color: rgba(var(--admin-warning-rgb), 0.8);
+     color: var(--dark-gray);
+}
+
+
+.calendar-legend {
+    margin-top: var(--space-lg, 1.5rem);
+    padding-top: var(--space-md, 1rem);
+    border-top: 1px solid var(--admin-gray, #e0e0e0);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md, 1rem);
+    font-size: 0.85rem;
+    justify-content: center;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+.legend-color {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: var(--border-radius-sm, 4px);
+    margin-right: var(--space-xs, 0.25rem);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.legend-color.booked-tour { background-color: rgba(var(--admin-success-rgb), 0.8); }
+.legend-color.blocked-date { background-color: rgba(var(--admin-danger-rgb, 229, 57, 53), 0.7); }
+.legend-color.multiple-events { background-color: rgba(var(--admin-warning-rgb), 0.8); }
+
+
+/* Modal (reutilizar e ajustar de minhas-reservas.css se definido) */
+#calendarDayModal .modal-content h2 { font-size: 1.4rem; }
+#modalDayEvents .event-list-item {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px dashed #eee;
+}
+#modalDayEvents .event-list-item:last-child { border-bottom: none; }
+#modalDayEvents .event-title { font-weight: 600; display: block; margin-bottom: 3px;}
+#modalDayEvents .event-time, #modalDayEvents .event-participants { font-size: 0.9rem; color: #666;}
+#modalDayEvents .event-type-badge { /* Similar aos badges de status */
+    padding: 3px 6px; border-radius: var(--border-radius-sm); font-size: 0.75rem; color: white;
+    margin-right: var(--space-xs);
+}
+#modalDayEvents .event-type-badge.booked { background-color: var(--admin-success); }
+#modalDayEvents .event-type-badge.blocked { background-color: var(--admin-danger); }
+
+/* Responsividade para o Calendário */
+@media (max-width: 768px) {
+    .calendar-controls-bar {
+        flex-direction: column;
+        align-items: stretch; /* Botões ocupam largura */
+    }
+    .calendar-nav {
+        justify-content: space-between; /* Espaçar botões de mês */
+        width: 100%;
+    }
+    .current-month-year { font-size: 1.2rem; min-width: 120px; }
+    .calendar-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+    .calendar-actions .btn { width: 100%; }
+    .calendar-day { min-height: 70px; font-size: 0.75rem; }
+    .day-number { padding: 2px 4px; font-size: 0.7rem;}
+    .day-event { font-size: 0.6rem; padding: 1px 3px; }
+    .calendar-header-days { font-size: 0.8rem; }
+    .calendar-legend { justify-content: flex-start; font-size: 0.8rem;}
+}
+@media (max-width: 480px) {
+     .calendar-header-days span {
+        /* Mostrar apenas as três primeiras letras em telas muito pequenas */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+     }
+     .calendar-header-days span:nth-child(1)::before { content: "D"; }
+     .calendar-header-days span:nth-child(2)::before { content: "S"; }
+     .calendar-header-days span:nth-child(3)::before { content: "T"; }
+     .calendar-header-days span:nth-child(4)::before { content: "Q"; }
+     .calendar-header-days span:nth-child(5)::before { content: "Q"; }
+     .calendar-header-days span:nth-child(6)::before { content: "S"; }
+     .calendar-header-days span:nth-child(7)::before { content: "S"; }
+     .calendar-header-days span { font-size: 0; } /* Esconde o texto original */
+
+     .current-month-year { font-size: 1.1rem; }
+}
+/* --- Estilos para guia-painel/minhas-avaliacoes-guia.html --- */
+
+.guide-reviews-kpis .admin-kpi-card .kpi-value i.fa-star {
+    font-size: 0.8em; /* Ajusta o tamanho da estrela ao lado do número */
+    color: var(--admin-warning, #FBC02D);
+}
+.guide-reviews-kpis .kpi-subtext.text-warning {
+    color: var(--admin-warning, #FBC02D) !important;
+    font-weight: 500;
+}
+
+.reviews-distribution-card {
+    padding: var(--space-lg, 1.5rem);
+    margin-bottom: var(--space-lg, 1.5rem);
+}
+.reviews-distribution-card h4 {
+    font-size: 1.2rem;
+    color: var(--dark-green);
+    margin-bottom: var(--space-md, 1rem);
+}
+
+.rating-bars-summary .rating-bar-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-sm, 0.5rem);
+    font-size: 0.9rem;
+}
+.rating-bars-summary .rating-bar-label {
+    width: 80px; /* "5 estrelas" */
+    color: var(--dark-gray);
+}
+.rating-bars-summary .bar-progress-wrapper {
+    flex-grow: 1;
+    height: 12px; /* Barra um pouco mais grossa */
+    background-color: var(--admin-gray, #e0e0e0);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 var(--space-sm, 0.5rem);
+}
+.rating-bars-summary .bar-progress-fill {
+    height: 100%;
+    background-color: var(--soft-gold); /* Cor padrão, pode variar por estrela */
+    border-radius: 6px;
+    transition: width 0.5s ease-out;
+}
+/* Cores específicas para cada barra de estrela */
+.rating-bars-summary .bar-progress-fill.stars-5 { background-color: var(--admin-success); }
+.rating-bars-summary .bar-progress-fill.stars-4 { background-color: #7CB342; } /* Verde claro */
+.rating-bars-summary .bar-progress-fill.stars-3 { background-color: var(--admin-warning); } /* Amarelo */
+.rating-bars-summary .bar-progress-fill.stars-2 { background-color: #FFB74D; } /* Laranja claro */
+.rating-bars-summary .bar-progress-fill.stars-1 { background-color: var(--admin-danger); } /* Vermelho */
+
+.rating-bars-summary .rating-bar-count {
+    width: 40px;
+    text-align: right;
+    font-weight: 500;
+    color: var(--dark-gray);
+}
+
+.guide-review-item {
+    /* Reutiliza .card-style */
+    padding: var(--space-lg, 1.5rem);
+    margin-bottom: var(--space-lg, 1.5rem);
+}
+.review-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Quebra em mobile */
+    padding-bottom: var(--space-md, 1rem);
+    margin-bottom: var(--space-md, 1rem);
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+}
+.review-item-passeio {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-xs); /* Espaço se quebrar linha */
+}
+.review-item-passeio a { /* Reutiliza .link-highlight */
+    color: var(--guide-primary);
+}
+.review-item-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm, 0.5rem);
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    opacity: 0.8;
+}
+.review-item-meta .stars { /* Reutiliza .stars de style.css */
+    font-size: 1rem; /* Ajuste de tamanho se necessário */
+    /* A variável CSS --rating deve ser setada no HTML/JS */
+}
+.review-item-meta .review-date {
+    white-space: nowrap;
+}
+
+.review-item-content h4 {
+    font-size: 1.15rem;
+    color: var(--dark-gray);
+    font-weight: 600;
+    margin-bottom: var(--space-xs, 0.25rem);
+}
+.review-item-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--dark-gray);
+    opacity: 0.9;
+    margin-bottom: 0;
+    white-space: pre-wrap; /* Para preservar quebras de linha do comentário */
+}
+
+.review-item-actions {
+    margin-top: var(--space-md, 1rem);
+    padding-top: var(--space-md, 1rem);
+    border-top: 1px dashed var(--admin-gray, #e0e0e0);
+    display: flex;
+    gap: var(--space-sm, 0.5rem);
+}
+.review-item-actions .btn-sm i { margin-right: var(--space-xs); }
+
+.review-response-area {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius-sm);
+}
+.review-response-area textarea {
+    margin-bottom: var(--space-sm);
+    min-height: 80px;
+}
+.review-response-area .btn { margin-right: var(--space-xs); }
+
+.guide-response-display {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background-color: #e8f5e9; /* Fundo verde claro para resposta do guia */
+    border-left: 3px solid var(--admin-success);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+}
+.guide-response-display strong {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--dark-green);
+}
+
+
+@media (max-width: 768px) {
+    .review-item-header { flex-direction: column; align-items: flex-start; }
+    .review-item-meta { margin-top: var(--space-xs); }
+    .guide-reviews-kpis .admin-kpi-card { text-align: center; }
+    .guide-reviews-kpis .kpi-content { width: 100%;}
+    .guide-reviews-kpis .kpi-icon { display:none; } /* Opcional: ocultar ícone no KPI em mobile */
+
+    .rating-bars-summary .rating-bar-item { flex-wrap: wrap; }
+    .rating-bars-summary .rating-bar-label { width: 100%; margin-bottom: 3px; }
+    .rating-bars-summary .bar-progress-wrapper { margin-left: 0; }
+}
+
+/* --- Estilos para guia-painel/editar-perfil-guia.html --- */
+
+/* Abas de Navegação para Edição de Perfil do Guia */
+.guide-profile-edit-tabs {
+    display: flex;
+    flex-wrap: wrap; /* Para quebrar em telas menores */
+    gap: var(--space-xs, 0.25rem); /* Pequeno espaço entre botões de aba */
+    margin-bottom: var(--space-lg, 1.5rem);
+    border-bottom: 2px solid var(--admin-gray, #e0e0e0);
+}
+.guide-profile-edit-tabs .tab-btn { /* Reutiliza .tab-btn de perfil.html ou admin/settings.html */
+    padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+    font-size: 0.95rem;
+    border-bottom-width: 3px; /* Para o indicador ativo */
+    margin-bottom: -2px; /* Para a borda do .tab-btn sobrepor a do container */
+}
+.guide-profile-edit-tabs .tab-btn.active {
+    border-bottom-color: var(--guide-primary); /* Cor da aba ativa */
+    color: var(--guide-primary);
+}
+
+
+/* Conteúdo das Abas de Edição */
+.guide-profile-edit-content .tab-content {
+    /* .tab-content e .active já devem estar estilizados (display: none/block) */
+    padding: var(--space-lg, 1.5rem);
+    background-color: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.guide-profile-edit-content .tab-content:not(.active) {
+    display: none;
+}
+.guide-profile-edit-content .tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out; /* Animação suave para troca de abas */
+}
+
+.guide-edit-form .settings-form-subtitle {
+    font-size: 1.4rem;
+    color: var(--dark-green);
+    margin-bottom: var(--space-md, 1rem);
+    padding-bottom: var(--space-sm, 0.5rem);
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+}
+.guide-edit-form .form-hint { /* Reutiliza .form-hint */
+    margin-top: 5px;
+    font-size: 0.85rem;
+}
+.guide-edit-form .form-hint i {
+    margin-right: 5px;
+    color: var(--admin-info); /* Cor para ícones de informação */
+}
+.guide-edit-form .alert.alert-warning { /* Estilo de alerta */
+    background-color: rgba(var(--admin-warning-rgb), 0.1);
+    border-left: 4px solid var(--admin-warning);
+    padding: var(--space-sm);
+    color: var(--dark-gray);
+    border-radius: var(--border-radius-sm);
+}
+
+
+/* Upload de Avatar e Banner Específico */
+.guide-avatar-upload {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+.guide-avatar-preview { /* Reutiliza .upload-preview */
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Avatar circular */
+    border: 3px solid var(--admin-gray, #e0e0e0);
+    background-size: cover;
+    background-position: center;
+    background-color: var(--light-gray); /* Fundo se não houver imagem */
+}
+.guide-avatar-upload .btn-sm {
+    font-size: 0.85rem;
+}
+
+.guide-banner-upload .upload-preview { /* Reutiliza .upload-preview */
+    height: 150px; /* Altura para preview do banner */
+    background-color: var(--light-gray);
+    border: 2px dashed var(--admin-gray);
+}
+
+.view-doc-link { /* Para links de visualização de documentos */
+    font-size: 0.9em;
+    text-decoration: underline;
+}
+
+/* Lista de arquivos (para certificados) - reutiliza de creator-form */
+.file-list-preview {
+    margin-top: var(--space-sm);
+    font-size: 0.9rem;
+}
+.file-list-preview .file-item {
+    background-color: var(--light-gray);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: var(--space-xs);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.file-list-preview .file-item .remove-file-btn {
+    background: none; border: none; color: var(--admin-danger, red);
+    cursor: pointer; font-size: 0.9rem; margin-left: var(--space-sm);
+}
+
+
+@media (max-width: 768px) {
+    .guide-profile-edit-tabs {
+        /* Permitir scroll horizontal das abas se não couberem */
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 5px; /* Espaço para scrollbar */
+    }
+    .guide-profile-edit-tabs .tab-btn {
+        flex-shrink: 0; /* Impede que as abas encolham demais */
+    }
+    .guide-edit-form .settings-form-subtitle { font-size: 1.2rem; }
+    .guide-avatar-upload { flex-direction: column; align-items: flex-start; }
+}
+/* --- Estilos para guia-painel/mensagens-guia.html --- */
+
+.guide-messages-main {
+    padding: 0 !important; /* Remover padding do admin-main para layout de largura total */
+    height: calc(100vh - var(--guide-header-height)); /* Altura total menos o header */
+    overflow: hidden; /* Evitar scroll duplo */
+}
+
+.messages-layout-wrapper {
+    display: flex;
+    height: 100%; /* Ocupar toda a altura do main */
+}
+
+/* Coluna da Lista de Conversas */
+.conversations-list-column {
+    width: 320px; /* Largura fixa para a lista de conversas */
+    border-right: 1px solid var(--admin-gray, #e0e0e0);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    height: 100%;
+    flex-shrink: 0; /* Não encolher */
+}
+.conversations-header {
+    padding: var(--space-md, 1rem);
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+}
+.conversations-header input[type="search"] {
+    width: 100%;
+    margin-bottom: var(--space-sm, 0.5rem);
+    /* Reutiliza .form-control de style.css */
+}
+.conversation-filters .form-control-sm { /* Reutiliza de minhas-reservas */
+    width: 100%;
+}
+
+.conversations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1; /* Ocupa o espaço restante */
+}
+.conversation-item {
+    display: flex;
+    align-items: center;
+    padding: var(--space-md, 1rem);
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative; /* Para o unread-dot */
+}
+.conversation-item:hover {
+    background-color: var(--light-gray, #f5f5f5);
+}
+.conversation-item.active-conversation {
+    background-color: var(--guide-secondary-light, #fffaf0); /* Cor de fundo ativa, ex: dourado claro */
+    border-left: 4px solid var(--guide-secondary);
+}
+.conversation-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: var(--space-md, 1rem);
+    flex-shrink: 0;
+}
+.conversation-avatar.platform-avatar { /* Para logo da plataforma */
+    padding: 5px; /* Se o logo for pequeno */
+    background-color: var(--light-gray);
+}
+.conversation-summary {
+    flex-grow: 1;
+    overflow: hidden; /* Para o preview não quebrar o layout */
+}
+.conversation-header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3px;
+}
+.conversation-name {
+    font-weight: 600;
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+}
+.conversation-time {
+    font-size: 0.75rem;
+    color: var(--dark-gray);
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: var(--space-sm);
+}
+.conversation-preview {
+    font-size: 0.85rem;
+    color: var(--dark-gray);
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0;
+}
+.conversation-preview strong { font-weight: 600; } /* Para destacar remetente na preview */
+
+.unread-dot {
+    position: absolute;
+    top: 50%;
+    right: var(--space-sm, 0.5rem);
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background-color: var(--guide-primary); /* Cor de notificação */
+    border-radius: 50%;
+    display: none; /* Mostrar com JS se não lida */
+}
+.conversation-item.unread .unread-dot {
+    display: block;
+}
+.conversation-item.unread .conversation-name,
+.conversation-item.unread .conversation-preview {
+    font-weight: bold; /* Destaca texto de mensagens não lidas */
+}
+
+
+/* Área de Visualização da Mensagem */
+.message-view-column {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--guide-bg-light); /* Fundo um pouco diferente */
+    height: 100%;
+}
+.message-view-header {
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm, 0.5rem) var(--space-lg, 1.5rem);
+    height: var(--guide-header-height); /* Mesma altura do header principal */
+    border-bottom: 1px solid var(--admin-gray, #e0e0e0);
+    background-color: var(--white);
+    flex-shrink: 0;
+}
+.current-chat-avatar {
+    width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    margin-right: var(--space-md, 1rem);
+}
+.current-chat-info h3 {
+    margin: 0 0 2px 0; font-size: 1.1rem; color: var(--dark-gray); font-weight: 600;
+}
+.current-chat-status {
+    font-size: 0.8rem; color: var(--admin-success); /* Verde para online */
+}
+.current-chat-status.offline { color: var(--dark-gray); opacity: 0.6; }
+
+.message-view-actions {
+    margin-left: auto;
+    display: flex;
+    gap: var(--space-sm, 0.5rem);
+}
+.message-view-actions .btn-icon { /* Reutiliza .btn-icon */
+    font-size: 1.1rem;
+    padding: 8px;
+}
+
+
+.message-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: var(--space-lg, 1.5rem);
+    display: flex;
+    flex-direction: column; /* Mensagens empilham */
+}
+.message-bubble {
+    max-width: 70%;
+    padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+    border-radius: var(--border-radius-lg, 12px);
+    margin-bottom: var(--space-md, 1rem);
+    line-height: 1.5;
+    position: relative;
+}
+.message-bubble p { margin-bottom: 3px; font-size: 0.95rem;}
+.message-bubble .message-time {
+    font-size: 0.7rem;
+    color: var(--dark-gray);
+    opacity: 0.6;
+    display: block;
+    text-align: right;
+    margin-top: 3px;
+}
+
+.message-bubble.sent {
+    background-color: var(--guide-primary); /* Cor para mensagens enviadas pelo guia */
+    color: var(--white);
+    align-self: flex-end;
+    border-bottom-right-radius: var(--border-radius-sm); /* Efeito "balão" */
+}
+.message-bubble.sent .message-time { color: rgba(255,255,255,0.7); }
+
+.message-bubble.received {
+    background-color: var(--white);
+    color: var(--dark-gray);
+    align-self: flex-start;
+    border: 1px solid var(--admin-gray, #e0e0e0);
+    border-bottom-left-radius: var(--border-radius-sm); /* Efeito "balão" */
+}
+
+#emptyMessageViewState h4 { font-size: 1.2rem; color: var(--dark-gray); opacity: 0.8;}
+
+.message-reply-area {
+    display: flex;
+    padding: var(--space-md, 1rem);
+    border-top: 1px solid var(--admin-gray, #e0e0e0);
+    background-color: var(--white);
+    flex-shrink: 0;
+}
+.message-reply-area textarea {
+    flex-grow: 1;
+    border: 1px solid var(--admin-gray, #e0e0e0);
+    border-radius: var(--border-radius-md, 8px);
+    padding: var(--space-sm, 0.5rem);
+    resize: none; /* Impedir redimensionamento manual */
+    min-height: 40px; /* Altura mínima */
+    max-height: 120px; /* Altura máxima antes de scroll */
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-right: var(--space-sm, 0.5rem);
+}
+.message-reply-area .btn {
+    height: 40px; /* Alinhar com altura mínima da textarea */
+    align-self: flex-end; /* Alinha na base da textarea se ela crescer */
+}
+.message-reply-area .btn i { margin-right: 0; font-size: 1.1rem; }
+
+
+/* Responsividade para a página de mensagens */
+@media (max-width: 768px) {
+    .conversations-list-column {
+        width: 100%; /* Ocupa toda a tela em mobile */
+        border-right: none;
+        /* No mobile, pode-se mostrar APENAS a lista de conversas inicialmente.
+           Ao clicar em uma conversa, a .message-view-column sobrepõe ou substitui.
+           Isso requer mais JS para gerenciar a visibilidade das colunas.
+           Por simplicidade, vamos manter as duas, mas a lista de conversas pode ser mais estreita.
+        */
+         width: 100%;
+         position: absolute;
+         left: -100%; /* Escondido por padrão */
+         z-index: 10; /* Acima da view de mensagem */
+         transition: left 0.3s ease;
+    }
+    .conversations-list-column.mobile-active {
+        left: 0; /* Mostra a lista */
+    }
+    
+    .message-view-header {
+        /* Adicionar um botão de "voltar" para a lista de conversas no mobile */
+        /* Ex: <button class="btn-icon back-to-conversations"><i class="fas fa-arrow-left"></i></button> */
+        padding: var(--space-sm) var(--space-md);
+    }
+    .current-chat-avatar { width: 30px; height: 30px; margin-right: var(--space-sm); }
+    .current-chat-info h3 { font-size: 1rem; }
+    .message-bubble { max-width: 85%; }
+
+    /* Se for manter as duas colunas lado a lado em mobile, mas mais estreitas: */
+    /* .conversations-list-column { width: 40%; flex-shrink: 0; } */
+    /* .message-view-column { flex-grow: 1; } */
+}

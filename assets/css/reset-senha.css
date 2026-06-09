@@ -1,0 +1,474 @@
+/* =====================================================================
+   RESET SENHA — Solicitar + Redefinir
+   Passeios da Mantiqueira
+   Design: centered card, dark green bg, Poppins, Emil easing
+   ===================================================================== */
+
+:root {
+  --rp-green-900: #1a3a24;
+  --rp-green-800: #1B5E20;
+  --rp-green-600: #2E7D32;
+  --rp-green-100: #e8f5e9;
+  --rp-green-50:  #f0faf3;
+  --rp-gold:      #C49A6C;
+  --rp-gold-lite: #f7efe6;
+  --rp-red:       #d32f2f;
+  --rp-red-bg:    #ffebee;
+  --rp-text:      #1c2b20;
+  --rp-text-2:    #4b5945;
+  --rp-text-3:    #7a8c75;
+  --rp-border:    #d6e8d6;
+  --rp-ease:      cubic-bezier(0.23, 1, 0.32, 1);
+  --rp-ease-in:   cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ── Page ──────────────────────────────────────────────────── */
+.rp-page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--rp-green-900);
+}
+
+/* Background decoration */
+.rp-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 110%, rgba(46,125,50,.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% -10%, rgba(196,154,108,.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Subtle mountain silhouette at bottom */
+.rp-page::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 180px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.03)' d='M0 180 L0 110 L120 70 L240 100 L380 40 L520 90 L640 20 L760 75 L880 30 L1000 80 L1120 45 L1260 90 L1440 60 L1440 180Z'/%3E%3C/svg%3E") no-repeat bottom / cover;
+  pointer-events: none;
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.rp-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,.07),
+    0 20px 60px rgba(0,0,0,.22),
+    0 0 0 1px rgba(255,255,255,.06);
+  overflow: hidden;
+
+  /* Entrance animation */
+  animation: rpCardIn 0.55s var(--rp-ease) both;
+}
+
+@keyframes rpCardIn {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* ── Card header strip ─────────────────────────────────────── */
+.rp-card-top {
+  background: linear-gradient(135deg, var(--rp-green-900) 0%, var(--rp-green-800) 100%);
+  padding: 2rem 2rem 1.75rem;
+  text-align: center;
+  position: relative;
+}
+
+.rp-logo {
+  display: inline-block;
+  margin-bottom: .75rem;
+}
+.rp-logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.rp-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(255,255,255,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto .875rem;
+  transition: transform .4s var(--rp-ease);
+}
+.rp-icon-wrap svg {
+  width: 30px;
+  height: 30px;
+  color: var(--rp-gold);
+}
+
+.rp-card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 .375rem;
+  line-height: 1.3;
+}
+.rp-card-sub {
+  font-size: .8125rem;
+  color: rgba(255,255,255,.65);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ── Card body ─────────────────────────────────────────────── */
+.rp-card-body {
+  padding: 2rem;
+}
+
+/* ── State panels ──────────────────────────────────────────── */
+.rp-state {
+  display: none;
+}
+.rp-state.active {
+  display: block;
+  animation: rpFadeIn .3s var(--rp-ease) both;
+}
+
+@keyframes rpFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Status message (inline alert) ────────────────────────── */
+.rp-status {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: .8125rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  animation: rpFadeIn .25s var(--rp-ease) both;
+}
+.rp-status.visible { display: flex; align-items: flex-start; gap: 10px; }
+.rp-status svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+.rp-status.error   { background: var(--rp-red-bg);  color: var(--rp-red);   border: 1px solid #ffcdd2; }
+.rp-status.success { background: var(--rp-green-100); color: var(--rp-green-800); border: 1px solid #c8e6c9; }
+.rp-status.info    { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+
+/* ── Form field ────────────────────────────────────────────── */
+.rp-field {
+  margin-bottom: 1.25rem;
+}
+.rp-label {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--rp-text);
+  margin-bottom: .375rem;
+}
+.rp-input-wrap {
+  position: relative;
+}
+.rp-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 14px;
+  border: 1.5px solid var(--rp-border);
+  border-radius: 10px;
+  font-size: .9375rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--rp-text);
+  background: #fafcfa;
+  outline: none;
+  transition: border-color .2s var(--rp-ease), box-shadow .2s var(--rp-ease), background .2s;
+  box-sizing: border-box;
+}
+.rp-input:focus {
+  border-color: var(--rp-green-600);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(46,125,50,.13);
+}
+.rp-input.error {
+  border-color: var(--rp-red);
+  box-shadow: 0 0 0 3px rgba(211,47,47,.1);
+}
+.rp-input.valid {
+  border-color: var(--rp-green-600);
+}
+
+/* Left icon inside input */
+.rp-input-wrap .rp-input { padding-left: 42px; }
+.rp-input-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rp-text-3);
+  pointer-events: none;
+  transition: color .2s;
+}
+.rp-input-icon svg { width: 16px; height: 16px; display: block; }
+.rp-input:focus ~ .rp-input-icon,
+.rp-input-wrap:focus-within .rp-input-icon { color: var(--rp-green-600); }
+
+/* Password toggle */
+.rp-pw-toggle {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--rp-text-3);
+  transition: color .2s;
+  padding: 0;
+}
+.rp-pw-toggle:hover { color: var(--rp-green-600); }
+.rp-pw-toggle svg { width: 18px; height: 18px; }
+
+/* Field error */
+.rp-err {
+  display: none;
+  font-size: .75rem;
+  color: var(--rp-red);
+  margin-top: .3rem;
+  animation: rpFadeIn .2s var(--rp-ease) both;
+}
+.rp-err.visible { display: block; }
+
+/* Field hint */
+.rp-hint {
+  font-size: .75rem;
+  color: var(--rp-text-3);
+  margin-top: .3rem;
+  line-height: 1.5;
+}
+
+/* ── Password strength ─────────────────────────────────────── */
+.rp-strength {
+  margin-top: .5rem;
+}
+.rp-strength-bar {
+  height: 4px;
+  background: #e5e7e0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: .3rem;
+}
+.rp-strength-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  transition: width .35s var(--rp-ease), background .35s var(--rp-ease);
+}
+.rp-strength-fill.weak      { width: 25%;  background: var(--rp-red); }
+.rp-strength-fill.medium    { width: 50%;  background: #f59e0b; }
+.rp-strength-fill.strong    { width: 75%;  background: var(--rp-green-600); }
+.rp-strength-fill.very-strong { width: 100%; background: #1B5E20; }
+.rp-strength-label {
+  font-size: .7rem;
+  color: var(--rp-text-3);
+  font-weight: 500;
+}
+
+/* ── Submit button ─────────────────────────────────────────── */
+.rp-btn {
+  width: 100%;
+  height: 50px;
+  background: var(--rp-green-800);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: .9375rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .2s var(--rp-ease), transform .15s var(--rp-ease), box-shadow .2s;
+  touch-action: manipulation;
+  margin-top: .5rem;
+}
+.rp-btn:hover:not(:disabled) {
+  background: var(--rp-green-600);
+  box-shadow: 0 4px 18px rgba(27,94,32,.4);
+  transform: translateY(-1px);
+}
+.rp-btn:active:not(:disabled) {
+  transform: scale(.97) translateY(0);
+  box-shadow: none;
+}
+.rp-btn:disabled { opacity: .65; cursor: not-allowed; }
+.rp-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Spinner */
+.rp-spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: rpSpin .65s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+.rp-btn.loading .rp-spinner { display: block; }
+.rp-btn.loading .rp-btn-icon { display: none; }
+.rp-btn.loading .rp-btn-text { opacity: .7; }
+
+@keyframes rpSpin { to { transform: rotate(360deg); } }
+
+/* ── Footer links ──────────────────────────────────────────── */
+.rp-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--rp-text-3);
+  line-height: 1.6;
+}
+.rp-footer a {
+  color: var(--rp-green-800);
+  font-weight: 600;
+  text-decoration: none;
+}
+.rp-footer a:hover { text-decoration: underline; }
+
+/* ── Success state ─────────────────────────────────────────── */
+.rp-success-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--rp-green-100);
+  border: 2px solid #c8e6c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  animation: rpSuccessIn .5s var(--rp-ease) both;
+}
+.rp-success-icon svg { width: 34px; height: 34px; color: var(--rp-green-800); }
+
+@keyframes rpSuccessIn {
+  from { transform: scale(.7); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+
+.rp-success-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--rp-text);
+  text-align: center;
+  margin: 0 0 .5rem;
+}
+.rp-success-msg {
+  font-size: .8125rem;
+  color: var(--rp-text-2);
+  text-align: center;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+}
+
+/* Dev token box (shown in development) */
+.rp-dev-box {
+  background: #fffde7;
+  border: 1.5px dashed #f9a825;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 1.25rem;
+  font-size: .75rem;
+  color: #5d4037;
+}
+.rp-dev-box strong { display: block; margin-bottom: 4px; color: #e65100; }
+.rp-dev-box a {
+  word-break: break-all;
+  color: var(--rp-green-800);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ── Skeleton (loading) state ──────────────────────────────── */
+.rp-skel {
+  animation: rpShimmer 1.4s linear infinite;
+  background: linear-gradient(90deg, #e8ede8 25%, #f0f5f0 50%, #e8ede8 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+}
+.rp-skel-line {
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.rp-skel-input {
+  height: 48px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.rp-skel-btn {
+  height: 50px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.rp-skel.w-70 { width: 70%; }
+.rp-skel.w-50 { width: 50%; }
+
+@keyframes rpShimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Expired / invalid state ───────────────────────────────── */
+.rp-expired-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--rp-red-bg);
+  border: 2px solid #ffcdd2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+.rp-expired-icon svg { width: 34px; height: 34px; color: var(--rp-red); }
+
+/* ── Btn outline ─────────────────────────────────────────────  */
+.rp-btn-outline {
+  background: transparent;
+  color: var(--rp-green-800);
+  border: 1.5px solid var(--rp-border);
+}
+.rp-btn-outline:hover:not(:disabled) {
+  background: var(--rp-green-100);
+  border-color: var(--rp-green-600);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .rp-page { padding: 1.25rem .75rem; align-items: flex-start; padding-top: 2.5rem; }
+  .rp-card { border-radius: 20px; }
+  .rp-card-top { padding: 1.5rem 1.5rem 1.25rem; }
+  .rp-card-body { padding: 1.5rem; }
+  .rp-card-title { font-size: 1.25rem; }
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .rp-card,
+  .rp-state.active,
+  .rp-success-icon,
+  .rp-spinner,
+  .rp-strength-fill,
+  .rp-btn { animation: none !important; transition: none !important; }
+}

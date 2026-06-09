@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Avaliações Recebidas - Painel do Guia - Passeios da Serra</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/animation.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel-v2.css">
+</head>
+<body class="guide-panel-body">
+    <!-- Overlay da sidebar -->
+    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
+
+    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
+        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="guide-sidebar-profile-block">
+            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
+            <span class="guide-sidebar-name">Guia</span>
+            <span class="guide-sidebar-badge">Guia Verificado</span>
+        </div>
+        <ul class="guide-sidebar-nav">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
+            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
+            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
+            <li><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
+            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
+            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
+            <li class="active"><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
+            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
+            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
+        </ul>
+        <div class="guide-sidebar-footer">
+            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
+            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </div>
+    </nav>
+
+    <header class="guide-panel-header">
+        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="guide-header-title">
+            Minhas Avaliações Recebidas
+        </div>
+        <div class="guide-header-actions">
+            <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens"><i class="fas fa-comments"></i><span class="notification-badge">2</span></a>
+            </div>
+    </header>
+
+    <main class="admin-main guide-main-content" id="guideMainContent">
+        <div class="container-fluid">
+            <div class="admin-page-header">
+                <h1>Avaliações dos Meus Passeios</h1>
+                <p class="text-muted">Veja o que os clientes estão dizendo sobre suas experiências e responda aos feedbacks.</p>
+            </div>
+
+            <div class="admin-kpi-grid guide-kpi-grid short-kpi-grid guide-reviews-kpis">
+                 <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Avaliação Média Geral</h3>
+                        <div class="kpi-value" id="kpiAvgRating">4.8 <i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Total de Avaliações</h3>
+                        <div class="kpi-value" id="kpiTotalReviews">87</div>
+                    </div>
+                </div>
+                <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Avaliações 5 <i class="fas fa-star"></i></h3>
+                        <div class="kpi-value" id="kpi5StarReviews">70</div>
+                    </div>
+                </div>
+                 <div class="admin-kpi-card">
+                    <div class="kpi-content">
+                        <h3>Não Respondidas</h3>
+                        <div class="kpi-value" id="kpiUnansweredReviews">5</div>
+                         <p class="kpi-subtext text-warning">Responda para melhorar o engajamento!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="guide-panel-card reviews-distribution-card">
+                <h4>Distribuição das Avaliações</h4>
+                <div class="rating-bars-summary" id="guideRatingBarsSummary">
+                    </div>
+            </div>
+
+
+            <div class="admin-actions-bar guide-actions-bar">
+                <div class="filter-group">
+                    <label for="filterGuideReviewPasseio">Filtrar por Passeio:</label>
+                    <select id="filterGuideReviewPasseio" class="form-control">
+                        <option value="all">Todos os Meus Passeios</option>
+                        </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterGuideReviewRating">Filtrar por Nota:</label>
+                    <select id="filterGuideReviewRating" class="form-control">
+                        <option value="all">Todas as Notas</option>
+                        <option value="5">5 Estrelas</option>
+                        <option value="4">4 Estrelas</option>
+                        <option value="3">3 Estrelas</option>
+                        <option value="2">2 Estrelas</option>
+                        <option value="1">1 Estrela</option>
+                        <option value="unanswered">Não Respondidas</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterGuideReviewDate">Período:</label>
+                    <input type="text" id="filterGuideReviewDate" class="form-control" placeholder="Selecione o período">
+                </div>
+            </div>
+
+            <div class="guide-reviews-list-container" id="guideReviewsListContainer">
+                <div class="guide-review-item card-style animate-on-scroll" data-animation="fadeInUp">
+                    <div class="review-item-header">
+                        <div class="review-item-passeio">
+                            Passeio: <a href="../passeio?id=1" class="link-highlight">Trilha da Pedra do Baú</a>
+                        </div>
+                        <div class="review-item-meta">
+                            <div class="stars" data-rating="5" style="--rating: 5;"></div>
+                            <span class="review-date">por Cliente Anônimo em 28/05/2025</span>
+                        </div>
+                    </div>
+                    <div class="review-item-content">
+                        <h4>Experiência Fantástica!</h4>
+                        <p>"O Yohan é um guia excepcional, conhece tudo da região e tornou a trilha muito segura e divertida. As vistas são de tirar o fôlego. Recomendo 100%!"</p>
+                    </div>
+                    <div class="review-item-actions">
+                        <button class="btn btn-sm btn-primary btn-respond-review" data-review-id="revG1"><i class="fas fa-reply"></i> Responder</button>
+                        </div>
+                    <div class="review-response-area" id="response-area-revG1" style="display: none;">
+                        <textarea class="form-control" rows="3" placeholder="Sua resposta..."></textarea>
+                        <button class="btn btn-sm btn-success btn-submit-response" data-review-id="revG1">Enviar Resposta</button>
+                        <button class="btn btn-sm btn-secondary btn-cancel-response" data-review-id="revG1">Cancelar</button>
+                    </div>
+                    <div class="guide-response-display" id="guide-response-revG1">
+                        </div>
+                </div>
+                </div>
+            <div id="emptyGuideReviewsState" class="empty-state" style="display:none; padding: var(--space-xl); border: 1px solid var(--admin-gray); border-radius:var(--border-radius-md);">
+                 <div class="empty-state-icon"><i class="fas fa-comment-slash" style="font-size: 3rem;"></i></div>
+                 <h2 class="empty-state-title">Nenhuma avaliação recebida ainda</h2>
+                 <p class="empty-state-text">Continue oferecendo ótimas experiências! Suas avaliações aparecerão aqui.</p>
+            </div>
+            <div class="table-pagination guide-reviews-pagination" style="display:none;">
+                </div>
+
+        </div> </main>
+
+    <!-- Modal de Resposta à Avaliação -->
+    <div class="modal-overlay" id="modalResponderAvaliacao" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:2000; display:none; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; width:min(560px, 95vw); padding:1.75rem; box-shadow:0 8px 32px rgba(0,0,0,.18); position:relative;">
+            <button id="btnFecharModalResposta" style="position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.4rem; cursor:pointer; color:#888; line-height:1;" aria-label="Fechar">&times;</button>
+            <h3 style="margin:0 0 .5rem; font-size:1.1rem; color:#1a2332;"><i class="fas fa-reply" style="color:#388e3c; margin-right:.5rem;"></i> Responder Avaliação</h3>
+            <div id="modalReviewPreview" style="background:#f8f9fa; border-radius:8px; padding:.9rem 1rem; margin:.75rem 0; border-left:3px solid #ddd; font-size:.88rem; color:#555;"></div>
+            <label style="font-size:.85rem; font-weight:600; color:#444; display:block; margin-bottom:.4rem;">Sua Resposta Pública</label>
+            <textarea id="modalRespostaTextarea" rows="4" style="width:100%; border:1.5px solid #ddd; border-radius:8px; padding:.75rem; font-size:.9rem; resize:vertical; outline:none; transition:border-color .2s;" placeholder="Escreva uma resposta gentil e profissional..."></textarea>
+            <small style="color:#888; font-size:.78rem;">Sua resposta será exibida publicamente abaixo da avaliação.</small>
+            <div style="display:flex; gap:.75rem; justify-content:flex-end; margin-top:1rem;">
+                <button id="btnCancelarResposta" class="btn btn-outline">Cancelar</button>
+                <button id="btnEnviarResposta" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar Resposta</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="../assets/js/core/auth.js"></script>
+    <script src="../assets/js/core/passeios.js"></script>
+    <script src="js/guia-painel.js"></script>
+    <script src="js/guia-minhas-avaliacoes.js"></script> </body>
+</html>
