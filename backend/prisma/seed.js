@@ -200,9 +200,9 @@ async function main() {
   // --- 6. Datas Disponíveis ---
   // Adiciona datas para o Passeio da Pedra do Baú
   const datasPedraBau = [
-    { data: '2025-11-15', hora: '13:00', vagas: 8 },
-    { data: '2025-11-22', hora: '13:00', vagas: 8 },
-    { data: '2025-11-29', hora: '13:00', vagas: 10 },
+    { data: '2026-07-19', hora: '13:00', vagas: 8 },
+    { data: '2026-08-08', hora: '13:00', vagas: 8 },
+    { data: '2026-08-22', hora: '13:00', vagas: 10 },
   ];
   for (const d of datasPedraBau) {
     await prisma.dataDisponivel.upsert({
