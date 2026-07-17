@@ -1,74 +1,248 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Favoritos - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Favoritos – Passeios da Mantiqueira</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Base styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Page styles -->
+  <link rel="stylesheet" href="assets/css/favoritos-v2.css?v=1">
 </head>
 <body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
-<main id="main-content">
-        <section class="favorites-section">
-            <div class="container">
-                <div class="section-header animate-on-scroll" data-animation="fadeInUp">
-                    <h1>Meus Passeios Favoritos</h1>
-                    <p>Os passeios que você salvou para revisitar e planejar suas próximas aventuras.</p>
-                </div>
 
-                <div class="results-grid" id="favorites-grid">
-                    </div>
+  <!-- Sidebar toggle (sidebar.js requires id="menuToggle") -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-                <div class="empty-state" id="empty-favorites-state" style="display: none;">
-                    <div class="empty-state-icon">
-                        <i class="far fa-heart"></i>
-                    </div>
-                    <h2 class="empty-state-title">Sua lista de favoritos está vazia</h2>
-                    <p class="empty-state-text">Explore nossos passeios e clique no ícone de coração para salvar os que você mais gostar!</p>
-                    <a href="pesquisa.html" class="btn btn-primary btn-lg">Explorar Passeios</a>
-                </div>
+  <main id="main-content">
 
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section about">
-                    <h3>Sobre Nós</h3>
-                    <p>Passeios da Serra é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
-                </div>
-                <div class="footer-section links">
-                    <h3>Links Úteis</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="pesquisa.html">Passeios</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section contact">
-                    <h3>Contato</h3>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Av. Dr. Januário Miraglia, 1000</li>
-                        <li><i class="fas fa-phone"></i> (12) 99671-1961</li>
-                        <li><i class="fas fa-envelope"></i> contato@passeiosdaserra.com</li>
-                    </ul>
-                </div>
-            </div>
-             <div class="footer-bottom">
-                <p>&copy; 2025 Passeios da Serra. Todos os direitos reservados.</p>
-            </div>
+    <!-- ─── Hero ─────────────────────────────────────────────── -->
+    <section class="fv-hero" aria-labelledby="fvHeroTitle">
+      <div class="fv-hero__blur fv-hero__blur--1" aria-hidden="true"></div>
+      <div class="fv-hero__blur fv-hero__blur--2" aria-hidden="true"></div>
+      <div class="fv-hero__blur fv-hero__blur--3" aria-hidden="true"></div>
+      <div class="fv-hero__content">
+        <p class="fv-hero__label">Sua coleção</p>
+        <h1 class="fv-hero__title" id="fvHeroTitle">Meus Favoritos</h1>
+        <p class="fv-hero__sub">Passeios que você salvou para viver em breve</p>
+        <div class="fv-hero__pill" aria-live="polite" aria-atomic="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" opacity=".7"/>
+          </svg>
+          <span id="fvCount">–</span>&thinsp;passeios salvos
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/core/passeios.js"></script> <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/pages/favoritos.js"></script> </body>
+    <!-- ─── Controls ─────────────────────────────────────────── -->
+    <div class="fv-controls" id="fvControls" style="display:none">
+      <!-- Category filter pills (injected by JS) -->
+      <div class="fv-controls__cats" id="fvCats" role="group" aria-label="Filtrar por categoria"></div>
+
+      <!-- Sort dropdown -->
+      <div class="fv-controls__sort">
+        <label class="fv-sr-only" for="fvSort">Ordenar por</label>
+        <div class="fv-select-wrap">
+          <select id="fvSort" class="fv-select" aria-label="Ordenar favoritos">
+            <option value="recent">Mais recentes</option>
+            <option value="oldest">Mais antigos</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+            <option value="rating">Melhor avaliados</option>
+          </select>
+          <svg class="fv-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Skeleton ─────────────────────────────────────────── -->
+    <div id="fvSkeleton" class="fv-grid" aria-hidden="true" role="presentation">
+      <!-- 8 skeleton cards -->
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+      <div class="fv-card-skeleton">
+        <div class="fv-sk fv-sk--img"></div>
+        <div class="fv-sk-body">
+          <div class="fv-sk fv-sk--line-sm"></div>
+          <div class="fv-sk fv-sk--title"></div>
+          <div class="fv-sk fv-sk--title2"></div>
+          <div class="fv-sk fv-sk--meta"></div>
+          <div class="fv-sk--footer"><div class="fv-sk fv-sk--price"></div><div class="fv-sk fv-sk--btn"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Cards Grid ───────────────────────────────────────── -->
+    <div id="fvGrid" class="fv-grid" role="list" aria-label="Passeios favoritos" style="display:none"></div>
+
+    <!-- ─── Empty State ──────────────────────────────────────── -->
+    <div id="fvEmpty" class="fv-empty" hidden>
+      <div class="fv-empty__icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h2 class="fv-empty__title">Nenhum favorito ainda</h2>
+      <p class="fv-empty__sub">Explore nossos passeios e salve os que quiser viver em breve!</p>
+      <a href="pesquisa.html" class="fv-btn fv-btn--primary fv-btn--lg fv-empty__cta">
+        Explorar passeios
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- ─── Pagination ────────────────────────────────────────── -->
+    <nav id="fvPagination" class="fv-pagination" hidden aria-label="Paginação de favoritos"></nav>
+
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Explorar">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Início</a></li>
+            <li><a href="/pesquisa.html">Passeios</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/sobre.html">Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Contato">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="/contato.html">contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961">(12) 99671-1961</a></li>
+            <li><a href="/ajuda.html">Central de Ajuda</a></li>
+            <li><a href="/politica-privacidade.html">Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span class="footer-year"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="fv-back-top" id="fvBackTop" aria-label="Voltar ao topo" type="button">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Toast region -->
+  <div id="fvToastRegion" class="fv-toast-region" aria-label="Notificações"></div>
+
+  <!-- Scripts -->
+  <script>
+    document.querySelector('.footer-year') &&
+    (document.querySelector('.footer-year').textContent = new Date().getFullYear());
+  </script>
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/favoritos-v2.js?v=1"></script>
+  <script src="assets/js/core/notificacoes.js?v=1"></script>
+
+</body>
 </html>

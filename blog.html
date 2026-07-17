@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
 
   <!-- ── SEO Primary ──────────────────────────────────────────── -->
   <title>Blog - Trilhas, Aventuras e Dicas da Serra da Mantiqueira | Passeios da Mantiqueira</title>
@@ -58,6 +59,7 @@
   <link rel="stylesheet" href="assets/css/animation.css">
   <link rel="stylesheet" href="assets/css/blog.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
 <body>
 
@@ -369,8 +371,8 @@
 
   <!-- ── Scripts ──────────────────────────────────────────────── -->
   <script src="assets/js/core/main.js"></script>
-  <script src="assets/js/core/auth.js"></script>
-  <script src="assets/js/core/sidebar.js"></script>
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
   <script src="assets/js/pages/blog.js"></script>
   <script>
     document.getElementById('footerYear').textContent = new Date().getFullYear();
@@ -383,5 +385,6 @@
     }
   </script>
 
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
 </body>
 </html>

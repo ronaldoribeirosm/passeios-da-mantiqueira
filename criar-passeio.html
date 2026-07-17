@@ -1,481 +1,528 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Novo Passeio - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="assets/css/criar-passeio-features.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Criar Passeio — Passeios da Mantiqueira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animation.css">
+  <link rel="stylesheet" href="assets/css/criar-passeio-v3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
-<body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
+<body class="cp-body">
 
-<main id="main-content" class="create-passeio-section">
-    <div class="container">
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-        <div class="create-header">
-            <h1 id="pageTitle">Criar Novo Passeio</h1>
-            <p id="pageSubtitle">Compartilhe sua experiência única com outros viajantes.</p>
+  <!-- Toast container -->
+  <div id="cpToastWrap" class="cp-toast-wrap" aria-live="polite" aria-atomic="false"></div>
+
+  <main id="main-content">
+
+    <!-- ══ HERO ═══════════════════════════════════════════════════ -->
+    <section class="cp-hero" aria-label="Cabeçalho">
+      <div class="cp-hero__bg" aria-hidden="true">
+        <div class="cp-hero__blur cp-hero__blur--1"></div>
+        <div class="cp-hero__blur cp-hero__blur--2"></div>
+        <div class="cp-hero__blur cp-hero__blur--3"></div>
+      </div>
+      <div class="cp-hero__inner">
+        <p class="cp-hero__eyebrow">
+          <i class="fas fa-mountain" aria-hidden="true"></i>
+          <span id="heroEyebrow">Painel do Guia</span>
+        </p>
+        <h1 class="cp-hero__title" id="pageTitle">Criar Novo Passeio</h1>
+        <p class="cp-hero__sub" id="pageSubtitle">Compartilhe sua experiência única com viajantes da Serra.</p>
+      </div>
+    </section>
+
+    <!-- ══ NOTICE ══════════════════════════════════════════════════ -->
+    <div class="cp-container">
+      <div class="cp-notice" role="note" id="approvalNotice">
+        <div class="cp-notice__icon"><i class="fas fa-circle-info" aria-hidden="true"></i></div>
+        <div class="cp-notice__body">
+          <strong>Revisão pela equipe</strong>
+          <span>Após publicado, seu passeio passará por análise de até 48h antes de aparecer nas buscas. Você será notificado por e-mail.</span>
         </div>
+      </div>
 
-        <!-- Review notice -->
-        <div class="creation-notice" role="note">
-            <i class="fas fa-circle-info"></i>
-            <span>Após a publicação, seu passeio passará por uma análise da nossa equipe antes de aparecer nas buscas. Isso costuma levar até 48 horas. Você receberá uma notificação por e-mail quando for aprovado.</span>
-        </div>
+      <!-- ══ LAYOUT: form + preview ══════════════════════════════ -->
+      <div class="cp-layout">
 
-        <form class="create-form" id="createPasseioForm" novalidate>
-            <div id="formStatusMessageGlobal" class="form-status-message-profile" style="display:none; margin-bottom: var(--space-lg);"></div>
+        <!-- FORM COLUMN -->
+        <div class="cp-form-col">
 
-            <!-- Step progress -->
-            <div class="form-steps" role="list" aria-label="Etapas do formulário">
-                <div class="step-indicator active" data-step="1" role="listitem" aria-current="step">
-                    <span aria-hidden="true">1</span>
-                    <span>Básico</span>
+          <!-- Step progress -->
+          <nav class="cp-steps" aria-label="Etapas do formulário">
+            <div class="cp-steps__track" aria-hidden="true"></div>
+            <button type="button" class="cp-step active" data-step="1" aria-current="step">
+              <span class="cp-step__num">1</span>
+              <span class="cp-step__label">Básico</span>
+            </button>
+            <button type="button" class="cp-step" data-step="2">
+              <span class="cp-step__num">2</span>
+              <span class="cp-step__label">Detalhes</span>
+            </button>
+            <button type="button" class="cp-step" data-step="3">
+              <span class="cp-step__num">3</span>
+              <span class="cp-step__label">Mídia</span>
+            </button>
+            <button type="button" class="cp-step" data-step="4">
+              <span class="cp-step__num">4</span>
+              <span class="cp-step__label">Logística</span>
+            </button>
+            <button type="button" class="cp-step" data-step="5">
+              <span class="cp-step__num">5</span>
+              <span class="cp-step__label">Revisar</span>
+            </button>
+          </nav>
+
+          <form id="cpForm" novalidate>
+            <div id="cpGlobalMsg" class="cp-msg" hidden></div>
+
+            <!-- ── STEP 1: Básico ─────────────────────────────── -->
+            <div class="cp-panel active" data-step="1" role="group" aria-labelledby="s1title">
+              <div class="cp-panel__head">
+                <div class="cp-panel__icon"><i class="fas fa-pen-to-square" aria-hidden="true"></i></div>
+                <div>
+                  <h2 class="cp-panel__title" id="s1title">Informações Básicas</h2>
+                  <p class="cp-panel__sub">Título chamativo e categoria definem a primeira impressão.</p>
                 </div>
-                <div class="step-indicator" data-step="2" role="listitem">
-                    <span aria-hidden="true">2</span>
-                    <span>Detalhes</span>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fTitle">Título do Passeio <span class="cp-req" aria-hidden="true">*</span></label>
+                <input class="cp-input" type="text" id="fTitle" name="title"
+                  placeholder="Ex: Trilha da Pedra do Baú com Pôr do Sol"
+                  required autocomplete="off" maxlength="100"
+                  aria-describedby="fTitleHint fTitleErr">
+                <p class="cp-hint" id="fTitleHint">Mínimo 10 caracteres — seja específico e atrativo.</p>
+                <p class="cp-err" id="fTitleErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fCategory">Categoria <span class="cp-req" aria-hidden="true">*</span></label>
+                <div class="cp-select-wrap">
+                  <select class="cp-select" id="fCategory" name="category" required aria-describedby="fCategoryErr">
+                    <option value="">Selecione uma categoria</option>
+                  </select>
+                  <i class="fas fa-chevron-down cp-select-arrow" aria-hidden="true"></i>
                 </div>
-                <div class="step-indicator" data-step="3" role="listitem">
-                    <span aria-hidden="true">3</span>
-                    <span>Mídia</span>
+                <p class="cp-err" id="fCategoryErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fShortDesc">Descrição Curta <span class="cp-req" aria-hidden="true">*</span></label>
+                <textarea class="cp-textarea" id="fShortDesc" name="shortDesc" rows="3"
+                  placeholder="Um resumo atrativo que aparecerá nas listagens de busca."
+                  required maxlength="200"
+                  aria-describedby="fShortDescCount fShortDescErr"></textarea>
+                <div class="cp-charcount">
+                  <span id="fShortDescCount">0</span>/200
                 </div>
-                <div class="step-indicator" data-step="4" role="listitem">
-                    <span aria-hidden="true">4</span>
-                    <span>Logística</span>
-                </div>
-                <div class="step-indicator" data-step="5" role="listitem">
-                    <span aria-hidden="true">5</span>
-                    <span>Revisar</span>
-                </div>
+                <p class="cp-err" id="fShortDescErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fTagsInput">Tags / Palavras-chave</label>
+                <input class="cp-input" type="text" id="fTagsInput"
+                  placeholder="Ex: trilha, cachoeira, família — pressione Enter ou vírgula"
+                  aria-describedby="fTagsHint">
+                <div class="cp-tags" id="fTagsContainer" aria-live="polite" aria-label="Tags adicionadas"></div>
+                <p class="cp-hint" id="fTagsHint">Máximo 10 tags.</p>
+              </div>
+
+              <div class="cp-actions">
+                <span></span>
+                <button type="button" class="cp-btn cp-btn--primary" data-next>
+                  Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
 
-            <!-- ── Step 1: Básico ─────────────────────────────── -->
-            <div class="form-step active" data-step="1" role="group" aria-labelledby="step1-title">
-                <h2 id="step1-title"><i class="fas fa-pen-to-square"></i> Informações Básicas</h2>
-
-                <div class="form-group">
-                    <label for="passeio-title">Título do Passeio <span aria-hidden="true">*</span></label>
-                    <input type="text" id="passeio-title" name="title"
-                           placeholder="Ex: Trilha da Pedra do Baú com Pôr do Sol"
-                           required autocomplete="off"
-                           aria-describedby="titleError titleHint">
-                    <small class="form-hint" id="titleHint">Mínimo 10 caracteres. Seja específico e atrativo.</small>
-                    <small class="field-validation-message" id="titleError" role="alert" aria-live="polite"></small>
+            <!-- ── STEP 2: Detalhes ───────────────────────────── -->
+            <div class="cp-panel" data-step="2" role="group" aria-labelledby="s2title">
+              <div class="cp-panel__head">
+                <div class="cp-panel__icon"><i class="fas fa-list-check" aria-hidden="true"></i></div>
+                <div>
+                  <h2 class="cp-panel__title" id="s2title">Detalhes da Experiência</h2>
+                  <p class="cp-panel__sub">Quanto mais rico o conteúdo, mais reservas você recebe.</p>
                 </div>
+              </div>
 
-                <div class="form-group">
-                    <label for="passeio-category">Categoria <span aria-hidden="true">*</span></label>
-                    <select id="passeio-category" name="category" required aria-describedby="categoryError">
-                        <option value="">Selecione uma categoria</option>
-                        <option value="aventura">Aventura</option>
-                        <option value="cultural">Cultural</option>
-                        <option value="gastronomia">Gastronomia</option>
-                        <option value="natureza">Natureza</option>
-                        <option value="familia">Família</option>
+              <div class="cp-field">
+                <label class="cp-label" for="fLongDesc">Descrição Completa <span class="cp-req" aria-hidden="true">*</span></label>
+                <textarea class="cp-textarea" id="fLongDesc" name="longDesc" rows="8"
+                  placeholder="Descreva o itinerário, os destaques, o que os participantes vão ver e vivenciar..."
+                  required aria-describedby="fLongDescHint fLongDescErr"></textarea>
+                <p class="cp-hint" id="fLongDescHint">Mínimo 50 caracteres.</p>
+                <p class="cp-err" id="fLongDescErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fRequirements">O que Levar / Requisitos</label>
+                <textarea class="cp-textarea" id="fRequirements" name="requirements" rows="3"
+                  placeholder="Ex: Calçado de trilha, água, protetor solar. Idade mínima: 10 anos."></textarea>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label">O que Está Incluído no Preço</label>
+                <div class="cp-checks" role="group" aria-label="Itens inclusos">
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="refeicoes">
+                    <span class="cp-check__box"><i class="fas fa-utensils" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Refeições</span>
+                  </label>
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="bebidas">
+                    <span class="cp-check__box"><i class="fas fa-bottle-water" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Bebidas</span>
+                  </label>
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="transporte">
+                    <span class="cp-check__box"><i class="fas fa-van-shuttle" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Transporte</span>
+                  </label>
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="equipamentos">
+                    <span class="cp-check__box"><i class="fas fa-helmet-safety" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Equipamentos</span>
+                  </label>
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="ingressos">
+                    <span class="cp-check__box"><i class="fas fa-ticket" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Ingressos</span>
+                  </label>
+                  <label class="cp-check">
+                    <input type="checkbox" name="includedItems" value="seguro">
+                    <span class="cp-check__box"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                    <span class="cp-check__label">Seguro Aventura</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="cp-actions">
+                <button type="button" class="cp-btn cp-btn--ghost" data-prev>
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                </button>
+                <button type="button" class="cp-btn cp-btn--primary" data-next>
+                  Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- ── STEP 3: Mídia ──────────────────────────────── -->
+            <div class="cp-panel" data-step="3" role="group" aria-labelledby="s3title">
+              <div class="cp-panel__head">
+                <div class="cp-panel__icon"><i class="fas fa-images" aria-hidden="true"></i></div>
+                <div>
+                  <h2 class="cp-panel__title" id="s3title">Imagens do Passeio</h2>
+                  <p class="cp-panel__sub">Fotos de qualidade aumentam muito a taxa de conversão.</p>
+                </div>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label">Imagem Principal <span class="cp-req" aria-hidden="true">*</span></label>
+                <p class="cp-hint">JPG ou PNG, máx. 5 MB. Recomendado 1200×800 px.</p>
+                <label class="cp-dropzone" id="mainDropzone" for="fMainImage"
+                  role="button" aria-label="Clique para selecionar imagem principal"
+                  tabindex="0">
+                  <div class="cp-dropzone__placeholder" id="mainPlaceholder">
+                    <i class="fas fa-camera-retro" aria-hidden="true"></i>
+                    <span>Clique ou arraste a imagem principal aqui</span>
+                    <span class="cp-dropzone__sub">JPG, PNG — máx. 5 MB</span>
+                  </div>
+                  <img id="mainPreviewImg" class="cp-dropzone__preview" src="" alt="" hidden>
+                </label>
+                <input type="file" id="fMainImage" name="mainImageFile"
+                  class="cp-file-hidden" accept="image/jpeg,image/png,image/webp"
+                  aria-describedby="fMainImageErr">
+                <div class="cp-dropzone-actions" id="mainDropzoneActions" hidden>
+                  <button type="button" class="cp-btn-link cp-btn-link--danger" id="removeMainImage">
+                    <i class="fas fa-trash-can" aria-hidden="true"></i> Remover imagem
+                  </button>
+                  <span id="mainImageName" class="cp-file-name"></span>
+                </div>
+                <p class="cp-err" id="fMainImageErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label">Galeria (até 5 fotos adicionais)</label>
+                <p class="cp-hint">Mostre ângulos diferentes e momentos especiais. Máx. 2 MB cada.</p>
+                <label class="cp-gallery-add" for="fGalleryImages" role="button" tabindex="0"
+                  aria-label="Adicionar imagens à galeria">
+                  <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                  Adicionar imagens
+                </label>
+                <input type="file" id="fGalleryImages" name="galleryImageFiles"
+                  class="cp-file-hidden" accept="image/jpeg,image/png,image/webp" multiple>
+                <div class="cp-gallery" id="galleryContainer" role="list" aria-label="Imagens da galeria">
+                  <div class="cp-gallery__empty" id="galleryEmpty">
+                    <i class="fas fa-images" aria-hidden="true"></i>
+                    <span>Nenhuma foto adicionada</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cp-actions">
+                <button type="button" class="cp-btn cp-btn--ghost" data-prev>
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                </button>
+                <button type="button" class="cp-btn cp-btn--primary" data-next>
+                  Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- ── STEP 4: Logística ──────────────────────────── -->
+            <div class="cp-panel" data-step="4" role="group" aria-labelledby="s4title">
+              <div class="cp-panel__head">
+                <div class="cp-panel__icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></div>
+                <div>
+                  <h2 class="cp-panel__title" id="s4title">Logística e Preço</h2>
+                  <p class="cp-panel__sub">Localização, datas e valores para os viajantes planejarem.</p>
+                </div>
+              </div>
+
+              <div class="cp-row">
+                <div class="cp-field">
+                  <label class="cp-label" for="fLocation">Ponto de Encontro <span class="cp-req" aria-hidden="true">*</span></label>
+                  <input class="cp-input" type="text" id="fLocation" name="locationDetailed"
+                    placeholder="Ex: Entrada do Parque Estadual, Portão Principal"
+                    required aria-describedby="fLocationErr">
+                  <p class="cp-err" id="fLocationErr" role="alert" aria-live="polite"></p>
+                </div>
+                <div class="cp-field">
+                  <label class="cp-label" for="fMapsLink">Link do Google Maps <em>(opcional)</em></label>
+                  <input class="cp-input" type="url" id="fMapsLink" name="mapsLink"
+                    placeholder="https://maps.app.goo.gl/…">
+                </div>
+              </div>
+
+              <div class="cp-field">
+                <label class="cp-label" for="fLocationInstructions">Como chegar ao ponto de encontro</label>
+                <textarea class="cp-textarea" id="fLocationInstructions" name="locationInstructions" rows="2"
+                  placeholder="Ex: Após o portal da cidade, 2 km e vire à direita na placa..."></textarea>
+              </div>
+
+              <div class="cp-row">
+                <div class="cp-field">
+                  <label class="cp-label" for="fDuration">Duração (horas) <span class="cp-req" aria-hidden="true">*</span></label>
+                  <input class="cp-input" type="number" id="fDuration" name="duration"
+                    min="0.5" step="0.5" placeholder="Ex: 2.5 = 2h30min"
+                    required aria-describedby="fDurationErr">
+                  <p class="cp-err" id="fDurationErr" role="alert" aria-live="polite"></p>
+                </div>
+                <div class="cp-field">
+                  <label class="cp-label" for="fDifficulty">Nível de Dificuldade <span class="cp-req" aria-hidden="true">*</span></label>
+                  <div class="cp-select-wrap">
+                    <select class="cp-select" id="fDifficulty" name="difficulty" required aria-describedby="fDifficultyErr">
+                      <option value="">Selecione</option>
+                      <option value="facil">Fácil — para todos os públicos</option>
+                      <option value="moderado">Moderado — requer algum preparo</option>
+                      <option value="dificil">Difícil — exige bom preparo físico</option>
                     </select>
-                    <small class="field-validation-message" id="categoryError" role="alert" aria-live="polite"></small>
+                    <i class="fas fa-chevron-down cp-select-arrow" aria-hidden="true"></i>
+                  </div>
+                  <p class="cp-err" id="fDifficultyErr" role="alert" aria-live="polite"></p>
                 </div>
+              </div>
 
-                <div class="form-group">
-                    <label for="passeio-short-desc">Descrição Curta <span aria-hidden="true">*</span></label>
-                    <textarea id="passeio-short-desc" name="shortDesc" rows="3"
-                              placeholder="Um resumo atrativo que aparecerá nas listagens de busca."
-                              required maxlength="200"
-                              aria-describedby="shortDescError shortDescCharCount"></textarea>
-                    <div class="char-count" id="shortDescCharCount" aria-live="polite">0/200</div>
-                    <small class="field-validation-message" id="shortDescError" role="alert" aria-live="polite"></small>
+              <div class="cp-row">
+                <div class="cp-field">
+                  <label class="cp-label" for="fPrice">Preço por Pessoa (R$) <span class="cp-req" aria-hidden="true">*</span></label>
+                  <div class="cp-input-prefix">
+                    <span class="cp-prefix">R$</span>
+                    <input class="cp-input cp-input--prefixed" type="number" id="fPrice" name="price"
+                      min="0" step="0.01" placeholder="75,00"
+                      required aria-describedby="fPriceErr">
+                  </div>
+                  <p class="cp-err" id="fPriceErr" role="alert" aria-live="polite"></p>
                 </div>
+                <div class="cp-field">
+                  <label class="cp-label" for="fMaxPart">Máx. Participantes por Saída <span class="cp-req" aria-hidden="true">*</span></label>
+                  <input class="cp-input" type="number" id="fMaxPart" name="maxParticipants"
+                    min="1" placeholder="Ex: 10"
+                    required aria-describedby="fMaxPartErr">
+                  <p class="cp-err" id="fMaxPartErr" role="alert" aria-live="polite"></p>
+                </div>
+              </div>
 
-                <div class="form-group">
-                    <label for="passeio-tags-input">Tags / Palavras-chave</label>
-                    <input type="text" id="passeio-tags-input"
-                           placeholder="Ex: trilha, vista panorâmica, pôr do sol"
-                           aria-describedby="tagsHint">
-                    <div class="tags-container" id="passeio-tags-container" aria-live="polite"></div>
-                    <small class="form-hint" id="tagsHint">Pressione <kbd>Enter</kbd> ou vírgula para adicionar. Máximo 10 tags.</small>
+              <div class="cp-field">
+                <label class="cp-label">Datas de Disponibilidade <span class="cp-req" aria-hidden="true">*</span></label>
+                <p class="cp-hint">Adicione as datas e horários em que o passeio estará disponível para reserva.</p>
+                <div class="cp-date-add" role="group" aria-label="Adicionar data">
+                  <input class="cp-input cp-input--date" type="date" id="fNewDate" aria-label="Data">
+                  <input class="cp-input cp-input--time" type="time" id="fNewTime" aria-label="Horário" value="08:00">
+                  <button type="button" class="cp-btn cp-btn--outline cp-btn--sm" id="btnAddDate">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Adicionar
+                  </button>
                 </div>
+                <div class="cp-dates" id="datesContainer" aria-live="polite" aria-label="Datas adicionadas"></div>
+                <p class="cp-err" id="fDatesErr" role="alert" aria-live="polite"></p>
+              </div>
 
-                <div class="form-actions">
-                    <span></span>
-                    <button type="button" class="btn btn-primary" data-next-step>
-                        Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </button>
+              <div class="cp-field">
+                <label class="cp-label" for="fCancelPolicy">Política de Cancelamento <span class="cp-req" aria-hidden="true">*</span></label>
+                <div class="cp-select-wrap">
+                  <select class="cp-select" id="fCancelPolicy" name="cancelationPolicy" required aria-describedby="fCancelPolicyErr">
+                    <option value="">Selecione uma política</option>
+                    <option value="flexivel">Flexível — reembolso total até 24h antes</option>
+                    <option value="moderada">Moderada — reembolso total até 72h antes</option>
+                    <option value="rigorosa">Rigorosa — reembolso 50% até 7 dias antes</option>
+                    <option value="nao_reembolsavel">Não Reembolsável</option>
+                  </select>
+                  <i class="fas fa-chevron-down cp-select-arrow" aria-hidden="true"></i>
                 </div>
+                <p class="cp-err" id="fCancelPolicyErr" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="cp-actions">
+                <button type="button" class="cp-btn cp-btn--ghost" data-prev>
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                </button>
+                <button type="button" class="cp-btn cp-btn--primary" data-next>
+                  Revisar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
 
-            <!-- ── Step 2: Detalhes ───────────────────────────── -->
-            <div class="form-step" data-step="2" role="group" aria-labelledby="step2-title">
-                <h2 id="step2-title"><i class="fas fa-list-check"></i> Detalhes do Passeio</h2>
-
-                <div class="form-group">
-                    <label for="passeio-long-desc">Descrição Detalhada <span aria-hidden="true">*</span></label>
-                    <textarea id="passeio-long-desc" name="longDesc" rows="6"
-                              placeholder="Descreva o itinerário, o que os participantes verão e farão, diferenciais da experiência..."
-                              required aria-describedby="longDescError longDescHint"></textarea>
-                    <small class="form-hint" id="longDescHint">Mínimo 50 caracteres. Quanto mais detalhado, mais reservas você receberá.</small>
-                    <small class="field-validation-message" id="longDescError" role="alert" aria-live="polite"></small>
+            <!-- ── STEP 5: Revisar ────────────────────────────── -->
+            <div class="cp-panel" data-step="5" role="group" aria-labelledby="s5title">
+              <div class="cp-panel__head">
+                <div class="cp-panel__icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
+                <div>
+                  <h2 class="cp-panel__title" id="s5title">Revisar e Publicar</h2>
+                  <p class="cp-panel__sub">Confirme os detalhes antes de enviar para revisão.</p>
                 </div>
+              </div>
 
-                <div class="form-group">
-                    <label for="passeio-requirements">O que Levar / Requisitos / Preparação</label>
-                    <textarea id="passeio-requirements" name="requirements" rows="3"
-                              placeholder="Ex: Levar água, lanche, protetor solar. Usar calçado confortável. Idade mínima: 10 anos."></textarea>
-                </div>
+              <!-- Summary table -->
+              <div class="cp-summary" id="cpSummary">
+                <!-- populated by JS -->
+              </div>
 
-                <div class="form-group">
-                    <label>Itens Inclusos no Preço</label>
-                    <div class="included-items" role="group" aria-label="Itens inclusos no preço">
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="refeicoes">
-                            <span><i class="fas fa-utensils" aria-hidden="true"></i> Refeições</span>
-                        </label>
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="bebidas">
-                            <span><i class="fas fa-bottle-water" aria-hidden="true"></i> Bebidas</span>
-                        </label>
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="transporte">
-                            <span><i class="fas fa-van-shuttle" aria-hidden="true"></i> Transporte</span>
-                        </label>
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="equipamentos">
-                            <span><i class="fas fa-helmet-safety" aria-hidden="true"></i> Equipamentos</span>
-                        </label>
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="ingressos">
-                            <span><i class="fas fa-ticket" aria-hidden="true"></i> Ingressos</span>
-                        </label>
-                        <label class="item-option">
-                            <input type="checkbox" name="includedItems" value="seguro">
-                            <span><i class="fas fa-shield-halved" aria-hidden="true"></i> Seguro Aventura</span>
-                        </label>
-                    </div>
-                </div>
+              <div class="cp-field" style="margin-top:1.5rem;">
+                <label class="cp-check cp-check--terms">
+                  <input type="checkbox" id="fConfirm" name="confirmAccuracy" required
+                    aria-describedby="fConfirmErr">
+                  <span class="cp-check__box cp-check__box--lg"><i class="fas fa-check" aria-hidden="true"></i></span>
+                  <span class="cp-check__label">Confirmo que todas as informações estão corretas e concordo com os
+                    <a href="termos-de-uso.html#termos-criadores" target="_blank" rel="noopener noreferrer">Termos para Criadores</a>.
+                  </span>
+                </label>
+                <p class="cp-err" id="fConfirmErr" role="alert" aria-live="polite"></p>
+              </div>
 
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" data-prev-step>
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
-                    </button>
-                    <button type="button" class="btn btn-primary" data-next-step>
-                        Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </button>
+              <div class="cp-actions cp-actions--publish">
+                <button type="button" class="cp-btn cp-btn--ghost" data-prev>
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                </button>
+                <div class="cp-actions__right">
+                  <button type="button" class="cp-btn cp-btn--outline" id="btnDraft">
+                    <i class="fas fa-floppy-disk" aria-hidden="true"></i> Salvar Rascunho
+                  </button>
+                  <button type="submit" class="cp-btn cp-btn--primary cp-btn--lg" id="btnPublish">
+                    <i class="fas fa-rocket" aria-hidden="true"></i>
+                    <span id="btnPublishLabel">Publicar Passeio</span>
+                  </button>
                 </div>
+              </div>
             </div>
 
-            <!-- ── Step 3: Mídia ──────────────────────────────── -->
-            <div class="form-step" data-step="3" role="group" aria-labelledby="step3-title">
-                <h2 id="step3-title"><i class="fas fa-images"></i> Imagens do Passeio</h2>
+          </form>
+        </div><!-- /.cp-form-col -->
 
-                <div class="form-group">
-                    <label>Imagem Principal <span aria-hidden="true">*</span></label>
-                    <p class="form-hint">A melhor foto para representar seu passeio (JPG, PNG — máx. 5 MB, recomendado 1200 × 800 px).</p>
-                    <div class="image-upload">
-                        <label for="main-image" class="upload-preview" id="main-image-preview" role="button" aria-label="Clique para enviar a imagem principal">
-                            <span class="placeholder-text">
-                                <i class="fas fa-camera" aria-hidden="true"></i>
-                                Clique para enviar a imagem principal
-                            </span>
-                        </label>
-                        <input type="file" id="main-image" name="mainImageFile"
-                               class="file-input-hidden" accept="image/jpeg,image/png"
-                               aria-describedby="mainImageError mainImageInfo">
-                        <small id="mainImageInfo"></small>
-                        <small class="field-validation-message" id="mainImageError" role="alert" aria-live="polite"></small>
-                    </div>
+        <!-- PREVIEW COLUMN -->
+        <aside class="cp-preview-col" aria-label="Pré-visualização do card">
+          <div class="cp-preview-sticky">
+            <p class="cp-preview-label">
+              <i class="fas fa-eye" aria-hidden="true"></i> Pré-visualização
+            </p>
+            <div class="cp-card-preview">
+              <div class="cp-card-preview__img" id="pvImg">
+                <div class="cp-card-preview__img-placeholder" id="pvImgPlaceholder">
+                  <i class="fas fa-mountain" aria-hidden="true"></i>
                 </div>
-
-                <div class="form-group">
-                    <label>Galeria de Imagens</label>
-                    <p class="form-hint">Adicione até 5 fotos adicionais mostrando diferentes ângulos e momentos (máx. 2 MB por imagem).</p>
-                    <div class="gallery-upload">
-                        <label for="gallery-images" class="btn btn-outline">
-                            <i class="fas fa-plus-circle" aria-hidden="true"></i> Adicionar Imagens
-                        </label>
-                        <input type="file" id="gallery-images" name="galleryImageFiles"
-                               class="file-input-hidden" accept="image/jpeg,image/png" multiple>
-                        <div class="gallery-preview" id="gallery-preview-container" role="list" aria-label="Imagens da galeria">
-                            <div class="empty-gallery" id="emptyGalleryPlaceholder" aria-hidden="true">
-                                <i class="fas fa-images"></i>
-                                <span>Nenhuma imagem adicionada</span>
-                            </div>
-                        </div>
-                    </div>
+              </div>
+              <div class="cp-card-preview__body">
+                <span class="cp-card-preview__badge" id="pvBadge">Categoria</span>
+                <h3 class="cp-card-preview__title" id="pvTitle">Título do Seu Passeio</h3>
+                <p class="cp-card-preview__desc" id="pvDesc">Sua descrição curta aparecerá aqui após você preencher o campo.</p>
+                <div class="cp-card-preview__meta">
+                  <span class="cp-card-preview__duration" id="pvDuration">
+                    <i class="fas fa-clock" aria-hidden="true"></i> —
+                  </span>
+                  <span class="cp-card-preview__diff" id="pvDiff">
+                    <i class="fas fa-gauge" aria-hidden="true"></i> —
+                  </span>
                 </div>
-
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" data-prev-step>
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
-                    </button>
-                    <button type="button" class="btn btn-primary" data-next-step>
-                        Próximo <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </button>
+                <div class="cp-card-preview__footer">
+                  <span class="cp-card-preview__price" id="pvPrice">R$ —</span>
+                  <span class="cp-card-preview__cta">Ver detalhes</span>
                 </div>
+              </div>
             </div>
+            <p class="cp-preview-note">A aparência final pode variar após a aprovação.</p>
+          </div>
+        </aside>
 
-            <!-- ── Step 4: Logística ──────────────────────────── -->
-            <div class="form-step" data-step="4" role="group" aria-labelledby="step4-title">
-                <h2 id="step4-title"><i class="fas fa-map-location-dot"></i> Logística e Preço</h2>
+      </div><!-- /.cp-layout -->
+    </div><!-- /.cp-container -->
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="passeio-location-detailed">Ponto de Encontro <span aria-hidden="true">*</span></label>
-                        <input type="text" id="passeio-location-detailed" name="locationDetailed"
-                               placeholder="Ex: Entrada do Parque Estadual, Portão Principal"
-                               required aria-describedby="locationDetailedError">
-                        <small class="field-validation-message" id="locationDetailedError" role="alert" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="passeio-maps-link">Link do Google Maps (opcional)</label>
-                        <input type="url" id="passeio-maps-link" name="mapsLink"
-                               placeholder="https://maps.app.goo.gl/xxxx"
-                               autocomplete="off">
-                    </div>
-                </div>
+  </main>
 
-                <div class="form-group">
-                    <label for="passeio-location-instructions">Como chegar ao ponto de encontro</label>
-                    <textarea id="passeio-location-instructions" name="locationInstructions" rows="2"
-                              placeholder="Ex: Após o portal da cidade, siga por 2 km e vire à direita na placa..."></textarea>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="passeio-duration">Duração Estimada (horas) <span aria-hidden="true">*</span></label>
-                        <input type="number" id="passeio-duration" name="duration"
-                               min="0.5" step="0.5" placeholder="Ex: 2.5 para 2h30min"
-                               required aria-describedby="durationError">
-                        <small class="field-validation-message" id="durationError" role="alert" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="passeio-difficulty">Nível de Dificuldade <span aria-hidden="true">*</span></label>
-                        <select id="passeio-difficulty" name="difficulty" required aria-describedby="difficultyError">
-                            <option value="">Selecione</option>
-                            <option value="facil">Fácil — para todos os públicos</option>
-                            <option value="moderado">Moderado — requer algum preparo</option>
-                            <option value="dificil">Difícil — exige bom preparo físico</option>
-                        </select>
-                        <small class="field-validation-message" id="difficultyError" role="alert" aria-live="polite"></small>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="passeio-price">Preço por Pessoa (R$) <span aria-hidden="true">*</span></label>
-                        <input type="number" id="passeio-price" name="price"
-                               min="0" step="0.01" placeholder="Ex: 75,50"
-                               required aria-describedby="priceError">
-                        <small class="field-validation-message" id="priceError" role="alert" aria-live="polite"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="passeio-max-participants">Máx. Participantes por Saída <span aria-hidden="true">*</span></label>
-                        <input type="number" id="passeio-max-participants" name="maxParticipants"
-                               min="1" placeholder="Ex: 10"
-                               required aria-describedby="maxParticipantsError">
-                        <small class="field-validation-message" id="maxParticipantsError" role="alert" aria-live="polite"></small>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Datas de Disponibilidade <span aria-hidden="true">*</span></label>
-                    <p class="form-hint">Adicione as datas e horários em que o passeio estará disponível para reserva.</p>
-                    <div class="add-date" role="group" aria-label="Adicionar data e hora">
-                        <input type="date" id="new-date-input" aria-label="Data">
-                        <input type="time" id="new-time-input" aria-label="Horário">
-                        <button type="button" class="btn btn-secondary btn-sm" id="add-date-time-btn">
-                            <i class="fas fa-plus" aria-hidden="true"></i> Adicionar
-                        </button>
-                    </div>
-                    <div class="dates-container" id="dates-availability-container" aria-live="polite" aria-label="Datas adicionadas"></div>
-                    <small class="field-validation-message" id="datesAvailabilityError" role="alert" aria-live="polite"></small>
-                </div>
-
-                <div class="form-group">
-                    <label for="passeio-cancelation">Política de Cancelamento <span aria-hidden="true">*</span></label>
-                    <select id="passeio-cancelation" name="cancelationPolicy" required aria-describedby="cancelationPolicyError">
-                        <option value="">Selecione uma política</option>
-                        <option value="flexivel">Flexível — reembolso total até 24h antes</option>
-                        <option value="moderada">Moderada — reembolso total até 72h antes</option>
-                        <option value="rigorosa">Rigorosa — reembolso de 50% até 7 dias antes</option>
-                        <option value="nao_reembolsavel">Não Reembolsável</option>
-                    </select>
-                    <small class="field-validation-message" id="cancelationPolicyError" role="alert" aria-live="polite"></small>
-                </div>
-
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" data-prev-step>
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
-                    </button>
-                    <button type="button" class="btn btn-primary" data-next-step>
-                        Revisar <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ── Step 5: Revisar ────────────────────────────── -->
-            <div class="form-step" data-step="5" role="group" aria-labelledby="step5-title">
-                <h2 id="step5-title"><i class="fas fa-rocket"></i> Revisar e Publicar</h2>
-                <p class="form-hint" style="margin-bottom:1.25rem;">Confira tudo antes de publicar. Você poderá editar o passeio após a aprovação.</p>
-
-                <div id="stepSummaryContent">
-                    <h3>Resumo do Passeio</h3>
-
-                    <div id="summaryTitle" class="summary-row">
-                        <strong>Título</strong><span></span>
-                    </div>
-                    <div id="summaryCategory" class="summary-row">
-                        <strong>Categoria</strong><span></span>
-                    </div>
-                    <div id="summaryShortDesc" class="summary-row">
-                        <strong>Descrição curta</strong><span></span>
-                    </div>
-                    <div id="summaryTags" class="summary-row">
-                        <strong>Tags</strong><span></span>
-                    </div>
-                    <div id="summaryLongDesc" class="summary-row">
-                        <strong>Descrição longa</strong><span></span>
-                    </div>
-                    <div id="summaryRequirements" class="summary-row">
-                        <strong>Requisitos</strong><span></span>
-                    </div>
-                    <div id="summaryIncludedItems" class="summary-row">
-                        <strong>Itens inclusos</strong><span></span>
-                    </div>
-                    <div id="summaryLocationDetailed" class="summary-row">
-                        <strong>Ponto de encontro</strong><span></span>
-                    </div>
-                    <div id="summaryMapsLink" class="summary-row">
-                        <strong>Google Maps</strong><span></span>
-                    </div>
-                    <div id="summaryLocationInstructions" class="summary-row">
-                        <strong>Como chegar</strong><span></span>
-                    </div>
-                    <div id="summaryDuration" class="summary-row">
-                        <strong>Duração</strong><span></span>
-                    </div>
-                    <div id="summaryDifficulty" class="summary-row">
-                        <strong>Dificuldade</strong><span></span>
-                    </div>
-                    <div id="summaryPrice" class="summary-row">
-                        <strong>Preço / pessoa</strong><span></span>
-                    </div>
-                    <div id="summaryMaxParticipants" class="summary-row">
-                        <strong>Máx. participantes</strong><span></span>
-                    </div>
-                    <div id="summaryCancelationPolicy" class="summary-row">
-                        <strong>Cancelamento</strong><span></span>
-                    </div>
-                    <div id="summaryDates" class="summary-row">
-                        <strong>Datas</strong><ul></ul>
-                    </div>
-                    <div id="summaryMainImage" class="summary-row summary-images-container">
-                        <strong>Imagem principal</strong>
-                        <img src="" alt="Preview imagem principal" style="display:none;">
-                    </div>
-                    <div id="summaryGalleryImages" class="summary-row summary-images-container">
-                        <strong>Galeria</strong>
-                    </div>
-                </div>
-
-                <div class="form-group" style="margin-top:1.25rem;">
-                    <label class="filter-option">
-                        <input type="checkbox" id="confirm-accuracy" name="confirmAccuracy" required>
-                        <span>Confirmo que todas as informações estão corretas e concordo com os
-                            <a href="termos-de-uso.html#termos-criadores" target="_blank" rel="noopener">Termos para Criadores</a>.
-                        </span>
-                    </label>
-                    <small class="field-validation-message" id="confirmAccuracyError" role="alert" aria-live="polite"></small>
-                </div>
-
-                <div class="form-actions">
-                    <button type="button" class="btn btn-secondary" data-prev-step>
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
-                    </button>
-                    <div style="display:flex; gap:.625rem; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-outline btn-save-draft" id="saveDraftButton">
-                            <i class="fas fa-floppy-disk" aria-hidden="true"></i> Salvar Rascunho
-                        </button>
-                        <button type="submit" class="btn btn-primary btn-lg" id="publishButton">
-                            <i class="fas fa-rocket" aria-hidden="true"></i> Publicar Passeio
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-        </form><!-- /#createPasseioForm -->
-
-        <!-- Live card preview -->
-        <div class="preview-section" style="display:none;">
-            <h2>Pré-visualização do Card</h2>
-            <div class="preview-container">
-                <div class="passeio-card card-zoom">
-                    <div class="card-image" id="preview-card-image"
-                         style="background-image: url('assets/images/placeholder-passeio.svg');">
-                        <span class="card-badge" id="preview-card-badge">Categoria</span>
-                    </div>
-                    <div class="card-content">
-                        <h3 id="preview-card-title">Título do Seu Passeio</h3>
-                        <div class="card-rating">
-                            <div class="stars" data-rating="0"><span>★★★★★</span></div>
-                            <span class="rating-text">Novo</span>
-                        </div>
-                        <p class="card-description" id="preview-card-desc">Sua descrição curta aparecerá aqui.</p>
-                        <div class="card-footer">
-                            <span class="card-price" id="preview-card-price">R$ 0,00</span>
-                            <a href="#" class="btn btn-primary btn-sm">Detalhes</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div><!-- /.container -->
-</main>
-
-<footer class="site-footer">
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
-        <div class="footer-content">
-            <div class="footer-section about">
-                <h3>Sobre Nós</h3>
-                <p>Passeios da Serra é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
-            </div>
-            <div class="footer-section links">
-                <h3>Links Úteis</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="pesquisa.html">Passeios</a></li>
-                    <li><a href="contato.html">Contato</a></li>
-                </ul>
-            </div>
-            <div class="footer-section contact">
-                <h3>Contato</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Av. Dr. Januário Miraglia, 1000</li>
-                    <li><i class="fas fa-phone"></i> (12) 99671-1961</li>
-                    <li><i class="fas fa-envelope"></i> contato@passeiosdaserra.com</li>
-                </ul>
-            </div>
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Passeios da Serra. Todos os direitos reservados.</p>
-        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
     </div>
-</footer>
+  </footer>
 
-<!-- Toast container -->
-<div id="cp-toast-container" aria-live="polite" aria-atomic="false"></div>
-
-<script src="assets/js/core/auth.js"></script>
-<script src="assets/js/core/sidebar.js"></script>
-<script src="assets/js/core/passeios.js"></script>
-<script src="assets/js/core/sidebarMenuHandler.js"></script>
-<script src="assets/js/core/main.js"></script>
-<script src="assets/js/pages/criar-passeio-features.js"></script>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/core/notificacoes.js?v=1"></script>
+  <script src="assets/js/pages/criar-passeio-v3.js?v=1"></script>
 </body>
 </html>

@@ -1,108 +1,147 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minhas Reservas - Painel do Guia - Passeios da Serra</title>
+    <meta name="robots" content="noindex">
+    <title>Minhas Reservas — Painel do Guia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="stylesheet" href="../assets/css/animation.css">
-    <link rel="stylesheet" href="css/guia-painel.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
     <link rel="stylesheet" href="css/guia-painel-v2.css">
-    </head>
+    <link rel="stylesheet" href="css/guide-sidebar.css">
+    <link rel="stylesheet" href="css/minhas-reservas-v2.css">
+</head>
 <body class="guide-panel-body">
-    <!-- Overlay da sidebar -->
-    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
-        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="guide-sidebar-profile-block">
-            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
-            <span class="guide-sidebar-name">Guia</span>
-            <span class="guide-sidebar-badge">Guia Verificado</span>
-        </div>
-        <ul class="guide-sidebar-nav">
-            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
-            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
-            <li class="active"><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
-            <li><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
-            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
-            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
-            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
-            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
-            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
-        </ul>
-        <div class="guide-sidebar-footer">
-            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
-            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
-        </div>
-    </nav>
+<!-- Toast -->
+<div id="mrToastContainer" class="mr-toast-container" aria-live="polite" aria-atomic="false"></div>
 
-    <header class="guide-panel-header">
-        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="guide-header-title">
-            Minhas Reservas
-        </div>
-        <div class="guide-header-actions">
-            <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens"><i class="fas fa-comments"></i><span class="notification-badge">2</span></a>
-            </div>
-    </header>
+<!-- Sidebar overlay -->
+<div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <main class="admin-main guide-main-content" id="guideMainContent">
-        <div class="container-fluid">
-            <div class="admin-page-header">
-                <h1>Gerenciar Minhas Reservas</h1>
-                <p class="text-muted">Acompanhe e gerencie as reservas para seus passeios.</p>
-            </div>
+<!-- Sidebar -->
+<nav class="guide-sidebar" id="guideSidebar" aria-label="Menu do guia" aria-hidden="true">
+    <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+        <i class="fas fa-times"></i>
+    </button>
+    <div class="guide-sidebar-profile-block">
+        <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar" id="gpSidebarAvatar">
+        <span class="guide-sidebar-name" id="gpSidebarName">Guia</span>
+        <span class="guide-sidebar-badge">Guia Verificado</span>
+    </div>
+    <ul class="guide-sidebar-nav">
+        <li><a href="dashboard.html"><span class="gs-icon"><i class="fas fa-tachometer-alt"></i></span><span>Painel Inicial</span></a></li>
+        <li><a href="meus-passeios.html"><span class="gs-icon"><i class="fas fa-map-signs"></i></span><span>Meus Passeios</span></a></li>
+        <li><a href="minhas-reservas.html"><span class="gs-icon"><i class="fas fa-calendar-alt"></i></span><span>Minhas Reservas</span></a></li>
+        <li><a href="check-in.html"><span class="gs-icon"><i class="fas fa-qrcode"></i></span><span>Check-in de Clientes</span></a></li>
+        <li><a href="calendario-guia.html"><span class="gs-icon"><i class="fas fa-calendar-day"></i></span><span>Meu Calendário</span></a></li>
+        <li><a href="meu-financeiro.html"><span class="gs-icon"><i class="fas fa-wallet"></i></span><span>Meu Financeiro</span></a></li>
+        <li><a href="minhas-avaliacoes-guia.html"><span class="gs-icon"><i class="fas fa-star-half-alt"></i></span><span>Minhas Avaliações</span></a></li>
+        <li><a href="mensagens-guia.html"><span class="gs-icon"><i class="fas fa-comments"></i></span><span>Mensagens</span></a></li>
+        <li><a href="editar-perfil-guia.html"><span class="gs-icon"><i class="fas fa-user-edit"></i></span><span>Editar Perfil de Guia</span></a></li>
+    </ul>
+    <div class="guide-sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Ver Site</a>
+        <a href="#" id="guideLogoutButton"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </div>
+</nav>
 
-            <div class="admin-kpi-grid guide-kpi-grid short-kpi-grid">
-                 <div class="admin-kpi-card">
-                    <div class="kpi-content">
-                        <h3>Reservas Hoje</h3>
-                        <div class="kpi-value" id="kpiBookingsToday">0</div>
+<!-- Header -->
+<header class="guide-panel-header">
+    <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="guide-header-title">Minhas Reservas</div>
+    <div class="guide-header-actions">
+        <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens">
+            <i class="fas fa-comments"></i>
+        </a>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="admin-main guide-main-content" id="guideMainContent">
+    <div class="container-fluid">
+        <div class="mr-wrap">
+
+            <!-- Hero -->
+            <div class="mr-hero">
+                <div class="mr-hero-inner">
+                    <div>
+                        <div class="mr-hero-eyebrow">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Painel do Guia
+                        </div>
+                        <h1 class="mr-hero-title">Minhas Reservas</h1>
+                        <p class="mr-hero-sub">Acompanhe e gerencie as reservas para seus passeios.</p>
                     </div>
-                    <div class="kpi-icon" style="background-color: rgba(var(--admin-info-rgb), 0.1); color: var(--admin-info);"><i class="fas fa-calendar-day"></i></div>
-                </div>
-                <div class="admin-kpi-card">
-                    <div class="kpi-content">
-                        <h3>Próximas (7 dias)</h3>
-                        <div class="kpi-value" id="kpiBookingsNext7Days">0</div>
+                    <div>
+                        <button class="mr-btn mr-btn-primary" id="exportGuideBookings">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Exportar CSV
+                        </button>
                     </div>
-                     <div class="kpi-icon" style="background-color: rgba(var(--admin-success-rgb),0.1); color: var(--admin-success);"><i class="fas fa-calendar-alt"></i></div>
-                </div>
-                <div class="admin-kpi-card">
-                    <div class="kpi-content">
-                        <h3>Pendentes de Confirmação</h3>
-                        <div class="kpi-value" id="kpiBookingsPending">0</div>
-                    </div>
-                    <div class="kpi-icon" style="background-color: rgba(var(--admin-warning-rgb),0.1); color: var(--admin-warning);"><i class="fas fa-hourglass-start"></i></div>
-                </div>
-                 <div class="admin-kpi-card">
-                    <div class="kpi-content">
-                        <h3>Total de Participantes (Próx. 7 dias)</h3>
-                        <div class="kpi-value" id="kpiParticipantsNext7Days">0</div>
-                    </div>
-                     <div class="kpi-icon" style="color: var(--guide-primary); background-color: rgba(var(--guide-primary-rgb),0.1);"><i class="fas fa-users"></i></div>
                 </div>
             </div>
 
-
-            <div class="admin-actions-bar guide-actions-bar">
-                <div class="filter-group">
-                    <label for="filterGuideBookingPasseio">Passeio:</label>
-                    <select id="filterGuideBookingPasseio" class="form-control">
-                        <option value="all">Todos os Meus Passeios</option>
-                        </select>
+            <!-- Stats -->
+            <div class="mr-stats">
+                <div class="mr-stat-card">
+                    <div class="mr-stat-icon forest">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mr-stat-value" id="kpiBookingsToday">—</div>
+                        <div class="mr-stat-label">Reservas Hoje</div>
+                    </div>
                 </div>
-                <div class="filter-group">
-                    <label for="filterGuideBookingStatus">Status:</label>
-                    <select id="filterGuideBookingStatus" class="form-control">
+                <div class="mr-stat-card">
+                    <div class="mr-stat-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mr-stat-value" id="kpiBookingsNext7Days">—</div>
+                        <div class="mr-stat-label">Próximas (7 dias)</div>
+                    </div>
+                </div>
+                <div class="mr-stat-card">
+                    <div class="mr-stat-icon warn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mr-stat-value" id="kpiBookingsPending">—</div>
+                        <div class="mr-stat-label">Pendentes Confirmação</div>
+                    </div>
+                </div>
+                <div class="mr-stat-card">
+                    <div class="mr-stat-icon gold">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mr-stat-value" id="kpiParticipantsNext7Days">—</div>
+                        <div class="mr-stat-label">Participantes (7 dias)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="mr-toolbar">
+                <div class="mr-toolbar-row">
+                    <div class="mr-search-wrap">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="search" id="guideBookingSearch" class="mr-search-input" placeholder="Buscar por código, cliente ou passeio..." aria-label="Buscar reservas">
+                    </div>
+                    <select id="filterGuideBookingPasseio" class="mr-select" aria-label="Filtrar por passeio">
+                        <option value="all">Todos os Passeios</option>
+                    </select>
+                    <select id="filterGuideBookingStatus" class="mr-select" aria-label="Filtrar por status">
                         <option value="all">Todos os Status</option>
                         <option value="confirmada">Confirmada</option>
                         <option value="pendente_pagamento">Pendente</option>
@@ -111,69 +150,61 @@
                         <option value="cancelada_pelo_guia">Cancelada (Guia)</option>
                         <option value="nao_compareceu">Não Compareceu</option>
                     </select>
+                    <!-- Date range placeholder — replaced by JS -->
+                    <input type="text" id="filterGuideBookingDateRange" class="mr-search-input" placeholder="Período do passeio" style="max-width:200px;">
+                    <button class="mr-btn mr-btn-ghost mr-btn-sm" id="clearGuideBookingFilters">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        Limpar
+                    </button>
+                    <span class="mr-toolbar-count" id="guideBookingsCount" aria-live="polite">0 reservas</span>
                 </div>
-                <div class="filter-group">
-                    <label for="filterGuideBookingDateRange">Período do Passeio:</label>
-                    <input type="text" id="filterGuideBookingDateRange" class="form-control" placeholder="Selecione o período">
-                </div>
-                <div class="filter-group">
-                    <label for="guideBookingSearch">Buscar:</label>
-                    <input type="text" id="guideBookingSearch" class="form-control" placeholder="Código, cliente ou passeio...">
-                </div>
-                <button class="btn btn-secondary" id="clearGuideBookingFilters"><i class="fas fa-times"></i> Limpar Filtros</button>
-                <button class="btn btn-primary" id="exportGuideBookings"><i class="fas fa-download"></i> Exportar CSV</button>
             </div>
 
-            <div class="admin-table-card guide-table-card">
-                <div class="table-header">
-                    <h3 id="guideBookingsTableTitle">Lista de Reservas</h3>
-                    <div class="table-actions">
-                        <span id="guideBookingsCount">0 reservas encontradas</span>
-                    </div>
-                </div>
-                <div class="table-responsive">
-                    <table class="admin-table guide-my-bookings-table">
-                        <thead>
-                            <tr>
-                                <th>Cód. Reserva</th>
-                                <th>Data do Passeio</th>
-                                <th>Passeio</th>
-                                <th>Cliente</th>
-                                <th>Participantes</th>
-                                <th>Valor Recebido (Est.)</th>
-                                <th>Status</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="guideBookingsTableBody">
-                            </tbody>
-                    </table>
-                </div>
-                 <div id="emptyGuideBookingsStateTable" class="empty-state" style="display:none; padding: var(--space-xl); border-top: 1px solid var(--admin-gray);">
-                     <div class="empty-state-icon"><i class="fas fa-calendar-times" style="font-size: 3rem;"></i></div>
-                     <h2 class="empty-state-title">Nenhuma reserva encontrada</h2>
-                     <p class="empty-state-text">Ajuste os filtros ou aguarde novas reservas para seus passeios.</p>
-                </div>
-                <div class="table-pagination guide-bookings-pagination" style="display:none;">
-                    </div>
-            </div>
-        </div> </main>
+            <!-- Reservation list -->
+            <div class="mr-list" id="guideBookingsTableBody" aria-label="Lista de reservas"></div>
 
-    <div class="modal" id="bookingDetailsModal">
-        <div class="modal-content medium-modal animate-on-scroll" data-animation="fadeInDown">
-            <span class="close-modal-btn">&times;</span>
-            <h2 id="modalBookingTitle">Detalhes da Reserva #<span id="modalBookingCode"></span></h2>
-            <div id="modalBookingDetailsContent">
+            <!-- Empty state -->
+            <div id="emptyGuideBookingsStateTable" style="display:none;">
+                <div class="mr-empty">
+                    <div class="mr-empty-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h2 class="mr-empty-title">Nenhuma reserva encontrada</h2>
+                    <p class="mr-empty-text">Ajuste os filtros ou aguarde novas reservas para seus passeios.</p>
                 </div>
-            <div class="modal-actions">
-                <button class="btn btn-secondary close-modal-btn">Fechar</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="guide-bookings-pagination" style="display:none;" role="navigation" aria-label="Paginação"></div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Booking Details Modal -->
+<div id="bookingDetailsModal" style="display:none;">
+    <div class="mr-modal-backdrop" id="mrModalBackdrop">
+        <div class="mr-modal" role="dialog" aria-modal="true" aria-labelledby="modalBookingTitle">
+            <div class="mr-modal-head">
+                <div>
+                    <h2 class="mr-modal-head-title" id="modalBookingTitle">Detalhes da Reserva</h2>
+                    <p class="mr-modal-head-code">Cód.: <span id="modalBookingCode"></span></p>
+                </div>
+                <button class="mr-modal-close" id="mrModalClose" aria-label="Fechar">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="mr-modal-body" id="modalBookingDetailsContent"></div>
+            <div class="mr-modal-foot">
+                <button class="mr-btn mr-btn-outline mr-btn-sm" id="mrModalCloseBtn">Fechar</button>
             </div>
         </div>
     </div>
+</div>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
-    <script src="../assets/js/core/auth.js"></script>
-    <script src="../assets/js/core/passeios.js"></script>
-    <script src="js/guia-painel.js"></script> <script src="js/guia-minhas-reservas.js"></script> </body>
+<script src="../assets/js/core/auth.js?v=3"></script>
+<script src="js/guia-painel.js?v=4"></script>
+<script src="js/guia-minhas-reservas.js?v=3"></script>
+<script src="/assets/js/core/notificacoes.js?v=1"></script>
+</body>
 </html>

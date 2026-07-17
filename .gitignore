@@ -49,3 +49,8 @@ backend/prisma/migrations/**/migration_lock.toml
 # Arquivos internos de progresso
 progresso.md
 Projeto.md
+
+# Backups locais (nao versionar)
+*.bak
+*.bak_*
+*.bak-*

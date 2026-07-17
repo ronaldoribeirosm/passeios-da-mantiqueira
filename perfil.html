@@ -1,376 +1,547 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Perfil — Passeios da Mantiqueira</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/perfil.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
+  <title>Meu Perfil — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/perfil.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
-<body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
+<body class="pf-page">
 
-    <main class="pf-main" id="main-content">
+  <!-- Hamburger — managed by sidebar.js -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-        <!-- ── HERO ─────────────────────────────────────────────────────────── -->
-        <div class="pf-hero">
-            <div class="pf-hero-bg" aria-hidden="true"></div>
-            <div class="pf-container">
-                <div class="pf-hero-inner">
+  <!-- ── Hero ── -->
+  <section class="pf-hero" aria-label="Perfil do usuário">
+    <div class="pf-hero-bg" aria-hidden="true"></div>
+    <div class="pf-container pf-hero-inner">
 
-                    <div class="pf-avatar-wrap">
-                        <div class="pf-avatar" id="pfAvatarWrap">
-                            <img id="pfAvatarImg" src="assets/images/avatar-placeholder.svg"
-                                 alt="Foto de perfil" width="110" height="110">
-                            <label class="pf-avatar-btn" for="pfAvatarInput" title="Trocar foto">
-                                <i class="fas fa-camera" aria-hidden="true"></i>
-                                <span class="sr-only">Trocar foto de perfil</span>
-                            </label>
-                            <input type="file" id="pfAvatarInput" accept="image/*" style="display:none">
-                        </div>
-                    </div>
-
-                    <div class="pf-hero-info">
-                        <div class="pf-hero-name-row">
-                            <h1 id="pfName" class="pf-hero-name">Carregando...</h1>
-                            <span id="pfTypeBadge" class="pf-type-badge pf-badge-cliente">Cliente</span>
-                        </div>
-                        <p id="pfEmail" class="pf-hero-email">—</p>
-                        <div class="pf-stats-row">
-                            <div class="pf-stat-pill">
-                                <span id="pfStatReservas" class="pf-stat-num">—</span>
-                                <span class="pf-stat-lbl">Reservas</span>
-                            </div>
-                            <div class="pf-stat-sep" aria-hidden="true"></div>
-                            <div class="pf-stat-pill">
-                                <span id="pfStatAvaliacoes" class="pf-stat-num">—</span>
-                                <span class="pf-stat-lbl">Avaliações</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+      <div class="pf-avatar-wrap">
+        <div class="pf-avatar" id="pfAvatarWrap" role="button" tabindex="0"
+             aria-label="Alterar foto de perfil">
+          <img src="assets/images/avatar-placeholder.svg" alt="Foto de perfil"
+               id="pfAvatarImg" width="110" height="110">
+          <span class="pf-avatar-btn" aria-hidden="true">
+            <i class="fas fa-camera"></i>
+          </span>
         </div>
+        <input type="file" id="pfAvatarInput" accept="image/jpeg,image/png,image/webp"
+               class="sr-only" aria-label="Selecionar foto de perfil" tabindex="-1">
+      </div>
 
-        <!-- ── TABS ──────────────────────────────────────────────────────────── -->
-        <div class="pf-tabs-bar" id="pfTabsBar">
-            <div class="pf-container">
-                <nav class="pf-tabs" role="tablist" aria-label="Seções do perfil">
-                    <button class="pf-tab active" data-tab="info"
-                            role="tab" aria-selected="true" aria-controls="pfPanelInfo" id="pfTabInfo">
-                        <i class="fas fa-user-edit" aria-hidden="true"></i>
-                        <span>Informações</span>
-                    </button>
-                    <button class="pf-tab" data-tab="reservas"
-                            role="tab" aria-selected="false" aria-controls="pfPanelReservas" id="pfTabReservas">
-                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                        <span>Minhas Reservas</span>
-                    </button>
-                    <button class="pf-tab" data-tab="proximos"
-                            role="tab" aria-selected="false" aria-controls="pfPanelProximos" id="pfTabProximos">
-                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
-                        <span>Próximos Passeios</span>
-                    </button>
-                </nav>
-            </div>
+      <div class="pf-hero-info">
+        <div class="pf-hero-name-row">
+          <h1 class="pf-hero-name" id="pfName">Carregando...</h1>
+          <span class="pf-type-badge pf-badge-cliente" id="pfTypeBadge">Cliente</span>
         </div>
-
-        <!-- ── CONTENT ───────────────────────────────────────────────────────── -->
-        <div class="pf-content-wrap">
-            <div class="pf-container">
-
-                <!-- TOAST -->
-                <div id="pfToastContainer" class="pf-toast-container" aria-live="polite" aria-atomic="true"></div>
-
-                <!-- Tab: Informações Pessoais -->
-                <section class="pf-panel active" id="pfPanelInfo"
-                         role="tabpanel" aria-labelledby="pfTabInfo">
-                    <form class="pf-form" id="pfForm" novalidate>
-
-                        <div class="pf-card">
-                            <div class="pf-card-header">
-                                <i class="fas fa-id-card" aria-hidden="true"></i>
-                                <h2>Dados Pessoais</h2>
-                            </div>
-                            <div class="pf-card-body">
-                                <div class="pf-field-group pf-field-full">
-                                    <label for="pfInputNome">Nome Completo <span class="pf-required" aria-hidden="true">*</span></label>
-                                    <input type="text" id="pfInputNome" name="nome_completo"
-                                           class="pf-input" autocomplete="name" required>
-                                </div>
-                                <div class="pf-row">
-                                    <div class="pf-field-group">
-                                        <label for="pfInputCpf">CPF</label>
-                                        <input type="text" id="pfInputCpf" name="cpf"
-                                               class="pf-input" placeholder="000.000.000-00"
-                                               autocomplete="off" readonly>
-                                        <span class="pf-hint">Não é exibido publicamente.</span>
-                                    </div>
-                                    <div class="pf-field-group">
-                                        <label for="pfInputNascimento">Data de Nascimento</label>
-                                        <input type="date" id="pfInputNascimento" name="data_nascimento"
-                                               class="pf-input" autocomplete="bday">
-                                    </div>
-                                </div>
-                                <div class="pf-field-group pf-field-full">
-                                    <label for="pfInputBio">Sobre mim</label>
-                                    <textarea id="pfInputBio" name="bio" class="pf-input pf-textarea"
-                                              rows="3" maxlength="500"
-                                              placeholder="Conte um pouco sobre você..."></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pf-card">
-                            <div class="pf-card-header">
-                                <i class="fas fa-address-book" aria-hidden="true"></i>
-                                <h2>Contato</h2>
-                            </div>
-                            <div class="pf-card-body">
-                                <div class="pf-row">
-                                    <div class="pf-field-group">
-                                        <label for="pfInputEmail">E-mail</label>
-                                        <input type="email" id="pfInputEmail" name="email"
-                                               class="pf-input" readonly disabled autocomplete="email">
-                                        <span class="pf-hint">O e-mail não pode ser alterado.</span>
-                                    </div>
-                                    <div class="pf-field-group">
-                                        <label for="pfInputTelefone">Telefone</label>
-                                        <input type="tel" id="pfInputTelefone" name="telefone"
-                                               class="pf-input" placeholder="(11) 91234-5678"
-                                               autocomplete="tel">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pf-card">
-                            <div class="pf-card-header">
-                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                <h2>Endereço</h2>
-                            </div>
-                            <div class="pf-card-body">
-                                <div class="pf-row">
-                                    <div class="pf-field-group pf-cep-group">
-                                        <label for="pfInputCep">CEP</label>
-                                        <div class="pf-input-with-btn">
-                                            <input type="text" id="pfInputCep" name="endereco_cep"
-                                                   class="pf-input" placeholder="00000-000"
-                                                   maxlength="9" autocomplete="postal-code">
-                                            <button type="button" id="pfBtnBuscarCep" class="pf-btn-cep">
-                                                <i class="fas fa-search" aria-hidden="true"></i>
-                                                <span>Buscar</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="pf-field-group pf-field-grow">
-                                        <label for="pfInputLogradouro">Rua / Avenida</label>
-                                        <input type="text" id="pfInputLogradouro" name="endereco_logradouro"
-                                               class="pf-input" autocomplete="address-line1">
-                                    </div>
-                                </div>
-                                <div class="pf-row">
-                                    <div class="pf-field-group pf-field-sm">
-                                        <label for="pfInputNumero">Número</label>
-                                        <input type="text" id="pfInputNumero" name="endereco_numero"
-                                               class="pf-input" autocomplete="address-line2">
-                                    </div>
-                                    <div class="pf-field-group">
-                                        <label for="pfInputComplemento">Complemento</label>
-                                        <input type="text" id="pfInputComplemento" name="endereco_complemento"
-                                               class="pf-input" placeholder="Apto, Bloco…" autocomplete="address-line3">
-                                    </div>
-                                    <div class="pf-field-group">
-                                        <label for="pfInputBairro">Bairro</label>
-                                        <input type="text" id="pfInputBairro" name="endereco_bairro"
-                                               class="pf-input" autocomplete="address-level3">
-                                    </div>
-                                </div>
-                                <div class="pf-row">
-                                    <div class="pf-field-group pf-field-grow">
-                                        <label for="pfInputCidade">Cidade</label>
-                                        <input type="text" id="pfInputCidade" name="endereco_cidade"
-                                               class="pf-input" autocomplete="address-level2">
-                                    </div>
-                                    <div class="pf-field-group pf-field-sm">
-                                        <label for="pfInputEstado">Estado</label>
-                                        <select id="pfInputEstado" name="endereco_estado" class="pf-input">
-                                            <option value="">—</option>
-                                            <option value="AC">AC</option><option value="AL">AL</option>
-                                            <option value="AP">AP</option><option value="AM">AM</option>
-                                            <option value="BA">BA</option><option value="CE">CE</option>
-                                            <option value="DF">DF</option><option value="ES">ES</option>
-                                            <option value="GO">GO</option><option value="MA">MA</option>
-                                            <option value="MT">MT</option><option value="MS">MS</option>
-                                            <option value="MG">MG</option><option value="PA">PA</option>
-                                            <option value="PB">PB</option><option value="PR">PR</option>
-                                            <option value="PE">PE</option><option value="PI">PI</option>
-                                            <option value="RJ">RJ</option><option value="RN">RN</option>
-                                            <option value="RS">RS</option><option value="RO">RO</option>
-                                            <option value="RR">RR</option><option value="SC">SC</option>
-                                            <option value="SP">SP</option><option value="SE">SE</option>
-                                            <option value="TO">TO</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pf-form-actions">
-                            <button type="submit" class="pf-btn-save" id="pfBtnSave">
-                                <i class="fas fa-save" aria-hidden="true"></i>
-                                <span>Salvar Alterações</span>
-                            </button>
-                        </div>
-
-                    </form>
-                </section>
-
-                <!-- Tab: Minhas Reservas -->
-                <section class="pf-panel" id="pfPanelReservas"
-                         role="tabpanel" aria-labelledby="pfTabReservas">
-                    <div id="pfReservasSkeleton" class="pf-skeleton-list">
-                        <div class="pf-skeleton-card"></div>
-                        <div class="pf-skeleton-card"></div>
-                        <div class="pf-skeleton-card"></div>
-                    </div>
-                    <div id="pfReservasList"></div>
-                    <div id="pfReservasEmpty" class="pf-empty-state" hidden>
-                        <div class="pf-empty-icon"><i class="fas fa-calendar-times" aria-hidden="true"></i></div>
-                        <h3>Nenhuma reserva encontrada</h3>
-                        <p>Você ainda não reservou nenhum passeio.</p>
-                        <a href="pesquisa.html" class="pf-btn-explore">
-                            <i class="fas fa-search" aria-hidden="true"></i> Explorar Passeios
-                        </a>
-                    </div>
-                </section>
-
-                <!-- Tab: Próximos Passeios -->
-                <section class="pf-panel" id="pfPanelProximos"
-                         role="tabpanel" aria-labelledby="pfTabProximos">
-                    <div class="pf-section-intro">
-                        <i class="fas fa-info-circle" aria-hidden="true"></i>
-                        Passeios confirmados que ainda vão acontecer. Mostre o código ao guia no dia.
-                    </div>
-                    <div id="pfProximosSkeleton" class="pf-skeleton-list">
-                        <div class="pf-skeleton-card pf-skeleton-sm"></div>
-                        <div class="pf-skeleton-card pf-skeleton-sm"></div>
-                    </div>
-                    <div id="pfProximosList"></div>
-                    <div id="pfProximosEmpty" class="pf-empty-state" hidden>
-                        <div class="pf-empty-icon"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></div>
-                        <h3>Nenhum passeio em breve</h3>
-                        <p>Você não tem passeios confirmados nos próximos dias.</p>
-                        <a href="pesquisa.html" class="pf-btn-explore">
-                            <i class="fas fa-search" aria-hidden="true"></i> Explorar Passeios
-                        </a>
-                    </div>
-                </section>
-
-            </div>
+        <p class="pf-hero-email" id="pfEmail"></p>
+        <div class="pf-stats-row" role="list" aria-label="Estatísticas do perfil">
+          <div class="pf-stat-pill" role="listitem">
+            <span class="pf-stat-num" id="pfStatReservas">—</span>
+            <span class="pf-stat-lbl">Reservas</span>
+          </div>
+          <div class="pf-stat-sep" aria-hidden="true"></div>
+          <div class="pf-stat-pill" role="listitem">
+            <span class="pf-stat-num" id="pfStatAvaliacoes">—</span>
+            <span class="pf-stat-lbl">Avaliações</span>
+          </div>
+          <div class="pf-stat-sep" aria-hidden="true"></div>
+          <div class="pf-stat-pill" role="listitem">
+            <span class="pf-stat-num" id="pfStatFavoritos">—</span>
+            <span class="pf-stat-lbl">Favoritos</span>
+          </div>
         </div>
+      </div>
 
-    </main>
-
-    <!-- ── MODAL CÓDIGO DE CHECK-IN ─────────────────────────────────────────── -->
-    <div id="pfModalCodigo" class="pf-modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="pfModalCodigoTitle">
-        <div class="pf-modal">
-            <div class="pf-modal-header">
-                <h3 id="pfModalCodigoTitle">
-                    <i class="fas fa-qrcode" aria-hidden="true"></i> Código de Check-in
-                </h3>
-                <button class="pf-modal-close" id="pfBtnFecharCodigo" aria-label="Fechar">&times;</button>
-            </div>
-            <div class="pf-modal-body pf-modal-body-codigo">
-                <p class="pf-modal-hint">Mostre este código ao guia no início do passeio</p>
-                <p id="pfCodigoPasseioNome" class="pf-modal-passeio-nome"></p>
-                <div class="pf-codigo-box">
-                    <div id="pfCodigoTexto" class="pf-codigo-num"></div>
-                </div>
-                <p id="pfCodigoData" class="pf-modal-data"></p>
-                <button id="pfBtnCopiarCodigo" class="pf-btn-copiar">
-                    <i class="fas fa-copy" aria-hidden="true"></i> Copiar Código
-                </button>
-            </div>
-        </div>
     </div>
+  </section>
 
-    <!-- ── MODAL REPORTAR PROBLEMA ───────────────────────────────────────────── -->
-    <div id="pfModalOcorrencia" class="pf-modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="pfModalOcorrenciaTitle">
-        <div class="pf-modal pf-modal-md">
-            <div class="pf-modal-header pf-modal-header-warn">
-                <h3 id="pfModalOcorrenciaTitle">
-                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Reportar Problema
-                </h3>
-                <button class="pf-modal-close" id="pfBtnFecharOcorrencia" aria-label="Fechar">&times;</button>
+  <!-- ── Tabs bar ── -->
+  <nav class="pf-tabs-bar" aria-label="Seções do perfil">
+    <div class="pf-container">
+      <div class="pf-tabs" role="tablist">
+        <button class="pf-tab active" role="tab" data-tab="info"
+                aria-selected="true" aria-controls="pfPanelInfo" id="tab-info">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span>Informações</span>
+        </button>
+        <button class="pf-tab" role="tab" data-tab="reservas"
+                aria-selected="false" aria-controls="pfPanelReservas" id="tab-reservas">
+          <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+          <span>Reservas</span>
+        </button>
+        <button class="pf-tab" role="tab" data-tab="proximos"
+                aria-selected="false" aria-controls="pfPanelProximos" id="tab-proximos">
+          <i class="fas fa-calendar-check" aria-hidden="true"></i>
+          <span>Próximos</span>
+        </button>
+        <button class="pf-tab" role="tab" data-tab="favoritos"
+                aria-selected="false" aria-controls="pfPanelFavoritos" id="tab-favoritos">
+          <i class="fas fa-heart" aria-hidden="true"></i>
+          <span>Favoritos</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="pf-main">
+    <div class="pf-content-wrap">
+      <div class="pf-container">
+
+        <!-- ── Panel: Informações ── -->
+        <section class="pf-panel active" id="pfPanelInfo"
+                 role="tabpanel" aria-labelledby="tab-info">
+
+          <form id="pfForm" novalidate>
+
+            <!-- Dados Pessoais -->
+            <div class="pf-card">
+              <div class="pf-card-header">
+                <i class="fas fa-id-card" aria-hidden="true"></i>
+                <h2>Dados Pessoais</h2>
+              </div>
+              <div class="pf-card-body">
+                <div class="pf-row">
+                  <div class="pf-field-group pf-field-full">
+                    <label for="pfInputNome">Nome completo <span class="pf-required" aria-hidden="true">*</span></label>
+                    <input type="text" id="pfInputNome" name="nome_completo"
+                           class="pf-input" autocomplete="name" required
+                           aria-required="true">
+                  </div>
+                </div>
+                <div class="pf-row">
+                  <div class="pf-field-group">
+                    <label for="pfInputCpf">CPF</label>
+                    <input type="text" id="pfInputCpf" name="cpf"
+                           class="pf-input" disabled
+                           aria-label="CPF — não pode ser alterado">
+                    <span class="pf-hint">Não pode ser alterado</span>
+                  </div>
+                  <div class="pf-field-group">
+                    <label for="pfInputNascimento">Data de nascimento</label>
+                    <input type="date" id="pfInputNascimento" name="data_nascimento"
+                           class="pf-input" autocomplete="bday">
+                  </div>
+                </div>
+                <div class="pf-row">
+                  <div class="pf-field-group pf-field-full">
+                    <label for="pfInputBio">Bio</label>
+                    <textarea id="pfInputBio" name="bio"
+                              class="pf-input pf-textarea" rows="3"
+                              placeholder="Conte um pouco sobre você..."></textarea>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="pf-modal-body">
-                <p class="pf-modal-reserva-info">
-                    Reserva: <strong id="pfOcorrenciaCodigo">—</strong>
-                    <span id="pfOcorrenciaPasseio" class="pf-modal-passeio-sub"></span>
-                </p>
-                <div class="pf-field-group">
-                    <label for="pfOcorrenciaTipo">Tipo do problema <span class="pf-required" aria-hidden="true">*</span></label>
-                    <select id="pfOcorrenciaTipo" class="pf-input">
-                        <option value="">Selecione...</option>
-                        <option value="guia_nao_apareceu">Guia não apareceu no local combinado</option>
-                        <option value="passeio_cancelado_sem_aviso">Passeio cancelado sem aviso prévio</option>
-                        <option value="qualidade_abaixo_esperada">Qualidade do passeio abaixo do esperado</option>
-                        <option value="seguranca_comprometida">Segurança comprometida durante o passeio</option>
-                        <option value="outro">Outro problema</option>
+
+            <!-- Contato -->
+            <div class="pf-card">
+              <div class="pf-card-header">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <h2>Contato</h2>
+              </div>
+              <div class="pf-card-body">
+                <div class="pf-row">
+                  <div class="pf-field-group">
+                    <label for="pfInputEmail">E-mail</label>
+                    <input type="email" id="pfInputEmail" name="email"
+                           class="pf-input" disabled autocomplete="email"
+                           aria-label="E-mail — não pode ser alterado">
+                    <span class="pf-hint">Não pode ser alterado</span>
+                  </div>
+                  <div class="pf-field-group">
+                    <label for="pfInputTelefone">Telefone</label>
+                    <input type="tel" id="pfInputTelefone" name="telefone"
+                           class="pf-input" autocomplete="tel"
+                           placeholder="(11) 9 9999-9999" inputmode="tel">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Endereço -->
+            <div class="pf-card">
+              <div class="pf-card-header">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <h2>Endereço</h2>
+              </div>
+              <div class="pf-card-body">
+                <div class="pf-row">
+                  <div class="pf-field-group pf-cep-group">
+                    <label for="pfInputCep">CEP</label>
+                    <div class="pf-input-with-btn">
+                      <input type="text" id="pfInputCep" name="cep"
+                             class="pf-input" maxlength="9" placeholder="00000-000"
+                             autocomplete="postal-code" inputmode="numeric">
+                      <button type="button" id="pfBtnBuscarCep" class="pf-btn-cep"
+                              aria-label="Buscar endereço pelo CEP">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <span>Buscar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="pf-row">
+                  <div class="pf-field-group pf-field-grow">
+                    <label for="pfInputLogradouro">Logradouro</label>
+                    <input type="text" id="pfInputLogradouro" name="logradouro"
+                           class="pf-input" autocomplete="street-address">
+                  </div>
+                  <div class="pf-field-group pf-field-sm">
+                    <label for="pfInputNumero">Número</label>
+                    <input type="text" id="pfInputNumero" name="numero" class="pf-input">
+                  </div>
+                  <div class="pf-field-group">
+                    <label for="pfInputComplemento">Complemento</label>
+                    <input type="text" id="pfInputComplemento" name="complemento"
+                           class="pf-input" autocomplete="address-line2">
+                  </div>
+                </div>
+                <div class="pf-row">
+                  <div class="pf-field-group">
+                    <label for="pfInputBairro">Bairro</label>
+                    <input type="text" id="pfInputBairro" name="bairro" class="pf-input">
+                  </div>
+                  <div class="pf-field-group">
+                    <label for="pfInputCidade">Cidade</label>
+                    <input type="text" id="pfInputCidade" name="cidade" class="pf-input">
+                  </div>
+                  <div class="pf-field-group pf-field-sm">
+                    <label for="pfInputEstado">UF</label>
+                    <select id="pfInputEstado" name="estado" class="pf-input">
+                      <option value="">UF</option>
+                      <option>AC</option><option>AL</option><option>AP</option>
+                      <option>AM</option><option>BA</option><option>CE</option>
+                      <option>DF</option><option>ES</option><option>GO</option>
+                      <option>MA</option><option>MT</option><option>MS</option>
+                      <option>MG</option><option>PA</option><option>PB</option>
+                      <option>PR</option><option>PE</option><option>PI</option>
+                      <option>RJ</option><option>RN</option><option>RS</option>
+                      <option>RO</option><option>RR</option><option>SC</option>
+                      <option>SP</option><option>SE</option><option>TO</option>
                     </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf-form-actions">
+              <button type="submit" class="pf-btn-save" id="pfBtnSave">
+                <i class="fas fa-save" aria-hidden="true"></i>
+                Salvar Alterações
+              </button>
+            </div>
+          </form>
+
+          <!-- Alterar Senha — outside the profile form -->
+          <div class="pf-card pf-card--senha">
+            <div class="pf-card-header">
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <h2>Alterar Senha</h2>
+            </div>
+            <div class="pf-card-body">
+              <div class="pf-row">
+                <div class="pf-field-group pf-field-full">
+                  <label for="pfSenhaAtual">Senha atual <span class="pf-required" aria-hidden="true">*</span></label>
+                  <div class="pf-input-password">
+                    <input type="password" id="pfSenhaAtual" class="pf-input"
+                           autocomplete="current-password" placeholder="••••••••">
+                    <button type="button" class="pf-pw-toggle" aria-label="Mostrar senha"
+                            data-target="pfSenhaAtual">
+                      <i class="fas fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pf-row">
+                <div class="pf-field-group">
+                  <label for="pfSenhaNova">Nova senha <span class="pf-required" aria-hidden="true">*</span></label>
+                  <div class="pf-input-password">
+                    <input type="password" id="pfSenhaNova" class="pf-input"
+                           autocomplete="new-password" placeholder="Mín. 8 caracteres">
+                    <button type="button" class="pf-pw-toggle" aria-label="Mostrar senha"
+                            data-target="pfSenhaNova">
+                      <i class="fas fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
                 <div class="pf-field-group">
-                    <label for="pfOcorrenciaDescricao">Descreva o que aconteceu <span class="pf-required" aria-hidden="true">*</span></label>
-                    <textarea id="pfOcorrenciaDescricao" class="pf-input pf-textarea" rows="4"
-                              placeholder="Descreva com o máximo de detalhes possível (mínimo 10 caracteres)..."></textarea>
+                  <label for="pfSenhaConfirm">Confirmar nova senha <span class="pf-required" aria-hidden="true">*</span></label>
+                  <div class="pf-input-password">
+                    <input type="password" id="pfSenhaConfirm" class="pf-input"
+                           autocomplete="new-password" placeholder="Repita a nova senha">
+                    <button type="button" class="pf-pw-toggle" aria-label="Mostrar senha"
+                            data-target="pfSenhaConfirm">
+                      <i class="fas fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
-                <div id="pfOcorrenciaErro" class="pf-form-error" hidden role="alert"></div>
-            </div>
-            <div class="pf-modal-footer">
-                <button id="pfBtnCancelarOcorrencia" class="pf-btn-outline">Cancelar</button>
-                <button id="pfBtnEnviarOcorrencia" class="pf-btn-warn">
-                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Ocorrência
+              </div>
+              <div id="pfSenhaErro" class="pf-form-error" hidden role="alert"></div>
+
+              <!-- OTP step — aparece após solicitar código -->
+              <div id="pfOtpStep" hidden>
+                <div class="pf-otp-info" id="pfOtpInfo" role="status" aria-live="polite">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span id="pfOtpInfoText">Código enviado! Verifique seu e-mail.</span>
+                </div>
+                <div class="pf-field-group pf-field-full" style="margin-top:14px">
+                  <label for="pfSenhaCodigo">Código de verificação <span class="pf-required" aria-hidden="true">*</span></label>
+                  <input type="text" id="pfSenhaCodigo" class="pf-input"
+                         inputmode="numeric" autocomplete="one-time-code"
+                         placeholder="000000" maxlength="6"
+                         aria-label="Código de 6 dígitos enviado por e-mail">
+                </div>
+              </div>
+
+              <div class="pf-form-actions">
+                <button type="button" class="pf-btn-save pf-btn-save--ghost" id="pfBtnSenha">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                  Enviar Código de Verificação
                 </button>
+                <button type="button" class="pf-btn-save" id="pfBtnConfirmarSenha" hidden>
+                  <i class="fas fa-check-circle" aria-hidden="true"></i>
+                  Confirmar Alteração
+                </button>
+              </div>
             </div>
-        </div>
+          </div>
+
+        </section>
+
+        <!-- ── Panel: Reservas ── -->
+        <section class="pf-panel" id="pfPanelReservas"
+                 role="tabpanel" aria-labelledby="tab-reservas">
+          <div id="pfReservasSkeleton" class="pf-skeleton-list"
+               aria-label="Carregando reservas" aria-busy="true">
+            <div class="pf-skeleton-card"></div>
+            <div class="pf-skeleton-card"></div>
+            <div class="pf-skeleton-card pf-skeleton-sm"></div>
+          </div>
+          <div id="pfReservasList" role="list" aria-label="Minhas reservas"></div>
+          <div id="pfReservasEmpty" class="pf-empty-state" hidden>
+            <div class="pf-empty-icon"><i class="fas fa-ticket-alt" aria-hidden="true"></i></div>
+            <h3>Nenhuma reserva ainda</h3>
+            <p>Explore os passeios disponíveis e faça sua primeira reserva!</p>
+            <a href="pesquisa.html" class="pf-btn-explore">
+              <i class="fas fa-compass" aria-hidden="true"></i> Explorar Passeios
+            </a>
+          </div>
+        </section>
+
+        <!-- ── Panel: Próximos ── -->
+        <section class="pf-panel" id="pfPanelProximos"
+                 role="tabpanel" aria-labelledby="tab-proximos">
+          <div class="pf-section-intro" role="note">
+            <i class="fas fa-info-circle" aria-hidden="true"></i>
+            Apresente o código ao guia no início do passeio para confirmar sua presença.
+          </div>
+          <div id="pfProximosSkeleton" class="pf-skeleton-list"
+               aria-label="Carregando próximos passeios" aria-busy="true">
+            <div class="pf-skeleton-card pf-skeleton-sm"></div>
+            <div class="pf-skeleton-card pf-skeleton-sm"></div>
+          </div>
+          <div id="pfProximosList" role="list" aria-label="Próximos passeios"></div>
+          <div id="pfProximosEmpty" class="pf-empty-state" hidden>
+            <div class="pf-empty-icon"><i class="fas fa-mountain" aria-hidden="true"></i></div>
+            <h3>Nenhum passeio próximo</h3>
+            <p>Reserve um passeio e ele aparecerá aqui antes da data confirmada.</p>
+            <a href="pesquisa.html" class="pf-btn-explore">
+              <i class="fas fa-compass" aria-hidden="true"></i> Explorar Passeios
+            </a>
+          </div>
+        </section>
+
+        <!-- ── Panel: Favoritos ── -->
+        <section class="pf-panel" id="pfPanelFavoritos"
+                 role="tabpanel" aria-labelledby="tab-favoritos">
+          <div id="pfFavoritosSkeleton" class="pf-skeleton-list"
+               aria-label="Carregando favoritos" aria-busy="true">
+            <div class="pf-skeleton-card"></div>
+            <div class="pf-skeleton-card"></div>
+          </div>
+          <div id="pfFavoritosList" class="pf-fav-grid" role="list"
+               aria-label="Passeios favoritos"></div>
+          <div id="pfFavoritosEmpty" class="pf-empty-state" hidden>
+            <div class="pf-empty-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
+            <h3>Nenhum favorito ainda</h3>
+            <p>Explore os passeios e favorite os que mais te interessam!</p>
+            <a href="pesquisa.html" class="pf-btn-explore">
+              <i class="fas fa-compass" aria-hidden="true"></i> Explorar Passeios
+            </a>
+          </div>
+        </section>
+
+      </div>
     </div>
+  </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section about">
-                    <h3>Sobre Nós</h3>
-                    <p>Passeios da Mantiqueira é a melhor plataforma para encontrar e reservar experiências únicas na região da Serra da Mantiqueira.</p>
-                </div>
-                <div class="footer-section links">
-                    <h3>Links Úteis</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="pesquisa.html">Passeios</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section contact">
-                    <h3>Contato</h3>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Serra da Mantiqueira, MG</li>
-                        <li><i class="fas fa-envelope"></i> contato@passeiosdamantiqueira.com</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
-            </div>
+  <!-- ── Modal: Código de Check-in ── -->
+  <div class="pf-modal-overlay" id="pfModalCodigo" hidden
+       role="dialog" aria-modal="true" aria-labelledby="pfModalCodigoTitle">
+    <div class="pf-modal" role="document">
+      <div class="pf-modal-header">
+        <h3 id="pfModalCodigoTitle">
+          <i class="fas fa-qrcode" aria-hidden="true"></i>
+          Código de Check-in
+        </h3>
+        <button class="pf-modal-close" id="pfBtnFecharCodigo" type="button"
+                aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="pf-modal-body pf-modal-body-codigo">
+        <p class="pf-modal-hint">Mostre este código ao guia no início do passeio</p>
+        <p class="pf-modal-passeio-nome" id="pfCodigoPasseioNome"></p>
+        <div class="pf-codigo-box" aria-label="Código de reserva">
+          <div class="pf-codigo-num" id="pfCodigoTexto" aria-live="polite">—</div>
         </div>
-    </footer>
+        <p class="pf-modal-data" id="pfCodigoData"></p>
+        <button class="pf-btn-copiar" id="pfBtnCopiarCodigo" type="button">
+          <i class="fas fa-copy" aria-hidden="true"></i> Copiar Código
+        </button>
+      </div>
+      <div class="pf-modal-footer">
+        <button class="pf-btn-outline" id="pfBtnFecharCodigoFooter" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/pages/perfil.js"></script>
+  <!-- ── Modal: Reportar Ocorrência ── -->
+  <div class="pf-modal-overlay" id="pfModalOcorrencia" hidden
+       role="dialog" aria-modal="true" aria-labelledby="pfModalOcorrenciaTitle">
+    <div class="pf-modal pf-modal-md" role="document">
+      <div class="pf-modal-header pf-modal-header-warn">
+        <h3 id="pfModalOcorrenciaTitle">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          Reportar Problema
+        </h3>
+        <button class="pf-modal-close" id="pfBtnFecharOcorrencia" type="button"
+                aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="pf-modal-body">
+        <p class="pf-modal-reserva-info">
+          Reserva <strong id="pfOcorrenciaCodigo"></strong>
+          <span class="pf-modal-passeio-sub" id="pfOcorrenciaPasseio"></span>
+        </p>
+        <div class="pf-field-group">
+          <label for="pfOcorrenciaTipo">Tipo do problema <span class="pf-required" aria-hidden="true">*</span></label>
+          <select id="pfOcorrenciaTipo" class="pf-input" required>
+            <option value="">Selecione...</option>
+            <option value="guia_nao_apareceu">Guia não apareceu</option>
+            <option value="diferente_do_descrito">Passeio diferente do descrito</option>
+            <option value="seguranca">Problema de segurança</option>
+            <option value="cobranca_indevida">Cobrança indevida</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+        <div class="pf-field-group">
+          <label for="pfOcorrenciaDescricao">Descrição <span class="pf-required" aria-hidden="true">*</span></label>
+          <textarea id="pfOcorrenciaDescricao" class="pf-input pf-textarea"
+                    rows="4" placeholder="Descreva o que aconteceu com pelo menos 10 caracteres..."></textarea>
+        </div>
+        <div id="pfOcorrenciaErro" class="pf-form-error" hidden role="alert"></div>
+      </div>
+      <div class="pf-modal-footer">
+        <button class="pf-btn-outline" id="pfBtnCancelarOcorrencia" type="button">Cancelar</button>
+        <button class="pf-btn-warn" id="pfBtnEnviarOcorrencia" type="button">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Ocorrência
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modal: Confirmar Cancelamento ── -->
+  <div class="pf-modal-overlay" id="pfModalCancelar" hidden
+       role="dialog" aria-modal="true" aria-labelledby="pfModalCancelarTitle">
+    <div class="pf-modal" role="document">
+      <div class="pf-modal-header pf-modal-header-danger">
+        <h3 id="pfModalCancelarTitle">
+          <i class="fas fa-times-circle" aria-hidden="true"></i>
+          Cancelar Reserva
+        </h3>
+        <button class="pf-modal-close" id="pfBtnFecharCancelar" type="button"
+                aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="pf-modal-body">
+        <p class="pf-modal-cancelar-msg">
+          Deseja cancelar a reserva <strong id="pfCancelarCodigo"></strong>?
+        </p>
+        <p class="pf-modal-cancelar-hint">
+          Esta ação não pode ser desfeita. Verifique a política de cancelamento do passeio.
+        </p>
+        <div id="pfCancelarErro" class="pf-form-error" hidden role="alert"></div>
+      </div>
+      <div class="pf-modal-footer">
+        <button class="pf-btn-outline" id="pfBtnFecharCancelarFooter" type="button">Não, voltar</button>
+        <button class="pf-btn-danger" id="pfBtnConfirmarCancelar" type="button" data-id="">
+          <i class="fas fa-times" aria-hidden="true"></i> Sim, cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="pfToastContainer" class="pf-toast-container"
+       aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ── Footer ── -->
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/perfil.js?v=3"></script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
+
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>

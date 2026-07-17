@@ -1,206 +1,277 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar / Cadastrar - Passeios da Mantiqueira</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/login-v2.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar / Criar conta — Passeios da Mantiqueira</title>
+  <meta name="robots" content="noindex">
+
+  <!-- Fonts: mesmas do blog -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/login-v2.css">
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="lv-page">
 
-    <!-- ══ LEFT: Photo Panel ══ -->
-    <div class="lv-photo" aria-hidden="true">
-        <!-- Two images cross-fade on tab switch -->
-        <img class="lv-photo-img active"   id="lvImgLogin"
-             src="assets/images/ImagemLogin.webp"
-             alt="">
-        <img class="lv-photo-img inactive" id="lvImgRegister"
-             src="assets/images/ImagemCadastro.jpeg"
-             alt="">
+  <!-- ══ LEFT: Painel Fotográfico ══ -->
+  <div class="lv-photo" aria-hidden="true">
+    <img class="lv-photo-img active"   id="lvImgLogin"
+         src="assets/images/ImagemLogin.webp"
+         alt="">
+    <img class="lv-photo-img inactive" id="lvImgRegister"
+         src="assets/images/ImagemCadastro.jpeg"
+         alt="">
 
-        <div class="lv-photo-content">
-            <!-- Login text -->
-            <div class="lv-photo-text" id="lvPhotoLogin">
-                <span class="lv-photo-badge"><i class="fas fa-mountain" aria-hidden="true"></i> Serra da Mantiqueira</span>
-                <h2>Bem-vindo de volta!</h2>
-                <p>Sua próxima aventura te espera. Entre e descubra novos passeios.</p>
-                <div class="lv-photo-stats">
-                    <div class="lv-photo-stat"><strong>200+</strong><span>passeios</span></div>
-                    <div class="lv-photo-stat"><strong>4.8★</strong><span>avaliação</span></div>
-                    <div class="lv-photo-stat"><strong>1.2k+</strong><span>viajantes</span></div>
-                </div>
-            </div>
-            <!-- Register text -->
-            <div class="lv-photo-text hidden" id="lvPhotoRegister">
-                <span class="lv-photo-badge"><i class="fas fa-seedling" aria-hidden="true"></i> Nova conta</span>
-                <h2>Comece sua jornada</h2>
-                <p>Junte-se a centenas de viajantes que já descobriram a Mantiqueira.</p>
-                <div class="lv-photo-stats">
-                    <div class="lv-photo-stat"><strong>Grátis</strong><span>para criar</span></div>
-                    <div class="lv-photo-stat"><strong>2 min</strong><span>para cadastrar</span></div>
-                    <div class="lv-photo-stat"><strong>100%</strong><span>seguro</span></div>
-                </div>
-            </div>
+    <div class="lv-photo-content">
+      <!-- Texto: Login -->
+      <div class="lv-photo-text" id="lvPhotoLogin">
+        <span class="lv-photo-badge">
+          <i class="fas fa-mountain" aria-hidden="true"></i>
+          Serra da Mantiqueira
+        </span>
+        <h2>Bem-vindo<br>de volta!</h2>
+        <p>Sua próxima aventura te espera.<br>Entre e descubra novos passeios.</p>
+        <div class="lv-photo-stats">
+          <div class="lv-photo-stat"><strong>200+</strong><span>passeios</span></div>
+          <div class="lv-photo-stat"><strong>4.8★</strong><span>avaliação</span></div>
+          <div class="lv-photo-stat"><strong>1.2k+</strong><span>viajantes</span></div>
         </div>
-    </div>
-
-    <!-- ══ RIGHT: Form Panel ══ -->
-    <div class="lv-form-side">
-        <div class="lv-form-inner">
-
-            <!-- Logo -->
-            <a href="index.html" class="lv-logo">
-                <img src="assets/images/logo.png" alt="Passeios da Mantiqueira — Início">
-            </a>
-
-            <!-- Tab switcher (pill) -->
-            <div class="lv-tabs" id="lvTabs" data-active="login" role="tablist" aria-label="Entrar ou criar conta">
-                <div class="lv-tab-slider" aria-hidden="true"></div>
-                <button class="lv-tab active" data-panel="login" type="button"
-                        role="tab" aria-selected="true" aria-controls="lvPanelLogin">
-                    Entrar
-                </button>
-                <button class="lv-tab" data-panel="register" type="button"
-                        role="tab" aria-selected="false" aria-controls="lvPanelRegister">
-                    Criar conta
-                </button>
-            </div>
-
-            <!-- ── LOGIN ── -->
-            <div class="lv-panel active" id="lvPanelLogin" role="tabpanel" aria-labelledby="">
-
-                <h1 class="lv-heading">Entre na sua conta</h1>
-                <p class="lv-subheading">Use seu email e senha para acessar.</p>
-
-                <div class="lv-status" id="lvLoginStatus" role="alert" aria-live="polite"></div>
-
-                <form id="login-form" novalidate>
-
-                    <div class="lv-field">
-                        <label class="lv-label" for="login-email">Email</label>
-                        <input class="lv-input" type="email" id="login-email"
-                               autocomplete="email" placeholder="seu@email.com" required>
-                        <span class="lv-err" id="lvLoginEmailErr" role="alert">Digite um email válido.</span>
-                    </div>
-
-                    <div class="lv-field">
-                        <div class="lv-field-row">
-                            <label class="lv-label" for="login-password">Senha</label>
-                            <a href="solicitar-redefinicao.html" class="lv-forgot">Esqueceu?</a>
-                        </div>
-                        <div class="lv-pw-wrap">
-                            <input class="lv-input" type="password" id="login-password"
-                                   autocomplete="current-password" placeholder="Sua senha" required>
-                            <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
-                                <i class="fas fa-eye" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <span class="lv-err" id="lvLoginPwErr" role="alert">Digite sua senha.</span>
-                    </div>
-
-                    <div class="lv-check-row">
-                        <input type="checkbox" id="remember-me" name="remember-me">
-                        <label class="lv-check-label" for="remember-me">Lembrar neste dispositivo</label>
-                    </div>
-
-                    <button type="submit" class="lv-btn" id="lvLoginBtn">
-                        Entrar
-                    </button>
-
-                    <div class="lv-divider">ou continue com</div>
-
-                    <div class="lv-social">
-                        <button type="button" class="lv-social-btn" id="googleLoginBtn" aria-label="Entrar com Google">
-                            <i class="fab fa-google" aria-hidden="true"></i> Google
-                        </button>
-                        <button type="button" class="lv-social-btn" id="facebookLoginBtn" aria-label="Entrar com Facebook">
-                            <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- ── CADASTRO ── -->
-            <div class="lv-panel" id="lvPanelRegister" role="tabpanel">
-
-                <h1 class="lv-heading">Crie sua conta</h1>
-                <p class="lv-subheading">É grátis. Pronto em menos de 2 minutos.</p>
-
-                <div class="lv-status" id="lvRegStatus" role="alert" aria-live="polite"></div>
-
-                <form id="register-form" novalidate>
-
-                    <div class="lv-field">
-                        <label class="lv-label" for="register-name">Nome Completo</label>
-                        <input class="lv-input" type="text" id="register-name"
-                               autocomplete="name" placeholder="Seu nome completo" required>
-                        <span class="lv-err" id="lvRegNameErr" role="alert">Informe seu nome (mínimo 2 caracteres).</span>
-                    </div>
-
-                    <div class="lv-field">
-                        <label class="lv-label" for="register-email">Email</label>
-                        <input class="lv-input" type="email" id="register-email"
-                               autocomplete="email" placeholder="seu@email.com" required>
-                        <span class="lv-err" id="lvRegEmailErr" role="alert">Digite um email válido.</span>
-                    </div>
-
-                    <div class="lv-field">
-                        <label class="lv-label" for="register-password">Senha</label>
-                        <div class="lv-pw-wrap">
-                            <input class="lv-input" type="password" id="register-password"
-                                   autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
-                            <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
-                                <i class="fas fa-eye" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <div class="lv-strength" id="lvStrength" aria-live="polite">
-                            <div class="lv-strength-bar">
-                                <div class="lv-strength-fill" id="lvStrengthFill"></div>
-                            </div>
-                            <span class="lv-strength-text" id="lvStrengthText"></span>
-                        </div>
-                        <span class="lv-err" id="lvRegPwErr" role="alert">Senha deve ter pelo menos 8 caracteres.</span>
-                    </div>
-
-                    <div class="lv-field">
-                        <label class="lv-label" for="register-confirm-password">Confirmar Senha</label>
-                        <div class="lv-pw-wrap">
-                            <input class="lv-input" type="password" id="register-confirm-password"
-                                   autocomplete="new-password" placeholder="Repita a senha" required>
-                            <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
-                                <i class="fas fa-eye" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <span class="lv-err" id="lvRegConfirmErr" role="alert">As senhas não coincidem.</span>
-                    </div>
-
-                    <div class="lv-check-row" style="margin-bottom:.5rem;">
-                        <input type="checkbox" id="agree-terms" name="agree-terms" required>
-                        <label class="lv-check-label" for="agree-terms">
-                            Li e concordo com os
-                            <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a>
-                            e a
-                            <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
-                        </label>
-                    </div>
-                    <span class="lv-err" id="lvTermsErr" role="alert" style="margin-bottom:.875rem;">
-                        Você precisa aceitar os termos para continuar.
-                    </span>
-
-                    <button type="submit" class="lv-btn" id="lvRegBtn">
-                        Criar conta gratuitamente
-                    </button>
-
-                </form>
-            </div>
-
+      </div>
+      <!-- Texto: Cadastro -->
+      <div class="lv-photo-text hidden" id="lvPhotoRegister">
+        <span class="lv-photo-badge">
+          <i class="fas fa-seedling" aria-hidden="true"></i>
+          Nova conta
+        </span>
+        <h2>Comece sua<br>jornada</h2>
+        <p>Junte-se a centenas de viajantes que já<br>descobriram a Mantiqueira.</p>
+        <div class="lv-photo-stats">
+          <div class="lv-photo-stat"><strong>Grátis</strong><span>para criar</span></div>
+          <div class="lv-photo-stat"><strong>2 min</strong><span>para cadastrar</span></div>
+          <div class="lv-photo-stat"><strong>100%</strong><span>seguro</span></div>
         </div>
+      </div>
     </div>
+  </div>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/pages/login.js"></script>
+  <!-- ══ RIGHT: Painel de Formulário ══ -->
+  <div class="lv-form-side">
+    <div class="lv-form-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="lv-logo">
+        <img src="assets/images/logo.png" alt="Passeios da Mantiqueira — Início">
+      </a>
+
+      <!-- Banner de verificação de email (aparece após cadastro) -->
+      <div class="lv-verify-banner" id="lvVerifyBanner" role="alert">
+        <p class="lv-verify-banner__title">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          Verifique seu e-mail
+        </p>
+        <p class="lv-verify-banner__body">
+          Enviamos um link de confirmação para
+          <span class="lv-verify-banner__email" id="lvVerifyEmail"></span>.
+          Clique no link para ativar sua conta.
+        </p>
+        <button type="button" class="lv-verify-resend" id="lvResendBtn">
+          <i class="fas fa-redo-alt" aria-hidden="true"></i> Não recebeu? Reenviar
+        </button>
+      </div>
+
+      <!-- Tabs: Entrar / Criar conta -->
+      <div class="lv-tabs" id="lvTabs" data-active="login"
+           role="tablist" aria-label="Entrar ou criar conta">
+        <div class="lv-tab-slider" aria-hidden="true"></div>
+        <button class="lv-tab active" data-panel="login" type="button"
+                role="tab" aria-selected="true" aria-controls="lvPanelLogin">
+          Entrar
+        </button>
+        <button class="lv-tab" data-panel="register" type="button"
+                role="tab" aria-selected="false" aria-controls="lvPanelRegister">
+          Criar conta
+        </button>
+      </div>
+
+      <!-- ── PAINEL: LOGIN ─────────────────────────────────── -->
+      <div class="lv-panel active" id="lvPanelLogin"
+           role="tabpanel" aria-labelledby="">
+
+        <h1 class="lv-heading">Entre na sua conta</h1>
+        <p class="lv-subheading">Acesse passeios, reservas e favoritos.</p>
+
+        <div class="lv-status" id="lvLoginStatus" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+
+          <div class="lv-field">
+            <label class="lv-label" for="login-email">E-mail</label>
+            <input class="lv-input" type="email" id="login-email"
+                   autocomplete="email" placeholder="seu@email.com" required>
+            <span class="lv-err" id="lvLoginEmailErr" role="alert">
+              Digite um e-mail válido.
+            </span>
+          </div>
+
+          <div class="lv-field">
+            <div class="lv-field-row">
+              <label class="lv-label" for="login-password">Senha</label>
+              <a href="solicitar-redefinicao.html" class="lv-forgot">Esqueceu?</a>
+            </div>
+            <div class="lv-pw-wrap">
+              <input class="lv-input" type="password" id="login-password"
+                     autocomplete="current-password" placeholder="Sua senha" required>
+              <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="lv-err" id="lvLoginPwErr" role="alert">
+              Digite sua senha.
+            </span>
+          </div>
+
+          <div class="lv-check-row">
+            <input type="checkbox" id="remember-me" name="remember-me">
+            <label class="lv-check-label" for="remember-me">
+              Lembrar neste dispositivo por 30 dias
+            </label>
+          </div>
+
+          <button type="submit" class="lv-btn" id="lvLoginBtn">
+            Entrar
+          </button>
+
+          <div class="lv-divider">ou continue com</div>
+
+          <div class="lv-social">
+            <button type="button" class="lv-social-btn lv-google-btn"
+                    id="googleLoginBtn"
+                    aria-label="Continuar com Google">
+              <!-- Google SVG icon -->
+              <svg class="lv-google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Continuar com Google
+            </button>
+          </div>
+
+        </form>
+      </div><!-- /.lv-panel -->
+
+      <!-- ── PAINEL: CADASTRO ──────────────────────────────── -->
+      <div class="lv-panel" id="lvPanelRegister" role="tabpanel">
+
+        <h1 class="lv-heading">Crie sua conta</h1>
+        <p class="lv-subheading">É grátis. Pronto em menos de 2 minutos.</p>
+
+        <div class="lv-status" id="lvRegStatus" role="alert" aria-live="polite"></div>
+
+        <form id="register-form" novalidate>
+
+          <div class="lv-field">
+            <label class="lv-label" for="register-name">Nome Completo</label>
+            <input class="lv-input" type="text" id="register-name"
+                   autocomplete="name" placeholder="Seu nome completo" required>
+            <span class="lv-err" id="lvRegNameErr" role="alert">
+              Informe seu nome (mínimo 2 caracteres).
+            </span>
+          </div>
+
+          <div class="lv-field">
+            <label class="lv-label" for="register-email">E-mail</label>
+            <input class="lv-input" type="email" id="register-email"
+                   autocomplete="email" placeholder="seu@email.com" required>
+            <span class="lv-err" id="lvRegEmailErr" role="alert">
+              Digite um e-mail válido.
+            </span>
+          </div>
+
+          <div class="lv-field">
+            <label class="lv-label" for="register-password">Senha</label>
+            <div class="lv-pw-wrap">
+              <input class="lv-input" type="password" id="register-password"
+                     autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+              <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="lv-strength" id="lvStrength" aria-live="polite">
+              <div class="lv-strength-bar">
+                <div class="lv-strength-fill" id="lvStrengthFill"></div>
+              </div>
+              <span class="lv-strength-text" id="lvStrengthText"></span>
+            </div>
+            <span class="lv-err" id="lvRegPwErr" role="alert">
+              Senha deve ter pelo menos 8 caracteres.
+            </span>
+          </div>
+
+          <div class="lv-field">
+            <label class="lv-label" for="register-confirm-password">Confirmar Senha</label>
+            <div class="lv-pw-wrap">
+              <input class="lv-input" type="password" id="register-confirm-password"
+                     autocomplete="new-password" placeholder="Repita a senha" required>
+              <button type="button" class="lv-pw-toggle" aria-label="Mostrar senha">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="lv-err" id="lvRegConfirmErr" role="alert">
+              As senhas não coincidem.
+            </span>
+          </div>
+
+          <div class="lv-check-row" style="margin-bottom:.5rem">
+            <input type="checkbox" id="agree-terms" name="agree-terms" required>
+            <label class="lv-check-label" for="agree-terms">
+              Li e concordo com os
+              <a href="termos-de-uso.html" target="_blank" rel="noopener">Termos de Uso</a>
+              e a
+              <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+            </label>
+          </div>
+          <span class="lv-err" id="lvTermsErr" role="alert" style="margin-bottom:.875rem">
+            Você precisa aceitar os termos para continuar.
+          </span>
+
+          <button type="submit" class="lv-btn" id="lvRegBtn">
+            Criar conta gratuitamente
+          </button>
+
+          <div class="lv-divider">ou crie com</div>
+
+          <div class="lv-social">
+            <button type="button" class="lv-social-btn lv-google-btn"
+                    id="googleRegisterBtn"
+                    aria-label="Criar conta com Google">
+              <svg class="lv-google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Criar conta com Google
+            </button>
+          </div>
+
+        </form>
+      </div><!-- /.lv-panel -->
+
+    </div><!-- /.lv-form-inner -->
+  </div><!-- /.lv-form-side -->
+
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/login.js?v=4"></script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
 </body>
 </html>

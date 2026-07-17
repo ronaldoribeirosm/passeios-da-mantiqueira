@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -131,6 +131,7 @@ model Usuario {
   tipo_de_usuario            TipoUsuario @default(cliente)
   preferencias_notificacao   Json?
   email_verificado_em        DateTime?
+  google_id                  String?   @unique
   criado_em                  DateTime  @default(now())
   atualizado_em              DateTime  @updatedAt
   deleted_at                 DateTime?
@@ -521,4 +522,12 @@ model PostBlog {
 
   @@index([status, publicado_em])
   @@index([categoria_id])
+}
+// ─── EMAIL VERIFICATION ────────────────────────────────────────────
+
+model EmailVerification {
+  email      String   @id @unique
+  token_hash String
+  expires_at DateTime
+  criado_em  DateTime @default(now())
 }

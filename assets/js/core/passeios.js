@@ -10,7 +10,7 @@ class PasseiosManager {
     async _initializePasseios() {
         try {
             // Define a API_BASE_URL aqui também, ou garanta que seja global
-            const API_BASE_URL = (window.API_BASE_URL || 'http://localhost:3001').replace(/\/$/, '');
+            const API_BASE_URL = (window.API_BASE_URL || '').replace(/\/$/, '');
             const response = await fetch(`${API_BASE_URL}/api/passeios`);
             if (!response.ok) {
                 console.warn('API indisponível ou erro ao buscar passeios, tentando localStorage.');

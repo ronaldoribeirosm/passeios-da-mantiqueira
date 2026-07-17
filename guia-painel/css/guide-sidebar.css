@@ -1,0 +1,581 @@
+/* ================================================================
+   guide-sidebar.css  —  Blog design for the guide panel sidebar
+   Loads LAST: wins all conflicts with !important
+   ================================================================ */
+
+:root {
+  --gs-deep    : #0d1f15;
+  --gs-forest  : #1B4332;
+  --gs-primary : #2D6A4F;
+  --gs-mid     : #40916C;
+  --gs-sage    : #52B788;
+  --gs-sage-lt : #D8F3DC;
+  --gs-gold    : #C49A6C;
+  --gs-gold-lt : #f5e6d3;
+  --gs-ease    : cubic-bezier(0.23, 1, 0.32, 1);
+  --gs-spring  : cubic-bezier(0.34, 1.08, 0.64, 1);
+  --gs-drawer  : cubic-bezier(0.32, 0.72, 0, 1);
+  --gs-width   : 290px;
+}
+
+/* ── Header — blog-matched ────────────────────────────────────── */
+.guide-panel-header {
+  background : #ffffff !important;
+  border-bottom : 1px solid #dde8e2 !important;
+  box-shadow    : 0 2px 12px rgba(27,67,50,.06) !important;
+}
+
+.guide-header-title {
+  font-family  : 'Poppins', sans-serif !important;
+  font-size    : .95rem !important;
+  font-weight  : 700 !important;
+  color        : #1B4332 !important;
+  letter-spacing: -.01em !important;
+}
+
+/* Notification button */
+.notification-btn {
+  position  : relative !important;
+  width     : 38px !important;
+  height    : 38px !important;
+  display   : inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  color     : #2D6A4F !important;
+  font-size : 1.05rem !important;
+  text-decoration: none !important;
+  transition: background .15s var(--gs-ease), transform .15s var(--gs-ease) !important;
+  background: rgba(45,106,79,.08) !important;
+}
+
+.notification-btn:hover  { background: rgba(45,106,79,.15) !important; }
+.notification-btn:active { transform: scale(0.94) !important; }
+
+.notification-badge {
+  position   : absolute !important;
+  top        : 2px !important;
+  right      : 2px !important;
+  min-width  : 17px !important;
+  height     : 17px !important;
+  padding    : 0 4px !important;
+  background : #ef4444 !important;
+  color      : #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size  : .6rem !important;
+  font-weight: 700 !important;
+  border-radius: 99px !important;
+  display    : inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border     : 1.5px solid #fff !important;
+  line-height: 1 !important;
+}
+
+/* ── Hamburger ────────────────────────────────────────────────── */
+.guide-menu-toggle,
+button.guide-menu-toggle,
+.menu-toggle.guide-menu-toggle {
+  position       : static !important;
+  top: auto !important; left: auto !important;
+  z-index: auto !important;
+  width          : 40px !important;
+  height         : 40px !important;
+  padding        : 0 !important;
+  flex-shrink    : 0 !important;
+  background     : linear-gradient(135deg, #1B4332, #2D6A4F) !important;
+  border         : none !important;
+  border-radius  : 12px !important;
+  cursor         : pointer !important;
+  display        : flex !important;
+  flex-direction : column !important;
+  justify-content: center !important;
+  align-items    : center !important;
+  gap            : 5px !important;
+  box-shadow     : 0 2px 10px rgba(27,67,50,.28) !important;
+  transition     : transform .2s var(--gs-spring), box-shadow .2s var(--gs-ease) !important;
+}
+
+.guide-menu-toggle:hover,
+button.guide-menu-toggle:hover,
+.menu-toggle.guide-menu-toggle:hover {
+  transform  : scale(1.07) !important;
+  box-shadow : 0 4px 18px rgba(27,67,50,.4) !important;
+}
+
+.guide-menu-toggle:active,
+button.guide-menu-toggle:active,
+.menu-toggle.guide-menu-toggle:active {
+  transform: scale(0.94) !important;
+}
+
+.guide-menu-toggle span,
+button.guide-menu-toggle span,
+.menu-toggle.guide-menu-toggle span {
+  display     : block !important;
+  width       : 18px !important;
+  height      : 2px !important;
+  background  : rgba(255,255,255,.92) !important;
+  border-radius: 2px !important;
+  flex-shrink : 0 !important;
+  transition  : transform 280ms var(--gs-ease), opacity 200ms ease, width 200ms ease !important;
+}
+
+.guide-menu-toggle.active span:nth-child(1) { transform: translateY(7px)  rotate(45deg)  !important; }
+.guide-menu-toggle.active span:nth-child(2) { opacity: 0 !important; width: 0 !important; }
+.guide-menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
+
+/* ── Overlay ──────────────────────────────────────────────────── */
+.guide-sidebar-overlay {
+  position        : fixed !important;
+  inset           : 0 !important;
+  background      : rgba(5, 14, 8, .6) !important;
+  backdrop-filter : blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  z-index         : 1040 !important;
+  opacity         : 0 !important;
+  visibility      : hidden !important;
+  transition      : opacity 320ms ease, visibility 320ms ease !important;
+}
+
+.guide-sidebar-overlay.active {
+  opacity   : 1 !important;
+  visibility: visible !important;
+}
+
+/* ── Sidebar drawer ───────────────────────────────────────────── */
+.admin-sidebar.guide-sidebar,
+nav.guide-sidebar {
+  position   : fixed !important;
+  top        : 0 !important;
+  left       : 0 !important;
+  width      : min(var(--gs-width), 88vw) !important;
+  height     : 100dvh !important;
+  z-index    : 1050 !important;
+  display    : flex !important;
+  flex-direction: column !important;
+  overflow   : hidden !important;
+  padding-top: 0 !important;
+  border-radius: 0 !important;
+  /* Deep forest gradient + pattern */
+  background  : linear-gradient(160deg, #0d1f15 0%, #1B4332 55%, #1e4d38 100%) !important;
+  transform   : translateX(-110%) !important;
+  transition  : transform 380ms var(--gs-drawer) !important;
+  box-shadow  : none !important;
+  border-right: none !important;
+}
+
+/* SVG pattern overlay */
+.admin-sidebar.guide-sidebar::before,
+nav.guide-sidebar::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.admin-sidebar.guide-sidebar > *,
+nav.guide-sidebar > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.admin-sidebar.guide-sidebar.open,
+nav.guide-sidebar.open {
+  transform  : translateX(0) !important;
+  box-shadow : 8px 0 56px rgba(0,0,0,.45) !important;
+}
+
+/* ── Close button ─────────────────────────────────────────────── */
+.guide-sidebar-close {
+  position    : absolute !important;
+  top         : .875rem !important;
+  right       : .875rem !important;
+  width       : 34px !important;
+  height      : 34px !important;
+  border-radius: 10px !important;
+  background  : rgba(255,255,255,.09) !important;
+  border      : 1px solid rgba(255,255,255,.14) !important;
+  color       : rgba(255,255,255,.6) !important;
+  font-size   : .82rem !important;
+  cursor      : pointer !important;
+  display     : flex !important;
+  align-items : center !important;
+  justify-content: center !important;
+  padding     : 0 !important;
+  margin      : 0 !important;
+  flex-shrink : 0 !important;
+  z-index     : 2 !important;
+  transition  : background .16s ease, color .16s ease, transform .2s var(--gs-spring) !important;
+}
+
+.guide-sidebar-close:hover {
+  background: rgba(255,255,255,.18) !important;
+  color     : #fff !important;
+  transform : rotate(90deg) scale(1.08) !important;
+}
+
+.guide-sidebar-close:active { transform: rotate(90deg) scale(0.95) !important; }
+
+/* ── Profile block ────────────────────────────────────────────── */
+.guide-sidebar-profile-block {
+  display        : flex !important;
+  flex-direction : column !important;
+  align-items    : center !important;
+  padding        : 3.25rem 1.25rem 1.375rem !important;
+  margin         : 0 !important;
+  text-align     : center !important;
+  background     : linear-gradient(180deg, rgba(82,183,136,.12) 0%, rgba(82,183,136,.04) 100%) !important;
+  border-bottom  : 1px solid rgba(255,255,255,.08) !important;
+  flex-shrink    : 0 !important;
+  position       : relative !important;
+}
+
+.guide-sidebar-avatar {
+  width        : 68px !important;
+  height       : 68px !important;
+  border-radius: 50% !important;
+  object-fit   : cover !important;
+  background   : rgba(255,255,255,.1) !important;
+  margin-bottom: .75rem !important;
+  flex-shrink  : 0 !important;
+  /* Gold ring */
+  border       : 2.5px solid transparent !important;
+  box-shadow   : 0 0 0 2px rgba(196,154,108,.5),
+                 0 4px 20px rgba(0,0,0,.35) !important;
+  transition   : box-shadow .25s var(--gs-ease) !important;
+}
+
+.guide-sidebar.open .guide-sidebar-avatar {
+  box-shadow: 0 0 0 2px var(--gs-gold),
+              0 4px 24px rgba(0,0,0,.4) !important;
+}
+
+.guide-sidebar-name {
+  font-family  : 'Playfair Display', 'Poppins', sans-serif !important;
+  font-size    : 1.05rem !important;
+  font-weight  : 700 !important;
+  color        : #fff !important;
+  display      : block !important;
+  white-space  : nowrap !important;
+  overflow     : hidden !important;
+  text-overflow: ellipsis !important;
+  max-width    : 100% !important;
+  margin-bottom: .375rem !important;
+  letter-spacing: -.01em !important;
+}
+
+.guide-sidebar-badge {
+  display       : inline-flex !important;
+  align-items   : center !important;
+  gap           : .3rem !important;
+  font-family   : 'Poppins', sans-serif !important;
+  font-size     : .62rem !important;
+  font-weight   : 700 !important;
+  padding       : 3px 10px !important;
+  border-radius : 99px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  background    : rgba(196,154,108,.18) !important;
+  color         : var(--gs-gold) !important;
+  border        : 1px solid rgba(196,154,108,.32) !important;
+}
+
+/* Stats row — injected by JS */
+.gs-stats-row {
+  display    : flex !important;
+  gap        : .5rem !important;
+  margin-top : .75rem !important;
+  flex-wrap  : wrap !important;
+  justify-content: center !important;
+}
+
+.gs-stat-pill {
+  display     : inline-flex !important;
+  align-items : center !important;
+  gap         : .28rem !important;
+  font-family : 'Poppins', sans-serif !important;
+  font-size   : .7rem !important;
+  font-weight : 600 !important;
+  padding     : 3px 10px !important;
+  border-radius: 99px !important;
+}
+
+.gs-stat-pill svg {
+  width: 11px !important;
+  height: 11px !important;
+  flex-shrink: 0 !important;
+}
+
+.gs-stat-pill--gold {
+  background : rgba(196,154,108,.18) !important;
+  color      : var(--gs-gold-lt) !important;
+  border     : 1px solid rgba(196,154,108,.25) !important;
+}
+
+.gs-stat-pill--sage {
+  background : rgba(82,183,136,.16) !important;
+  color      : var(--gs-sage-lt) !important;
+  border     : 1px solid rgba(82,183,136,.25) !important;
+}
+
+/* ── Navigation ───────────────────────────────────────────────── */
+.guide-sidebar-nav {
+  list-style     : none !important;
+  padding        : .625rem 0 !important;
+  margin         : 0 !important;
+  flex           : 1 !important;
+  overflow-y     : auto !important;
+  overflow-x     : hidden !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: none !important;
+}
+
+.guide-sidebar-nav::-webkit-scrollbar { display: none !important; }
+
+.guide-sidebar-nav li {
+  border-bottom: none !important;
+  padding      : 0 .625rem !important;
+  opacity      : 0 !important;
+  transform    : translateX(-20px) !important;
+  transition   : opacity 240ms ease, transform 240ms var(--gs-ease) !important;
+}
+
+.guide-sidebar.open .guide-sidebar-nav li {
+  opacity  : 1 !important;
+  transform: translateX(0) !important;
+}
+
+/* Stagger delays */
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(1)  { transition-delay:  50ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(2)  { transition-delay:  75ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(3)  { transition-delay:  98ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(4)  { transition-delay: 120ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(5)  { transition-delay: 140ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(6)  { transition-delay: 158ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(7)  { transition-delay: 175ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(8)  { transition-delay: 191ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(9)  { transition-delay: 206ms !important; }
+.guide-sidebar.open .guide-sidebar-nav li:nth-child(10) { transition-delay: 220ms !important; }
+
+/* Nav links */
+.guide-sidebar-nav a {
+  display        : flex !important;
+  align-items    : center !important;
+  gap            : .75rem !important;
+  padding        : .625rem .875rem !important;
+  min-height     : 48px !important;
+  color          : rgba(255,255,255,.72) !important;
+  text-decoration: none !important;
+  font-family    : 'Poppins', sans-serif !important;
+  font-size      : .86rem !important;
+  font-weight    : 500 !important;
+  border-radius  : 12px !important;
+  position       : relative !important;
+  transition     : background .16s ease, color .16s ease, transform .12s var(--gs-ease) !important;
+  touch-action   : manipulation !important;
+  background     : transparent !important;
+}
+
+.guide-sidebar-nav a:active { transform: scale(0.98) !important; }
+
+/* Gold left accent bar */
+.guide-sidebar-nav a::before {
+  content      : '' !important;
+  position     : absolute !important;
+  left         : 0 !important;
+  top          : 50% !important;
+  transform    : translateY(-50%) scaleY(0) !important;
+  width        : 3px !important;
+  height       : 50% !important;
+  background   : var(--gs-gold) !important;
+  border-radius: 0 3px 3px 0 !important;
+  transition   : transform 200ms var(--gs-ease) !important;
+}
+
+/* Hover */
+.guide-sidebar-nav a:hover {
+  background: rgba(255,255,255,.07) !important;
+  color     : #fff !important;
+}
+
+.guide-sidebar-nav a:hover::before {
+  transform: translateY(-50%) scaleY(1) !important;
+}
+
+.guide-sidebar-nav a:hover .gs-icon {
+  background: rgba(82,183,136,.2) !important;
+  color     : var(--gs-sage) !important;
+}
+
+/* Active */
+.guide-sidebar-nav a.active,
+.guide-sidebar-nav li.active > a {
+  background : rgba(255,255,255,.1) !important;
+  color      : #fff !important;
+  font-weight: 600 !important;
+}
+
+.guide-sidebar-nav a.active::before,
+.guide-sidebar-nav li.active > a::before {
+  transform: translateY(-50%) scaleY(1) !important;
+}
+
+.guide-sidebar-nav a.active .gs-icon,
+.guide-sidebar-nav li.active > a .gs-icon {
+  background: rgba(82,183,136,.22) !important;
+  color     : var(--gs-sage) !important;
+  box-shadow: 0 0 12px rgba(82,183,136,.2) !important;
+}
+
+/* Icon square */
+.gs-icon {
+  width          : 34px !important;
+  height         : 34px !important;
+  border-radius  : 9px !important;
+  background     : rgba(255,255,255,.07) !important;
+  display        : flex !important;
+  align-items    : center !important;
+  justify-content: center !important;
+  flex-shrink    : 0 !important;
+  font-size      : .8rem !important;
+  color          : rgba(255,255,255,.5) !important;
+  transition     : background .16s ease, color .16s ease, box-shadow .16s ease !important;
+}
+
+/* Label */
+.guide-sidebar-nav a > span:not(.gs-icon):not(.gs-msg-badge) { flex: 1 !important; }
+
+/* Messages badge — injected by JS */
+.gs-msg-badge {
+  display        : inline-flex !important;
+  align-items    : center !important;
+  justify-content: center !important;
+  min-width      : 18px !important;
+  height         : 18px !important;
+  padding        : 0 5px !important;
+  background     : var(--gs-sage) !important;
+  color          : #0d1f15 !important;
+  font-family    : 'Poppins', sans-serif !important;
+  font-size      : .62rem !important;
+  font-weight    : 700 !important;
+  border-radius  : 99px !important;
+  flex-shrink    : 0 !important;
+  line-height    : 1 !important;
+  transition     : transform .25s var(--gs-spring), opacity .2s ease !important;
+}
+
+/* ── Sidebar footer ───────────────────────────────────────────── */
+.guide-sidebar-footer {
+  padding      : 1rem .75rem !important;
+  border-top   : 1px solid rgba(255,255,255,.07) !important;
+  display      : flex !important;
+  flex-direction: column !important;
+  gap          : .5rem !important;
+  flex-shrink  : 0 !important;
+  margin       : 0 !important;
+}
+
+.guide-sidebar-footer a,
+.guide-sidebar-footer .btn {
+  display        : flex !important;
+  align-items    : center !important;
+  gap            : .6rem !important;
+  padding        : .5rem .875rem !important;
+  min-height     : 42px !important;
+  border-radius  : 10px !important;
+  font-family    : 'Poppins', sans-serif !important;
+  font-size      : .8rem !important;
+  font-weight    : 500 !important;
+  text-decoration: none !important;
+  background     : rgba(255,255,255,.07) !important;
+  border         : 1px solid rgba(255,255,255,.1) !important;
+  color          : rgba(255,255,255,.75) !important;
+  cursor         : pointer !important;
+  width          : 100% !important;
+  box-sizing     : border-box !important;
+  transition     : background .15s ease, color .15s ease, transform .12s var(--gs-ease) !important;
+}
+
+.guide-sidebar-footer a:hover,
+.guide-sidebar-footer .btn:hover {
+  background: rgba(255,255,255,.14) !important;
+  color     : #fff !important;
+}
+
+.guide-sidebar-footer a:active,
+.guide-sidebar-footer .btn:active { transform: scale(0.98) !important; }
+
+/* Ver Site link */
+.guide-sidebar-footer a[target="_blank"] {
+  color: rgba(255,255,255,.7) !important;
+}
+
+.guide-sidebar-footer a[target="_blank"] i {
+  color: var(--gs-sage) !important;
+}
+
+/* Logout */
+#guideLogoutButton {
+  color       : rgba(252,165,165,.85) !important;
+  border-color: rgba(248,113,113,.2) !important;
+  background  : rgba(248,113,113,.08) !important;
+}
+
+#guideLogoutButton:hover {
+  background: rgba(248,113,113,.18) !important;
+  color     : #fca5a5 !important;
+}
+
+#guideLogoutButton i { color: #f87171 !important; }
+
+/* Admin link */
+.guide-admin-link {
+  color       : var(--gs-gold) !important;
+  border-color: rgba(196,154,108,.25) !important;
+  background  : rgba(196,154,108,.1) !important;
+}
+
+.guide-admin-link:hover {
+  background: rgba(196,154,108,.18) !important;
+  color     : var(--gs-gold-lt) !important;
+}
+
+/* ── Back button (injected next to hamburger) ─────────────────── */
+#guideBackBtn {
+  width         : 36px !important;
+  height        : 36px !important;
+  border-radius : 10px !important;
+  border        : 1px solid rgba(27,67,50,.15) !important;
+  background    : rgba(27,67,50,.06) !important;
+  color         : #2D6A4F !important;
+  display       : flex !important;
+  align-items   : center !important;
+  justify-content: center !important;
+  font-size     : .88rem !important;
+  cursor        : pointer !important;
+  flex-shrink   : 0 !important;
+  transition    : background .18s ease, transform .15s var(--gs-ease) !important;
+}
+
+#guideBackBtn:hover  { background: rgba(27,67,50,.14) !important; }
+#guideBackBtn:active { transform: scale(0.94) !important; }
+
+/* ── Reduced motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar.guide-sidebar,
+  nav.guide-sidebar,
+  .guide-sidebar-overlay,
+  .guide-menu-toggle,
+  .guide-menu-toggle span,
+  .guide-sidebar-nav li,
+  .guide-sidebar-nav a,
+  .guide-sidebar-close {
+    transition: none !important;
+    animation : none !important;
+  }
+
+  .guide-sidebar-nav li { opacity: 1 !important; transform: none !important; }
+}

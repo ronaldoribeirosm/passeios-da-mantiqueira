@@ -1,152 +1,378 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do Passeio - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="assets/css/passeio-detalhe-v2.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Passeio — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/passeio-detalhe-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-   
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
+<body class="pd-page">
+
+  <!-- Hamburger — managed by sidebar.js -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ── Lightbox ── -->
+  <div class="pd-lightbox" id="pdLightbox" role="dialog" aria-modal="true"
+       aria-label="Galeria de imagens" hidden>
+    <button class="pd-lb-close" id="pdLbClose" aria-label="Fechar galeria">
+      <i class="fas fa-times" aria-hidden="true"></i>
     </button>
-<main id="main-content" class="passeio-detail-main">
-        <section class="passeio-detail">
-     
-            <div class="passeio-hero">
-                <div class="hero-image" id="passeioHeroImage"></div>
-                <div class="hero-overlay"></div>
-                <div class="hero-content container">
-                    <h1 id="passeioTitle">Carregando...</h1>
-                    <div class="hero-meta">
-                        <div class="rating" id="passeioRatingOverall">
-                            <div class="stars" style="--rating: 0;"></div>
-                            <span class="rating-text"></span>
-                        </div>
-                        <div class="location" id="passeioLocationHeader">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span></span>
-                        </div>
-                        <button class="favorite-btn-passeio-page" id="favoriteButtonPasseio" aria-label="Adicionar aos Favoritos">
-                            <i class="far fa-heart"></i> <span>Favoritar</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="passeio-container container">
-                <div class="passeio-main">
-                   
-                    <div class="passeio-section" id="passeioAboutSection">
-                        <h2>Sobre o Passeio</h2>
-                        <div id="passeioLongDesc"></div>
-                    </div>
-                                        
-                    <div class="passeio-section" id="passeioGallerySection">
-                        <h2>Galeria de Imagens</h2>
-                        <div class="passeio-gallery" id="passeioGalleryContainer"></div>
-                    </div>
-                    
-                    <div class="passeio-section" id="passeioInfoDetalhadaSection">
-                        <h2>Informações Detalhadas</h2>
-                        <div class="info-grid" id="passeioInfoGrid"></div>
-                    </div>
-                    
-                    <div class="passeio-section" id="passeioReviewsSection">
-                        <h2>Avaliações de Clientes</h2>
-                        <div class="reviews-summary" id="passeioReviewsSummaryContainer"></div>
-                        <div class="reviews-list" id="passeioReviewsListContainer"></div>
-                        <div id="addReviewContainer"></div>
-                    </div>
-                </div>
-                
-                <aside class="passeio-sidebar">
-                    <div class="booking-card" id="bookingCard">
-                        <div class="booking-header">
-                            <h3>Reserve Agora</h3>
-                            <div class="booking-price">
-                                <span class="price" id="bookingCardPrice"></span>
-                                <span class="per-person">por pessoa</span>
-                            </div>
-                        </div>
-                        <form class="booking-form" id="bookingForm">
-                            <div class="form-group">
-                                <label for="booking-date">Data e Horário Disponível*</label>
-                                <select id="booking-date" name="bookingDate" class="form-control" required>
-                                    <option value="">Carregando datas...</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="booking-participants">Participantes*</label>
-                                <select id="booking-participants" name="bookingParticipants" class="form-control" required>
-                                    <option value="1">1 pessoa</option> 
-                                </select>
-                            </div>
-                            <div class="booking-total">
-                                <span>Total Estimado:</span>
-                                <span class="total-price" id="bookingTotalPrice">R$ 0,00</span>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-block" id="bookNowButton">Reservar Agora</button>
-                        </form>
-                    </div>
-                    
-                    <div class="guide-card" id="guideCard" style="display:none;">
-                        <h3>Guia Responsável</h3>
-                        <div class="guide-profile">
-                            <img src="assets/images/avatar-placeholder.svg" alt="Guia" id="guideAvatar">
-                            <div>
-                                <h4 id="guideName"></h4>
-                            </div>
-                        </div>
-                        <p class="guide-bio" id="guideBioShort"></p>
-                        <a href="#" id="guideProfileLink" class="btn btn-secondary btn-block">Ver Perfil do Guia</a>
-                    </div>
-                </aside>
-            </div>
-        </section>
-    </main>
-    
-    <footer class="site-footer">
-        </footer>
-    
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/core/passeios.js"></script>
-    <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/pages/passeio-detalhe-features.js"></script>
-    <script>
-    (function () {
-        // Ken-Burns: trigger after paint so transition fires
-        requestAnimationFrame(() => {
-            const img = document.getElementById('passeioHeroImage');
-            if (img) img.classList.add('loaded');
-        });
+    <button class="pd-lb-prev" id="pdLbPrev" aria-label="Imagem anterior">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="pd-lb-next" id="pdLbNext" aria-label="Próxima imagem">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <div class="pd-lb-img-wrap">
+      <img id="pdLbImg" src="" alt="">
+    </div>
+    <div class="pd-lb-counter" id="pdLbCounter" aria-live="polite"></div>
+  </div>
 
-        // Scroll-reveal for .passeio-section cards
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    io.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08 });
+  <!-- ── Breadcrumb ── -->
+  <nav class="pd-breadcrumb container" aria-label="Localização na página">
+    <ol>
+      <li><a href="index.html" aria-label="Início"><i class="fas fa-home" aria-hidden="true"></i></a></li>
+      <li><a href="pesquisa.html">Passeios</a></li>
+      <li aria-current="page" id="pdBreadcrumbTitle">Carregando...</li>
+    </ol>
+  </nav>
 
-        function observe() {
-            document.querySelectorAll('.passeio-section').forEach(el => io.observe(el));
+  <main id="main-content" class="passeio-detail-main">
+
+    <!-- ── Hero ── -->
+    <section class="passeio-hero" aria-label="Imagem e informações do passeio">
+      <div class="hero-image" id="passeioHeroImage" role="img" aria-label="Imagem do passeio">
+        <div class="pd-hero-skel" id="pdHeroSkel" aria-hidden="true"></div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <div class="hero-tags" id="pdHeroTags" aria-hidden="true"></div>
+        <h1 id="passeioTitle">Carregando...</h1>
+        <div class="hero-meta">
+          <div class="rating" id="passeioRatingOverall">
+            <div class="stars" style="--rating: 0;" aria-label="Aguardando avaliação"></div>
+            <span class="rating-text"></span>
+          </div>
+          <div class="location" id="passeioLocationHeader">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>Carregando...</span>
+          </div>
+          <div class="pd-hero-actions">
+            <button class="favorite-btn-passeio-page" id="favoriteButtonPasseio"
+                    aria-label="Adicionar aos favoritos" aria-pressed="false" type="button">
+              <i class="far fa-heart" aria-hidden="true"></i>
+              <span>Favoritar</span>
+            </button>
+            <button class="pd-share-btn" id="pdShareWA" type="button"
+                    aria-label="Compartilhar no WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </button>
+            <button class="pd-share-btn" id="pdShareCopy" type="button"
+                    aria-label="Copiar link da página">
+              <i class="fas fa-link" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Main layout ── -->
+    <div class="passeio-container container">
+
+      <div class="passeio-main">
+
+        <!-- About -->
+        <article class="passeio-section" id="passeioAboutSection">
+          <h2><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre o Passeio</h2>
+          <div id="passeioLongDesc" class="pd-skel-block"></div>
+        </article>
+
+        <!-- Gallery -->
+        <article class="passeio-section" id="passeioGallerySection">
+          <h2><i class="fas fa-images" aria-hidden="true"></i> Galeria</h2>
+          <div class="passeio-gallery" id="passeioGalleryContainer" aria-label="Galeria de imagens">
+            <div class="gallery-item pd-skel-img" aria-hidden="true"></div>
+            <div class="gallery-item pd-skel-img" aria-hidden="true"></div>
+            <div class="gallery-item pd-skel-img" aria-hidden="true"></div>
+            <div class="gallery-item pd-skel-img" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <!-- Info -->
+        <article class="passeio-section" id="passeioInfoDetalhadaSection">
+          <h2><i class="fas fa-list-alt" aria-hidden="true"></i> Informações</h2>
+          <div class="info-grid" id="passeioInfoGrid"></div>
+        </article>
+
+        <!-- Reviews -->
+        <article class="passeio-section" id="passeioReviewsSection">
+          <h2><i class="fas fa-star" aria-hidden="true"></i> Avaliações</h2>
+          <div class="reviews-summary" id="passeioReviewsSummaryContainer"></div>
+          <div class="reviews-list" id="passeioReviewsListContainer" aria-live="polite"></div>
+          <div id="addReviewContainer"></div>
+        </article>
+
+      </div><!-- /passeio-main -->
+
+      <!-- ── Sidebar ── -->
+      <aside class="passeio-sidebar" aria-label="Reserva e informações do guia">
+
+        <!-- Booking card -->
+        <div class="booking-card" id="bookingCard">
+          <div class="booking-header">
+            <h3>Reserve Agora</h3>
+            <div class="booking-price">
+              <span class="price" id="bookingCardPrice">R$ —</span>
+              <span class="per-person">por pessoa</span>
+            </div>
+          </div>
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="booking-date">Data e Horário <abbr title="obrigatório">*</abbr></label>
+              <select id="booking-date" name="bookingDate" class="form-control"
+                      required aria-required="true">
+                <option value="">Carregando datas...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="booking-participants">Participantes <abbr title="obrigatório">*</abbr></label>
+              <select id="booking-participants" name="bookingParticipants" class="form-control"
+                      required aria-required="true" disabled>
+                <option value="1">1 pessoa</option>
+              </select>
+            </div>
+            <div class="booking-total" role="status" aria-live="polite">
+              <span>Total estimado</span>
+              <span class="total-price" id="bookingTotalPrice">R$ 0,00</span>
+            </div>
+            <button type="submit" class="btn-block btn-primary" id="bookNowButton" disabled>
+              <i class="fas fa-credit-card" aria-hidden="true"></i> Reservar Agora
+            </button>
+          </form>
+        </div>
+
+        <!-- Guide card -->
+        <div class="guide-card" id="guideCard" hidden>
+          <h3>Guia Responsável</h3>
+          <div class="guide-profile">
+            <img src="assets/images/avatar-placeholder.svg" alt="Guia" id="guideAvatar"
+                 width="52" height="52">
+            <div>
+              <h4 id="guideName"></h4>
+            </div>
+          </div>
+          <p class="guide-bio" id="guideBioShort"></p>
+          <a href="#" id="guideProfileLink" class="btn-block btn-secondary">
+            <i class="fas fa-user" aria-hidden="true"></i> Ver Perfil do Guia
+          </a>
+        </div>
+
+      </aside><!-- /sidebar -->
+
+    </div><!-- /passeio-container -->
+
+  </main>
+
+  <!-- ── Mobile sticky CTA bar ── -->
+  <div class="pd-sticky-bar" id="pdStickyBar" hidden aria-hidden="true">
+    <div class="pd-sticky-price">
+      <span class="pd-sticky-amount" id="pdStickyAmount">R$ —</span>
+      <span>por pessoa</span>
+    </div>
+    <a href="#bookingCard" class="pd-sticky-btn">
+      <i class="fas fa-calendar-check" aria-hidden="true"></i> Reservar
+    </a>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="/index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="/pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="/blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="/sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Contato">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="/contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="/ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="/politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span class="footer-year"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/passeio-detalhe-features.js?v=2"></script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
+  <script>
+    // Ken-Burns: trigger after first paint so the CSS transition fires
+    requestAnimationFrame(function () {
+      const img = document.getElementById('passeioHeroImage');
+      if (img) img.classList.add('loaded');
+    });
+
+    // Scroll-reveal for .passeio-section cards
+    var _sectionIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          _sectionIO.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.06 });
 
-        // Observe immediately + re-observe after JS populates sections
-        observe();
-        // The detail JS sets content async — re-run after a tick
-        setTimeout(observe, 400);
-    })();
-    </script>
+    function observeSections() {
+      document.querySelectorAll('.passeio-section').forEach(function (el) {
+        _sectionIO.observe(el);
+      });
+    }
+
+    observeSections();
+    // Re-run after JS fills content asynchronously
+    setTimeout(observeSections, 700);
+
+    // Footer year
+    var fy = document.querySelector('.footer-year');
+    if (fy) fy.textContent = new Date().getFullYear();
+  </script>
+
+
+  <!-- ── Booking Confirmation Modal ── -->
+  <div class="pd-confirm-backdrop" id="pdConfirmBackdrop" aria-hidden="true"></div>
+  <div class="pd-confirm-modal" id="pdConfirmModal" role="dialog" aria-modal="true"
+       aria-labelledby="pdConfirmTitle" aria-hidden="true">
+    <div class="pd-confirm-inner">
+
+      <!-- Header -->
+      <div class="pd-confirm-header">
+        <h2 class="pd-confirm-title" id="pdConfirmTitle">Confirmar Reserva</h2>
+        <button class="pd-confirm-close" id="pdConfirmClose" type="button" aria-label="Fechar confirmação">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Passeio mini-card -->
+      <div class="pd-confirm-passeio">
+        <div class="pd-confirm-img-wrap">
+          <img class="pd-confirm-img" id="pdConfirmImg" src="" alt="" loading="lazy">
+        </div>
+        <div class="pd-confirm-passeio-info">
+          <span class="pd-confirm-label">Passeio selecionado</span>
+          <h3 class="pd-confirm-passeio-name" id="pdConfirmPasseioName">—</h3>
+          <p class="pd-confirm-passeio-local">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="pdConfirmLocalText">—</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="pd-confirm-divider"></div>
+
+      <!-- Booking details -->
+      <ul class="pd-confirm-details" aria-label="Detalhes da reserva">
+        <li class="pd-confirm-row">
+          <span class="pd-confirm-row-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Data e Horário
+          </span>
+          <span class="pd-confirm-row-value" id="pdConfirmDate">—</span>
+        </li>
+        <li class="pd-confirm-row">
+          <span class="pd-confirm-row-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Participantes
+          </span>
+          <span class="pd-confirm-row-value" id="pdConfirmParts">—</span>
+        </li>
+        <li class="pd-confirm-row" id="pdConfirmGuiaRow">
+          <span class="pd-confirm-row-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Guia
+          </span>
+          <span class="pd-confirm-row-value" id="pdConfirmGuia">—</span>
+        </li>
+      </ul>
+
+      <!-- Divider -->
+      <div class="pd-confirm-divider"></div>
+
+      <!-- Price breakdown -->
+      <div class="pd-confirm-pricing">
+        <div class="pd-confirm-price-row">
+          <span id="pdConfirmPriceBreakdown">R$ — × — pessoa</span>
+          <span id="pdConfirmSubtotal">R$ —</span>
+        </div>
+        <div class="pd-confirm-total-row">
+          <span>Total</span>
+          <strong class="pd-confirm-total" id="pdConfirmTotal">R$ —</strong>
+        </div>
+      </div>
+
+      <!-- Guarantees -->
+      <div class="pd-confirm-guarantees">
+        <div class="pd-confirm-guarantee">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirmação imediata por e-mail
+        </div>
+        <div class="pd-confirm-guarantee">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Cancelamento gratuito até 24h antes
+        </div>
+        <div class="pd-confirm-guarantee">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pagamento 100% seguro via Stripe
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button type="button" class="pd-confirm-pay-btn" id="pdConfirmPayBtn"
+              aria-label="Confirmar reserva e ir para o pagamento">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Confirmar e Ir para Pagamento
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <!-- Back -->
+      <button type="button" class="pd-confirm-cancel" id="pdConfirmCancel">
+        ← Voltar e alterar seleção
+      </button>
+
+    </div>
+  </div>
 
 </body>
 </html>

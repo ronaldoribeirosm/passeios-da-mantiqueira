@@ -1,40 +1,71 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel Admin | Passeios da Mantiqueira</title>
+  <title>Dashboard | Admin — Passeios da Mantiqueira</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin/css/admin-sidebar.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --sidebar-w: 260px;
-      --header-h:  64px;
-      --forest:    #1B4332;
-      --primary:   #2D6A4F;
-      --sage:      #52B788;
-      --sage-lt:   #D8F3DC;
-      --gold:      #C49A6C;
-      --cream:     #FAF8F5;
-      --sand:      #F0EBE3;
-      --text:      #1A2620;
-      --text-mid:  #3D5245;
-      --muted:     #7A8A80;
-      --border:    #E0E8E2;
-      --white:     #FFFFFF;
-      --danger:    #DC2626;
-      --warning:   #D97706;
-      --success:   #059669;
-      --info:      #2563EB;
-      --shadow-sm: 0 1px 3px rgba(27,67,50,.07);
-      --shadow-md: 0 4px 16px rgba(27,67,50,.1);
-      --ease: cubic-bezier(0.23,1,0.32,1);
-    }
-    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text); }
 
-    /* ── SIDEBAR ───────────────────────────────── */
+    :root {
+      --sidebar-w:  260px;
+      --header-h:   64px;
+      --forest:     #1B4332;
+      --primary:    #2D6A4F;
+      --mid:        #40916C;
+      --sage:       #52B788;
+      --sage-lt:    #D8F3DC;
+      --gold:       #C49A6C;
+      --gold-lt:    rgba(196,154,108,.12);
+      --cream:      #FAF8F5;
+      --sand:       #F0EBE3;
+      --white:      #FFFFFF;
+      --text:       #1A2620;
+      --text-mid:   #3D5245;
+      --muted:      #7A8A80;
+      --border:     #E4EAE6;
+      --danger:     #DC2626;
+      --warning:    #D97706;
+      --success:    #059669;
+      --info:       #2563EB;
+      --ease:       cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-sm:  0 1px 3px rgba(27,67,50,.06), 0 1px 6px rgba(27,67,50,.04);
+      --shadow-md:  0 4px 16px rgba(27,67,50,.09), 0 2px 6px rgba(27,67,50,.05);
+      --shadow-lg:  0 8px 32px rgba(27,67,50,.12), 0 3px 10px rgba(27,67,50,.06);
+      --radius:     14px;
+      --radius-sm:  8px;
+    }
+
+    html, body { height: 100%; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────── */
+
+    /* sidebar brand + nav (missing from admin-sidebar.css) */
+    .sidebar__brand {
+      display:flex; align-items:center; gap:.65rem;
+      padding:1.25rem 1.5rem;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      flex-shrink:0;
+    }
+    .sidebar__brand-icon {
+      width:38px; height:38px; background:rgba(255,255,255,.12);
+      border-radius:10px; display:flex; align-items:center;
+      justify-content:center; color:var(--sage); font-size:1rem; flex-shrink:0;
+    }
+    .sidebar__brand-text { font-size:.9rem; font-weight:700; color:#fff; line-height:1.2; }
+    .sidebar__brand-sub  { font-size:.68rem; color:rgba(255,255,255,.5); }
+    .sidebar__nav        { flex:1; overflow-y:auto; padding:1rem 0; }
+
     .sidebar {
       position: fixed;
       top: 0; left: 0; bottom: 0;
@@ -42,404 +73,617 @@
       background: var(--forest);
       display: flex;
       flex-direction: column;
-      z-index: 100;
-      transition: transform .3s var(--ease);
-    }
-    .sidebar__brand {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .sidebar__brand-icon {
-      width: 38px; height: 38px;
-      background: rgba(255,255,255,.12);
-      border-radius: 10px;
-      display: flex;
-      align-items: center; justify-content: center;
-      color: var(--sage);
-      font-size: 1rem;
-    }
-    .sidebar__brand-text { font-size: .9rem; font-weight: 700; color: #fff; line-height: 1.2; }
-    .sidebar__brand-sub  { font-size: .68rem; color: rgba(255,255,255,.5); }
-
-    .sidebar__nav { flex: 1; overflow-y: auto; padding: 1rem 0; }
-    .nav-section-label {
-      font-size: .64rem;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.3);
-      padding: .85rem 1.5rem .3rem;
-    }
-    .nav-item a {
-      display: flex;
-      align-items: center;
-      gap: .85rem;
-      padding: .62rem 1.5rem;
-      font-size: .85rem;
-      font-weight: 500;
-      color: rgba(255,255,255,.65);
-      text-decoration: none;
-      transition: color .2s, background .2s;
-      border-left: 3px solid transparent;
-    }
-    .nav-item a:hover, .nav-item.active a {
-      color: #fff;
-      background: rgba(255,255,255,.06);
-      border-left-color: var(--sage);
-    }
-    .nav-item.active a { color: var(--sage); }
-    .nav-item a i { width: 18px; text-align: center; font-size: .9rem; }
-    .nav-badge {
-      margin-left: auto;
-      background: var(--gold);
-      color: var(--forest);
-      font-size: .62rem;
-      font-weight: 700;
-      padding: .15rem .5rem;
-      border-radius: 10px;
-      min-width: 20px;
-      text-align: center;
+      z-index: 200;
+      transition: transform .32s var(--ease);
+      overflow: hidden;
     }
 
-    .sidebar__footer {
-      padding: 1rem 1.5rem;
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-    .sidebar__user {
+    .main-wrapper {
+      margin-left: var(--sidebar-w);
+      min-height: 100dvh;
       display: flex;
-      align-items: center;
-      gap: .75rem;
-      padding: .5rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background .2s;
+      flex-direction: column;
     }
-    .sidebar__user:hover { background: rgba(255,255,255,.06); }
-    .sidebar__user-avatar {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: flex;
-      align-items: center; justify-content: center;
-      color: #fff;
-      font-size: .9rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .sidebar__user-name  { font-size: .82rem; font-weight: 600; color: #fff; }
-    .sidebar__user-role  { font-size: .68rem; color: rgba(255,255,255,.45); }
-    .sidebar__logout {
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      font-size: .76rem;
-      color: rgba(255,255,255,.4);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: .4rem .5rem;
-      margin-top: .4rem;
-      width: 100%;
-      border-radius: 6px;
-      transition: color .2s, background .2s;
-    }
-    .sidebar__logout:hover { color: #fff; background: rgba(255,255,255,.06); }
 
-    /* ── HEADER ────────────────────────────────── */
+    /* ── Header ──────────────────────────────────────────────── */
     .header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: var(--sidebar-w);
-      right: 0;
       height: var(--header-h);
       background: var(--white);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 2rem;
-      z-index: 90;
+      padding: 0 1.75rem;
+      z-index: 100;
       box-shadow: var(--shadow-sm);
     }
-    .header__title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
-    .header__right { display: flex; align-items: center; gap: 1rem; }
-    .header__date  { font-size: .78rem; color: var(--muted); }
-    .header__site-link {
-      display: inline-flex;
+
+    .header__left { display: flex; align-items: center; gap: .875rem; }
+
+    .hamburger {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
       align-items: center;
-      gap: .35rem;
+      justify-content: center;
+      color: var(--text-mid);
+      font-size: 1.1rem;
+      transition: background 150ms ease;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hamburger:hover { background: var(--sand); }
+    }
+    .hamburger:active { transform: scale(0.97); }
+
+    .header__eyebrow {
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1px;
+    }
+
+    .header__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .header__date {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header__site-link {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .45rem .9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--text-mid);
+      text-decoration: none;
       font-size: .8rem;
       font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      padding: .4rem .85rem;
-      border: 1.5px solid var(--primary);
-      border-radius: 20px;
-      transition: all .2s;
+      transition: background 150ms ease, color 150ms ease, transform 200ms var(--ease);
     }
-    .header__site-link:hover { background: var(--primary); color: #fff; }
 
-    /* ── MAIN CONTENT ──────────────────────────── */
+    @media (hover: hover) and (pointer: fine) {
+      .header__site-link:hover { background: var(--sage-lt); color: var(--primary); border-color: rgba(82,183,136,.3); }
+    }
+    .header__site-link:active { transform: scale(0.97); }
+
+    /* Mobile overlay */
+    .sidebar-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(8,18,12,.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 199;
+      opacity: 0;
+      transition: opacity 260ms ease;
+      pointer-events: none;
+    }
+
+    /* ── Main Content ────────────────────────────────────────── */
     .main {
-      margin-left: var(--sidebar-w);
-      margin-top: var(--header-h);
-      padding: 2rem;
-      min-height: calc(100vh - var(--header-h));
+      flex: 1;
+      padding: 2rem 1.75rem 3rem;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
     }
-    .page-header { margin-bottom: 1.75rem; }
-    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--text); }
-    .page-header p { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
 
-    /* ── KPI GRID ──────────────────────────────── */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
+    /* ── Page header ─────────────────────────────────────────── */
+    .page-header {
       margin-bottom: 2rem;
     }
+
+    .page-header__eyebrow {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+      margin-bottom: .35rem;
+    }
+
+    .page-header__sub {
+      font-size: .88rem;
+      color: var(--muted);
+      font-family: 'Lora', serif;
+      font-style: italic;
+    }
+
+    /* ── KPI Grid ────────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.125rem;
+      margin-bottom: 1.75rem;
+    }
+
     .kpi-card {
       background: var(--white);
-      border-radius: 16px;
-      padding: 1.4rem 1.6rem;
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.375rem;
       display: flex;
       align-items: flex-start;
       gap: 1rem;
-      transition: transform .25s var(--ease), box-shadow .25s;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: default;
+      transition: box-shadow 220ms ease, transform 220ms var(--ease), border-color 220ms ease;
+      /* Stagger entrance */
+      opacity: 0;
+      animation: kpiIn 380ms var(--ease) forwards;
     }
-    .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    @keyframes kpiIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .kpi-card:nth-child(1) { animation-delay: 40ms; }
+    .kpi-card:nth-child(2) { animation-delay: 80ms; }
+    .kpi-card:nth-child(3) { animation-delay: 118ms; }
+    .kpi-card:nth-child(4) { animation-delay: 154ms; }
+    .kpi-card:nth-child(5) { animation-delay: 188ms; }
+    .kpi-card:nth-child(6) { animation-delay: 220ms; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kpi-card[href]:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+        border-color: rgba(82,183,136,.3);
+      }
+    }
+
     .kpi-icon {
-      width: 48px; height: 48px;
-      border-radius: 14px;
+      width: 44px; height: 44px;
+      border-radius: 12px;
       display: flex;
-      align-items: center; justify-content: center;
-      font-size: 1.15rem;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
       flex-shrink: 0;
     }
-    .kpi-icon--green  { background: var(--sage-lt);           color: var(--primary); }
-    .kpi-icon--gold   { background: rgba(196,154,108,.15);    color: var(--gold); }
-    .kpi-icon--blue   { background: rgba(37,99,235,.1);       color: var(--info); }
-    .kpi-icon--orange { background: rgba(217,119,6,.12);      color: var(--warning); }
-    .kpi-icon--red    { background: rgba(220,38,38,.1);       color: var(--danger); }
-    .kpi-icon--teal   { background: rgba(5,150,105,.1);       color: var(--success); }
-    .kpi-label { font-size: .75rem; color: var(--muted); font-weight: 500; margin-bottom: .25rem; }
-    .kpi-value { font-size: 1.75rem; font-weight: 700; color: var(--text); line-height: 1; }
-    .kpi-sub   { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
-    .kpi-alert { color: var(--warning); }
 
-    /* ── SECTION LAYOUT ────────────────────────── */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 1.5rem;
+    .kpi-icon--forest  { background: rgba(27,67,50,.1);   color: var(--forest);  }
+    .kpi-icon--sage    { background: var(--sage-lt);       color: var(--primary); }
+    .kpi-icon--gold    { background: var(--gold-lt);       color: #9a7040;        }
+    .kpi-icon--blue    { background: rgba(37,99,235,.1);   color: var(--info);    }
+    .kpi-icon--orange  { background: rgba(217,119,6,.1);   color: var(--warning); }
+    .kpi-icon--teal    { background: rgba(5,150,105,.1);   color: var(--success); }
+    .kpi-icon--red     { background: rgba(220,38,38,.08);  color: var(--danger);  }
+
+    .kpi-body { flex: 1; min-width: 0; }
+
+    .kpi-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: .25rem;
     }
+
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+
+    .kpi-sub {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi-sub--alert { color: var(--warning); font-weight: 600; }
+    .kpi-sub--danger { color: var(--danger); font-weight: 600; }
+
+    /* Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--sand) 25%, var(--border) 50%, var(--sand) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+      color: transparent !important;
+    }
+
+    .skeleton-val { width: 80px; height: 32px; display: block; border-radius: 6px; }
+    .skeleton-sub { width: 60px; height: 14px; display: block; border-radius: 4px; margin-top: 6px; }
+
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ── Dashboard Grid ──────────────────────────────────────── */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.375rem;
+    }
+
+    .dash-grid--full { grid-column: 1 / -1; }
+
+    /* ── Cards ───────────────────────────────────────────────── */
     .card {
       background: var(--white);
-      border-radius: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
+
     .card__header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.2rem 1.5rem;
+      padding: 1.125rem 1.375rem;
       border-bottom: 1px solid var(--border);
+      gap: .75rem;
     }
+
     .card__title {
-      font-size: .9rem;
-      font-weight: 700;
-      color: var(--text);
       display: flex;
       align-items: center;
-      gap: .5rem;
+      gap: .6rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--forest);
     }
-    .card__title i { color: var(--primary); }
+
+    .card__title-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--sage-lt);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .78rem;
+      flex-shrink: 0;
+    }
+
     .card__link {
       font-size: .78rem;
       font-weight: 600;
       color: var(--primary);
       text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms ease;
     }
-    .card__link:hover { text-decoration: underline; }
 
-    /* ── TABLE ─────────────────────────────────── */
-    .admin-table { width: 100%; border-collapse: collapse; }
-    .admin-table th {
-      font-size: .72rem;
+    @media (hover: hover) and (pointer: fine) {
+      .card__link:hover { color: var(--sage); }
+    }
+
+    .card__body { padding: 0; }
+
+    /* ── Badge pill ──────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .2rem .6rem;
+      border-radius: 99px;
+      font-size: .65rem;
       font-weight: 700;
-      letter-spacing: .06em;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .badge--orange  { background: rgba(217,119,6,.12);  color: var(--warning); }
+    .badge--green   { background: var(--sage-lt);        color: var(--primary); }
+    .badge--red     { background: rgba(220,38,38,.1);   color: var(--danger); }
+    .badge--gold    { background: var(--gold-lt);        color: #9a7040; }
+
+    /* counter badge on card title */
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px; height: 20px;
+      border-radius: 99px;
+      background: var(--gold);
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 700;
+      padding: 0 5px;
+    }
+
+    /* ── Tables ──────────────────────────────────────────────── */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .83rem; }
+
+    .tbl th {
+      text-align: left;
+      padding: .6rem 1.375rem;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--muted);
-      padding: .75rem 1rem;
-      text-align: left;
+      border-bottom: 1px solid var(--border);
       background: var(--cream);
-      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
-    .admin-table td {
-      padding: .85rem 1rem;
-      font-size: .84rem;
-      color: var(--text-mid);
+
+    .tbl td {
+      padding: .75rem 1.375rem;
       border-bottom: 1px solid var(--border);
+      color: var(--text-mid);
       vertical-align: middle;
     }
-    .admin-table tr:last-child td { border-bottom: none; }
-    .admin-table tr:hover td { background: rgba(82,183,136,.04); }
-    .truncate { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Status badges */
-    .badge {
-      display: inline-block;
-      font-size: .68rem;
-      font-weight: 700;
-      padding: .22rem .7rem;
-      border-radius: 20px;
-      letter-spacing: .04em;
+    .tbl tbody tr:last-child td { border-bottom: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tbl tbody tr:hover td { background: rgba(82,183,136,.03); }
     }
-    .badge--green   { background: var(--sage-lt);            color: var(--primary); }
-    .badge--orange  { background: rgba(217,119,6,.12);       color: var(--warning); }
-    .badge--red     { background: rgba(220,38,38,.1);        color: var(--danger); }
-    .badge--blue    { background: rgba(37,99,235,.1);        color: var(--info); }
-    .badge--gray    { background: var(--border);              color: var(--muted); }
 
-    /* Action buttons */
-    .action-btn {
-      background: none;
-      border: none;
+    .tbl-name { font-weight: 600; color: var(--text); font-size: .84rem; }
+    .tbl-sub  { font-size: .7rem; color: var(--muted); margin-top: 1px; }
+
+    /* Stars */
+    .stars { color: var(--gold); letter-spacing: .05em; }
+
+    /* ── Action buttons ──────────────────────────────────────── */
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid;
       cursor: pointer;
-      padding: .35rem .45rem;
-      border-radius: 6px;
-      font-size: .82rem;
-      transition: background .2s, color .2s;
+      font-size: .78rem;
+      transition: background 150ms ease, transform 200ms var(--ease);
+      touch-action: manipulation;
     }
-    .action-btn--approve { color: var(--success); }
-    .action-btn--approve:hover { background: rgba(5,150,105,.1); }
-    .action-btn--reject  { color: var(--danger); }
-    .action-btn--reject:hover  { background: rgba(220,38,38,.1); }
 
-    /* ── RIGHT COLUMN ──────────────────────────── */
-    .quick-actions { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.5rem; }
+    .act-btn:active { transform: scale(0.93); }
+
+    .act-btn--approve {
+      background: rgba(5,150,105,.08);
+      border-color: rgba(5,150,105,.2);
+      color: var(--success);
+    }
+
+    .act-btn--reject {
+      background: rgba(220,38,38,.07);
+      border-color: rgba(220,38,38,.2);
+      color: var(--danger);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .act-btn--approve:hover { background: rgba(5,150,105,.18); }
+      .act-btn--reject:hover  { background: rgba(220,38,38,.15); }
+    }
+
+    .act-btns { display: flex; gap: .4rem; }
+
+    /* ── Chart container ─────────────────────────────────────── */
+    .chart-wrap {
+      padding: 1.125rem 1.375rem 1.375rem;
+      position: relative;
+    }
+
+    .chart-wrap canvas { max-height: 220px; }
+
+    /* ── Empty state ─────────────────────────────────────────── */
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+      gap: .5rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty i { font-size: 1.5rem; opacity: .45; }
+    .empty p  { font-size: .82rem; }
+
+    /* ── Quick actions ───────────────────────────────────────── */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .875rem;
+      padding: 1.25rem 1.375rem;
+    }
+
     .quick-btn {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: .75rem;
-      padding: .75rem 1rem;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
+      justify-content: center;
+      gap: .6rem;
+      padding: 1.125rem .75rem;
+      border-radius: var(--radius-sm);
       background: var(--cream);
-      color: var(--text-mid);
+      border: 1px solid var(--border);
       text-decoration: none;
-      font-size: .84rem;
-      font-weight: 500;
-      transition: all .2s;
-    }
-    .quick-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--sage-lt); }
-    .quick-btn i { width: 18px; text-align: center; }
-
-    /* ── LOADING SKELETON ──────────────────────── */
-    @keyframes shimmer {
-      0%   { background-position: -400px 0; }
-      100% { background-position: 400px 0; }
-    }
-    .skeleton {
-      background: linear-gradient(90deg, #e8ede9 25%, #f2f6f3 50%, #e8ede9 75%);
-      background-size: 800px 100%;
-      animation: shimmer 1.6s infinite linear;
-      border-radius: 6px;
-    }
-    .skeleton-line { height: 14px; margin: 8px 0; }
-    .skeleton-val  { height: 32px; width: 80px; margin: 4px 0; }
-
-    /* ── EMPTY STATE ───────────────────────────── */
-    .empty-state {
+      color: var(--text-mid);
+      font-size: .78rem;
+      font-weight: 600;
       text-align: center;
-      padding: 2.5rem 1.5rem;
-      color: var(--muted);
+      line-height: 1.3;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 200ms var(--ease);
+      touch-action: manipulation;
     }
-    .empty-state i { font-size: 2.5rem; margin-bottom: .75rem; color: var(--border); display: block; }
-    .empty-state p { font-size: .85rem; }
 
-    @media (max-width: 1200px) { .dashboard-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 900px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main, .header { margin-left: 0; left: 0; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-btn i {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--sage-lt);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .88rem;
+      transition: background 150ms ease, color 150ms ease;
     }
-    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    @media (hover: hover) and (pointer: fine) {
+      .quick-btn:hover {
+        background: var(--white);
+        border-color: rgba(82,183,136,.35);
+        color: var(--forest);
+      }
+      .quick-btn:hover i {
+        background: var(--primary);
+        color: #fff;
+      }
+    }
+
+    .quick-btn:active { transform: scale(0.97); }
+
+    /* ── Candidaturas docs ───────────────────────────────────── */
+    .doc-pill {
+      display: inline-block;
+      background: rgba(37,99,235,.08);
+      color: var(--info);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin: 2px;
+      font-size: .68rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .doc-pill:hover { background: rgba(37,99,235,.16); }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .kpi-grid      { grid-template-columns: repeat(3, 1fr); }
+      .quick-grid    { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .main-wrapper  { margin-left: 0; }
+      .sidebar       { transform: translateX(-100%); }
+      .sidebar.open  { transform: translateX(0); box-shadow: 6px 0 48px rgba(0,0,0,.35); }
+      .sidebar-overlay { display: block; }
+      .sidebar-overlay.active { opacity: 1; pointer-events: auto; }
+      .hamburger     { display: flex; }
+      .header__date  { display: none; }
+      .kpi-grid      { grid-template-columns: repeat(2, 1fr); }
+      .dash-grid     { grid-template-columns: 1fr; }
+      .quick-grid    { grid-template-columns: repeat(2, 1fr); }
+      .main          { padding: 1.25rem 1rem 2rem; }
+      .header        { padding: 0 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid      { grid-template-columns: 1fr 1fr; }
+      .kpi-value     { font-size: 1.6rem; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .kpi-card, .card, .quick-btn, .act-btn, .header__site-link, .sidebar {
+        transition: none !important;
+        animation: none !important;
+      }
+      .kpi-card { opacity: 1 !important; transform: none !important; }
+      .skeleton  { animation: none !important; background: var(--sand); }
+    }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar__brand">
-      <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
-      <div>
-        <div class="sidebar__brand-text">Mantiqueira</div>
-        <div class="sidebar__brand-sub">Painel Administrativo</div>
+<!-- Overlay mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar__brand">
+    <div class="sidebar__brand-icon"><i class="fas fa-mountain"></i></div>
+    <div>
+      <div class="sidebar__brand-text">Mantiqueira</div>
+      <div class="sidebar__brand-sub">Painel Admin</div>
+    </div>
+  </div>
+  <div class="sidebar__nav">
+    <span class="nav-section-label">Visão Geral</span>
+    <div class="nav-item active"><a href="admin-dashboard.html"><span class="nav-icon"><i class="fas fa-home"></i></span><span class="nav-label">Dashboard</span></a></div>
+    <span class="nav-section-label">Gestão</span>
+    <div class="nav-item"><a href="admin/passeios.html"><span class="nav-icon"><i class="fas fa-map-marked-alt"></i></span><span class="nav-label">Passeios</span><span class="nav-badge" id="sidebarPendingTours" style="display:none">0</span></a></div>
+    <div class="nav-item"><a href="admin/bookings.html"><span class="nav-icon"><i class="fas fa-calendar-check"></i></span><span class="nav-label">Reservas</span></a></div>
+    <div class="nav-item"><a href="admin/reviews.html"><span class="nav-icon"><i class="fas fa-star"></i></span><span class="nav-label">Avaliações</span><span class="nav-badge" id="sidebarPendingReviews" style="display:none">0</span></a></div>
+    <span class="nav-section-label">Pessoas</span>
+    <div class="nav-item"><a href="admin/users.html"><span class="nav-icon"><i class="fas fa-users"></i></span><span class="nav-label">Usuários</span></a></div>
+    <span class="nav-section-label">Financeiro</span>
+    <div class="nav-item"><a href="admin/financial.html"><span class="nav-icon"><i class="fas fa-wallet"></i></span><span class="nav-label">Financeiro</span></a></div>
+    <span class="nav-section-label">Conteúdo</span>
+    <div class="nav-item"><a href="admin/blog.html"><span class="nav-icon"><i class="fas fa-newspaper"></i></span><span class="nav-label">Blog</span></a></div>
+    <span class="nav-section-label">Sistema</span>
+    <div class="nav-item"><a href="admin/settings.html"><span class="nav-icon"><i class="fas fa-cog"></i></span><span class="nav-label">Configurações</span></a></div>
+    <div class="nav-item"><a href="admin/support.html"><span class="nav-icon"><i class="fas fa-headset"></i></span><span class="nav-label">Suporte</span></a></div>
+  </div>
+  <div class="sidebar__footer">
+    <a href="index.html" target="_blank" rel="noopener" class="sidebar__site-btn"><i class="fas fa-globe"></i> Ver Site</a>
+    <div class="sidebar__user">
+      <div class="sidebar__user-avatar" id="adminInitials">A</div>
+      <div class="sidebar__user-info">
+        <div class="sidebar__user-name" id="adminName">Administrador</div>
+        <div class="sidebar__user-role">Admin</div>
       </div>
     </div>
+    <button class="sidebar__logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+  </div>
+</nav>
 
-    <div class="sidebar__nav">
-      <p class="nav-section-label">Principal</p>
-      <div class="nav-item active">
-        <a href="admin-dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/users.html"><i class="fas fa-users"></i> Usuários</a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/passeios.html"><i class="fas fa-map-marked-alt"></i> Passeios
-          <span class="nav-badge" id="sidebarPendingTours">0</span>
-        </a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/bookings.html"><i class="fas fa-calendar-check"></i> Reservas</a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/reviews.html"><i class="fas fa-star"></i> Avaliações
-          <span class="nav-badge" id="sidebarPendingReviews">0</span>
-        </a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/financial.html"><i class="fas fa-chart-line"></i> Financeiro</a>
-      </div>
+<div class="main-wrapper">
 
-      <p class="nav-section-label">Conteúdo</p>
-      <div class="nav-item">
-        <a href="admin/blog.html"><i class="fas fa-newspaper"></i> Blog</a>
-      </div>
-
-      <p class="nav-section-label">Sistema</p>
-      <div class="nav-item">
-        <a href="admin/settings.html"><i class="fas fa-cog"></i> Configurações</a>
-      </div>
-      <div class="nav-item">
-        <a href="admin/support.html"><i class="fas fa-headset"></i> Suporte</a>
-      </div>
-    </div>
-
-    <div class="sidebar__footer">
-      <div class="sidebar__user">
-        <div class="sidebar__user-avatar" id="adminInitials">A</div>
-        <div>
-          <div class="sidebar__user-name" id="adminName">Administrador</div>
-          <div class="sidebar__user-role">Admin</div>
-        </div>
-      </div>
-      <button class="sidebar__logout" id="logoutBtn">
-        <i class="fas fa-sign-out-alt"></i> Sair da conta
-      </button>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
+  <!-- Header -->
   <header class="header">
-    <span class="header__title" id="pageTitle">Dashboard</span>
+    <div class="header__left">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <div class="header__eyebrow">Painel Administrativo</div>
+        <div class="header__title" id="headerGreeting">Visão Geral</div>
+      </div>
+    </div>
     <div class="header__right">
       <span class="header__date" id="headerDate"></span>
       <a href="index.html" target="_blank" class="header__site-link">
@@ -448,266 +692,465 @@
     </div>
   </header>
 
-  <!-- MAIN -->
-  <main class="main">
+  <!-- Main -->
+  <main class="main" id="mainContent">
+
+    <!-- Page header -->
     <div class="page-header">
-      <h1>Visão Geral</h1>
-      <p id="greetingText">Carregando dados do painel...</p>
+      <div class="page-header__eyebrow">Resumo do dia</div>
+      <h1 id="greetingHeading">Bom dia, Admin</h1>
+      <p class="page-header__sub" id="greetingDate">Carregando dados...</p>
     </div>
 
     <!-- KPI Grid -->
     <div class="kpi-grid" id="kpiGrid">
-      <!-- Filled by JS -->
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--green"><i class="fas fa-users"></i></div><div><div class="kpi-label">Usuários</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--teal"><i class="fas fa-user-tie"></i></div><div><div class="kpi-label">Guias</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--blue"><i class="fas fa-map-marked-alt"></i></div><div><div class="kpi-label">Passeios Ativos</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--gold"><i class="fas fa-calendar-check"></i></div><div><div class="kpi-label">Reservas</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--green"><i class="fas fa-dollar-sign"></i></div><div><div class="kpi-label">Receita Total</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
-      <div class="kpi-card"><div class="kpi-icon kpi-icon--orange"><i class="fas fa-newspaper"></i></div><div><div class="kpi-label">Posts Publicados</div><div class="kpi-value skeleton skeleton-val"></div></div></div>
+      <!-- 6 skeleton cards -->
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--sage"><i class="fas fa-users"></i></div><div class="kpi-body"><div class="kpi-label">Usuários</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--forest"><i class="fas fa-map-marked-alt"></i></div><div class="kpi-body"><div class="kpi-label">Passeios Ativos</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--gold"><i class="fas fa-calendar-check"></i></div><div class="kpi-body"><div class="kpi-label">Reservas</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--teal"><i class="fas fa-dollar-sign"></i></div><div class="kpi-body"><div class="kpi-label">Receita Total</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--orange"><i class="fas fa-star"></i></div><div class="kpi-body"><div class="kpi-label">Avaliações</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
+      <div class="kpi-card"><div class="kpi-icon kpi-icon--blue"><i class="fas fa-newspaper"></i></div><div class="kpi-body"><div class="kpi-label">Blog</div><span class="skeleton skeleton-val"></span><span class="skeleton skeleton-sub"></span></div></div>
     </div>
 
-    <!-- Main grid -->
-    <div class="dashboard-grid">
+    <!-- Pending + Chart row -->
+    <div class="dash-grid" style="margin-bottom:1.375rem;">
 
-      <!-- Pending reviews -->
+      <!-- Avaliações pendentes -->
       <div class="card">
         <div class="card__header">
-          <span class="card__title"><i class="fas fa-star-half-alt"></i> Avaliações Pendentes</span>
-          <a href="admin/reviews.html" class="card__link">Ver todas</a>
+          <span class="card__title">
+            <span class="card__title-icon"><i class="fas fa-star-half-alt"></i></span>
+            Avaliações Pendentes
+            <span class="count-badge" id="reviewsBadge" style="display:none">0</span>
+          </span>
+          <a href="admin/reviews.html" class="card__link">Ver todas →</a>
         </div>
         <div id="reviewsSection">
-          <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>
+          <div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>
         </div>
       </div>
 
-      <!-- Right column -->
-      <div style="display:flex;flex-direction:column;gap:1.5rem;">
-
-        <!-- Pending tours -->
-        <div class="card">
-          <div class="card__header">
-            <span class="card__title"><i class="fas fa-map-marked-alt"></i> Passeios Pendentes</span>
-            <a href="admin/passeios.html" class="card__link">Ver todos</a>
-          </div>
-          <div id="toursSection">
-            <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>
-          </div>
+      <!-- Passeios pendentes -->
+      <div class="card">
+        <div class="card__header">
+          <span class="card__title">
+            <span class="card__title-icon"><i class="fas fa-map-marked-alt"></i></span>
+            Passeios Pendentes
+            <span class="count-badge" id="toursBadge" style="display:none">0</span>
+          </span>
+          <a href="admin/passeios.html" class="card__link">Ver todos →</a>
         </div>
-
-        <!-- Quick actions -->
-        <div class="card">
-          <div class="card__header">
-            <span class="card__title"><i class="fas fa-bolt"></i> Ações Rápidas</span>
-          </div>
-          <div class="quick-actions">
-            <a href="admin/blog.html" class="quick-btn"><i class="fas fa-plus"></i> Novo post no blog</a>
-            <a href="admin/users.html" class="quick-btn"><i class="fas fa-users"></i> Gerenciar usuários</a>
-            <a href="admin/financial.html" class="quick-btn"><i class="fas fa-money-bill-wave"></i> Processar repasses</a>
-            <a href="admin/passeios.html" class="quick-btn"><i class="fas fa-check-circle"></i> Aprovar passeios</a>
-          </div>
+        <div id="toursSection">
+          <div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>
         </div>
+      </div>
 
+      <!-- Gráfico de reservas + receita -->
+      <div class="card">
+        <div class="card__header">
+          <span class="card__title">
+            <span class="card__title-icon"><i class="fas fa-chart-line"></i></span>
+            Reservas — Últimos 6 meses
+          </span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="bookingsChart" aria-label="Gráfico de reservas dos últimos 6 meses"></canvas>
+        </div>
+      </div>
+
+      <!-- Receita mensal chart -->
+      <div class="card">
+        <div class="card__header">
+          <span class="card__title">
+            <span class="card__title-icon"><i class="fas fa-coins"></i></span>
+            Receita — Últimos 6 meses
+          </span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="revenueChart" aria-label="Gráfico de receita dos últimos 6 meses"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Candidaturas de guias -->
+    <div class="card dash-grid--full" style="margin-bottom:1.375rem;">
+      <div class="card__header">
+        <span class="card__title">
+          <span class="card__title-icon"><i class="fas fa-hiking"></i></span>
+          Solicitações de Guia
+          <span class="count-badge" id="candidaturasBadge" style="display:none">0</span>
+        </span>
+      </div>
+      <div id="candidaturasSection">
+        <div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Carregando...</p></div>
       </div>
     </div>
+
+    <!-- Ações rápidas -->
+    <div class="card">
+      <div class="card__header">
+        <span class="card__title">
+          <span class="card__title-icon"><i class="fas fa-bolt"></i></span>
+          Ações Rápidas
+        </span>
+      </div>
+      <div class="quick-grid">
+        <a href="admin/blog.html" class="quick-btn"><i class="fas fa-plus"></i>Novo Post no Blog</a>
+        <a href="admin/users.html" class="quick-btn"><i class="fas fa-users"></i>Gerenciar Usuários</a>
+        <a href="admin/financial.html" class="quick-btn"><i class="fas fa-money-bill-wave"></i>Processar Repasses</a>
+        <a href="admin/passeios.html" class="quick-btn"><i class="fas fa-check-circle"></i>Aprovar Passeios</a>
+      </div>
+    </div>
+
   </main>
+</div>
 
-  <script>
-  (() => {
-    const API       = 'http://localhost:3001';
-    const TOKEN_KEY = 'passeios-da-serra-token';
-    const USER_KEY  = 'passeios-da-serra-current-user';
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(() => {
+  const TOKEN_KEY = 'passeios-da-serra-token';
+  const USER_KEY  = 'passeios-da-serra-current-user';
 
-    function token() { return localStorage.getItem(TOKEN_KEY); }
-    function authHeader() { return { 'Authorization': `Bearer ${token()}`, 'Content-Type': 'application/json' }; }
+  const token   = () => localStorage.getItem(TOKEN_KEY);
+  const headers = () => ({ 'Authorization': `Bearer ${token()}`, 'Content-Type': 'application/json' });
 
-    function fmt(n) { return Number(n).toLocaleString('pt-BR'); }
-    function currency(n) { return Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
-    function formatDate(d) {
-      if (!d) return '—';
-      return new Date(d).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
-    }
+  const fmt      = n  => Number(n).toLocaleString('pt-BR');
+  const currency = n  => Number(n).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 
-    // ── Auth guard ───────────────────────────────────────────────
-    const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
-    if (!user || user.tipo_de_usuario !== 'admin') {
-      window.location.href = 'admin-login.html';
-    }
+  // ── Auth guard ─────────────────────────────────────────────────
+  const user = (() => { try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; } })();
+  if (!user || user.tipo_de_usuario !== 'admin') {
+    window.location.href = 'admin-login.html';
+  }
 
-    // ── Set user info ────────────────────────────────────────────
-    if (user) {
-      const initials = (user.nome_completo || 'A').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
-      document.getElementById('adminInitials').textContent = initials;
-      document.getElementById('adminName').textContent = user.nome_completo?.split(' ')[0] || 'Admin';
-    }
+  // ── User info ──────────────────────────────────────────────────
+  if (user) {
+    const parts    = (user.nome_completo || 'Admin').split(' ');
+    const initials = parts.slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const first    = parts[0];
 
-    // ── Header date ──────────────────────────────────────────────
-    document.getElementById('headerDate').textContent =
-      new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('adminInitials').textContent = initials;
+    document.getElementById('adminName').textContent     = first;
 
-    const hour = new Date().getHours();
+    const hour     = new Date().getHours();
     const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
-    document.getElementById('greetingText').textContent =
-      `${greeting}, ${user?.nome_completo?.split(' ')[0] || 'Admin'}! Aqui está um resumo do dia.`;
+    document.getElementById('greetingHeading').textContent = `${greeting}, ${first}`;
+  }
 
-    // ── Logout ───────────────────────────────────────────────────
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-      window.location.href = 'admin-login.html';
-    });
+  // ── Header date ────────────────────────────────────────────────
+  document.getElementById('headerDate').textContent =
+    new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
 
-    // ── Load stats ───────────────────────────────────────────────
-    async function loadStats() {
-      try {
-        const res = await fetch(`${API}/api/admin/stats`, { headers: authHeader() });
-        if (res.status === 401 || res.status === 403) { window.location.href = 'admin-login.html'; return; }
-        const s = await res.json();
-        if (!res.ok) throw new Error(s.message || `HTTP ${res.status}`);
+  document.getElementById('greetingDate').textContent =
+    new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 
-        document.getElementById('kpiGrid').innerHTML = `
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--green"><i class="fas fa-users"></i></div>
-            <div>
-              <div class="kpi-label">Usuários Cadastrados</div>
-              <div class="kpi-value">${fmt(s.usuarios.total)}</div>
-              <div class="kpi-sub">${fmt(s.usuarios.guias)} guias</div>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--blue"><i class="fas fa-map-marked-alt"></i></div>
-            <div>
-              <div class="kpi-label">Passeios Ativos</div>
-              <div class="kpi-value">${fmt(s.passeios.ativos)}</div>
-              <div class="kpi-sub ${s.passeios.pendentes > 0 ? 'kpi-alert' : ''}">${fmt(s.passeios.pendentes)} pendentes</div>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--gold"><i class="fas fa-calendar-check"></i></div>
-            <div>
-              <div class="kpi-label">Reservas Confirmadas</div>
-              <div class="kpi-value">${fmt(s.reservas.confirmadas)}</div>
-              <div class="kpi-sub">${fmt(s.reservas.total)} total</div>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--green"><i class="fas fa-dollar-sign"></i></div>
-            <div>
-              <div class="kpi-label">Receita Total</div>
-              <div class="kpi-value">${currency(s.financeiro.receita_total)}</div>
-              <div class="kpi-sub">${currency(s.financeiro.receita_mes)} este mês</div>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--orange"><i class="fas fa-star"></i></div>
-            <div>
-              <div class="kpi-label">Avaliações</div>
-              <div class="kpi-value">${fmt(s.avaliacoes.total)}</div>
-              <div class="kpi-sub ${s.avaliacoes.pendentes > 0 ? 'kpi-alert' : ''}">${fmt(s.avaliacoes.pendentes)} aguardando</div>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon kpi-icon--teal"><i class="fas fa-newspaper"></i></div>
-            <div>
-              <div class="kpi-label">Posts no Blog</div>
-              <div class="kpi-value">${fmt(s.blog.publicados)}</div>
-              <div class="kpi-sub">${fmt(s.blog.rascunhos)} rascunhos</div>
-            </div>
-          </div>
-        `;
+  // ── Sidebar toggle (mobile) ────────────────────────────────────
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const hamburger = document.getElementById('hamburgerBtn');
 
-        // Update sidebar badges
-        document.getElementById('sidebarPendingTours').textContent   = s.passeios.pendentes;
-        document.getElementById('sidebarPendingReviews').textContent = s.avaliacoes.pendentes;
-        if (s.passeios.pendentes   === 0) document.getElementById('sidebarPendingTours').style.display   = 'none';
-        if (s.avaliacoes.pendentes === 0) document.getElementById('sidebarPendingReviews').style.display = 'none';
-      } catch (err) {
-        const msg = err?.message?.includes('fetch') || err instanceof TypeError
-          ? 'Backend offline — inicie o servidor na porta 3001.'
-          : `Erro ao carregar dados: ${err.message}`;
-        document.getElementById('greetingText').textContent = msg;
-        document.getElementById('kpiGrid').innerHTML = `<div style="grid-column:1/-1;padding:1.5rem;background:#fef2f2;border-radius:12px;color:#dc2626;font-size:.9rem;"><i class="fas fa-exclamation-triangle"></i> ${msg}</div>`;
+  const openSidebar  = () => { sidebar.classList.add('open'); overlay.classList.add('active'); hamburger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+  const closeSidebar = () => { sidebar.classList.remove('open'); overlay.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+
+  hamburger?.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+  overlay?.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', e => e.key === 'Escape' && closeSidebar());
+
+  // ── Logout ─────────────────────────────────────────────────────
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    window.location.href = 'admin-login.html';
+  });
+
+  // ── Load KPIs ─────────────────────────────────────────────────
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/admin/stats', { headers: headers() });
+      if (res.status === 401 || res.status === 403) { window.location.href = 'admin-login.html'; return; }
+      const s = await res.json();
+      if (!res.ok) throw new Error(s.message || `HTTP ${res.status}`);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <a href="admin/users.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--sage"><i class="fas fa-users"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Usuários Cadastrados</div>
+            <div class="kpi-value">${fmt(s.usuarios.total)}</div>
+            <div class="kpi-sub">${fmt(s.usuarios.guias)} guias ativos</div>
+          </div>
+        </a>
+        <a href="admin/passeios.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--forest"><i class="fas fa-map-marked-alt"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Passeios Ativos</div>
+            <div class="kpi-value">${fmt(s.passeios.ativos)}</div>
+            <div class="kpi-sub ${s.passeios.pendentes > 0 ? 'kpi-sub--alert' : ''}">${fmt(s.passeios.pendentes)} pendentes aprovação</div>
+          </div>
+        </a>
+        <a href="admin/bookings.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--gold"><i class="fas fa-calendar-check"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Reservas Confirmadas</div>
+            <div class="kpi-value">${fmt(s.reservas.confirmadas)}</div>
+            <div class="kpi-sub">${fmt(s.reservas.total)} reservas total</div>
+          </div>
+        </a>
+        <a href="admin/financial.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--teal"><i class="fas fa-dollar-sign"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Receita Total</div>
+            <div class="kpi-value">${currency(s.financeiro.receita_total)}</div>
+            <div class="kpi-sub">${currency(s.financeiro.receita_mes)} este mês</div>
+          </div>
+        </a>
+        <a href="admin/reviews.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--orange"><i class="fas fa-star"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Avaliações</div>
+            <div class="kpi-value">${fmt(s.avaliacoes.total)}</div>
+            <div class="kpi-sub ${s.avaliacoes.pendentes > 0 ? 'kpi-sub--alert' : ''}">${fmt(s.avaliacoes.pendentes)} aguardando aprovação</div>
+          </div>
+        </a>
+        <a href="admin/blog.html" class="kpi-card">
+          <div class="kpi-icon kpi-icon--blue"><i class="fas fa-newspaper"></i></div>
+          <div class="kpi-body">
+            <div class="kpi-label">Posts no Blog</div>
+            <div class="kpi-value">${fmt(s.blog.publicados)}</div>
+            <div class="kpi-sub">${fmt(s.blog.rascunhos)} rascunhos</div>
+          </div>
+        </a>
+      `;
+
+      // Sidebar badges
+      const ptEl = document.getElementById('sidebarPendingTours');
+      const prEl = document.getElementById('sidebarPendingReviews');
+      if (s.passeios.pendentes > 0) { ptEl.textContent = s.passeios.pendentes; ptEl.style.display = ''; } else { ptEl.style.display = 'none'; }
+      if (s.avaliacoes.pendentes > 0) { prEl.textContent = s.avaliacoes.pendentes; prEl.style.display = ''; } else { prEl.style.display = 'none'; }
+
+    } catch (err) {
+      document.getElementById('kpiGrid').innerHTML =
+        `<div style="grid-column:1/-1;padding:1.5rem;background:#fef2f2;border-radius:12px;color:#dc2626;font-size:.87rem;">
+          <i class="fas fa-exclamation-triangle"></i> Erro ao carregar dados: ${err.message}
+         </div>`;
+    }
+  }
+
+  // ── Load Chart ─────────────────────────────────────────────────
+  async function loadChart() {
+    try {
+      const res  = await fetch('/api/admin/dashboard-chart', { headers: headers() });
+      const data = await res.json();
+      if (!res.ok || !data.labels) return;
+
+      const commonOpts = {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: 'Poppins', size: 11 }, color: '#7A8A80' } },
+          y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: 'Poppins', size: 11 }, color: '#7A8A80' } },
+        },
+      };
+
+      new Chart(document.getElementById('bookingsChart'), {
+        type: 'bar',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: 'Reservas',
+            data: data.reservas,
+            backgroundColor: 'rgba(82,183,136,.25)',
+            borderColor: '#40916C',
+            borderWidth: 1.5,
+            borderRadius: 6,
+          }]
+        },
+        options: { ...commonOpts, scales: { ...commonOpts.scales, y: { ...commonOpts.scales.y, ticks: { ...commonOpts.scales.y.ticks, stepSize: 1 } } } },
+      });
+
+      new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: 'Receita (R$)',
+            data: data.receita,
+            borderColor: '#C49A6C',
+            backgroundColor: 'rgba(196,154,108,.12)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#C49A6C',
+            pointRadius: 4,
+            pointHoverRadius: 6,
+          }]
+        },
+        options: {
+          ...commonOpts,
+          scales: {
+            ...commonOpts.scales,
+            y: {
+              ...commonOpts.scales.y,
+              ticks: {
+                ...commonOpts.scales.y.ticks,
+                callback: v => 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 0 }),
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => 'R$ ' + Number(ctx.raw).toLocaleString('pt-BR', { minimumFractionDigits: 2 }),
+              }
+            }
+          },
+        },
+      });
+    } catch (e) { /* silently ignore chart errors */ }
+  }
+
+  // ── Load Pending Reviews ───────────────────────────────────────
+  async function loadReviews() {
+    const sec   = document.getElementById('reviewsSection');
+    const badge = document.getElementById('reviewsBadge');
+    try {
+      const res  = await fetch('/api/admin/avaliacoes?status=pendente_aprovacao&limite=6', { headers: headers() });
+      const data = await res.json();
+      if (!res.ok) throw new Error();
+      const list = data.avaliacoes || [];
+      if (!list.length) {
+        sec.innerHTML = '<div class="empty"><i class="fas fa-check-circle" style="color:#059669"></i><p>Nenhuma avaliação pendente</p></div>';
+        return;
       }
+      badge.textContent = list.length; badge.style.display = '';
+      const stars = n => '<span class="stars">' + '★'.repeat(n) + '<span style="opacity:.25">' + '★'.repeat(5-n) + '</span></span>';
+      sec.innerHTML = `<table class="tbl">
+        <thead><tr><th>Usuário / Passeio</th><th>Nota</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody>${list.map(a => `<tr>
+          <td>
+            <div class="tbl-name">${a.usuario?.nome_completo || '—'}</div>
+            <div class="tbl-sub">${a.passeio?.titulo || '—'}</div>
+          </td>
+          <td>${stars(a.nota)}</td>
+          <td><span class="badge badge--orange">Pendente</span></td>
+          <td><div class="act-btns">
+            <button class="act-btn act-btn--approve" onclick="approveReview(${a.id})" title="Aprovar avaliação" aria-label="Aprovar avaliação"><i class="fas fa-check"></i></button>
+            <button class="act-btn act-btn--reject"  onclick="rejectReview(${a.id})"  title="Rejeitar avaliação" aria-label="Rejeitar avaliação"><i class="fas fa-times"></i></button>
+          </div></td>
+        </tr>`).join('')}</tbody>
+      </table>`;
+    } catch {
+      sec.innerHTML = '<div class="empty"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar avaliações</p></div>';
     }
+  }
 
-    // ── Load pending reviews ─────────────────────────────────────
-    async function loadReviews() {
-      try {
-        const res  = await fetch(`${API}/api/admin/avaliacoes?status=pendente_aprovacao&limite=8`, { headers: authHeader() });
-        const data = await res.json();
-        const sec  = document.getElementById('reviewsSection');
-        if (!data.avaliacoes?.length) {
-          sec.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>Nenhuma avaliação pendente!</p></div>';
-          return;
-        }
-        const rows = data.avaliacoes.map(a => `
-          <tr>
-            <td>
-              <div style="font-weight:600;font-size:.83rem;color:var(--text)">${a.usuario?.nome_completo || '—'}</div>
-              <div style="font-size:.72rem;color:var(--muted)" class="truncate">${a.passeio?.titulo || '—'}</div>
-            </td>
-            <td>${'★'.repeat(a.nota)}${'☆'.repeat(5 - a.nota)}</td>
-            <td><span class="badge badge--orange">Pendente</span></td>
-            <td>
-              <button class="action-btn action-btn--approve" onclick="approveReview(${a.id})" title="Aprovar"><i class="fas fa-check"></i></button>
-              <button class="action-btn action-btn--reject"  onclick="rejectReview(${a.id})"  title="Rejeitar"><i class="fas fa-times"></i></button>
-            </td>
-          </tr>`).join('');
-        sec.innerHTML = `<table class="admin-table">
-          <thead><tr><th>Usuário / Passeio</th><th>Nota</th><th>Status</th><th>Ação</th></tr></thead>
-          <tbody>${rows}</tbody></table>`;
-      } catch { document.getElementById('reviewsSection').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar avaliações.</p></div>'; }
+  // ── Load Pending Tours ─────────────────────────────────────────
+  async function loadTours() {
+    const sec   = document.getElementById('toursSection');
+    const badge = document.getElementById('toursBadge');
+    try {
+      const res  = await fetch('/api/admin/passeios?status=pendente_aprovacao&limite=6', { headers: headers() });
+      const data = await res.json();
+      if (!res.ok) throw new Error();
+      const list = data.passeios || [];
+      if (!list.length) {
+        sec.innerHTML = '<div class="empty"><i class="fas fa-check-circle" style="color:#059669"></i><p>Nenhum passeio pendente</p></div>';
+        return;
+      }
+      badge.textContent = list.length; badge.style.display = '';
+      sec.innerHTML = `<table class="tbl">
+        <thead><tr><th>Passeio / Guia</th><th>Ação</th></tr></thead>
+        <tbody>${list.map(p => `<tr>
+          <td>
+            <div class="tbl-name">${p.titulo}</div>
+            <div class="tbl-sub">${p.guia?.nome_publico || '—'}</div>
+          </td>
+          <td><div class="act-btns">
+            <button class="act-btn act-btn--approve" onclick="approveTour(${p.id})" title="Aprovar passeio" aria-label="Aprovar passeio"><i class="fas fa-check"></i></button>
+            <button class="act-btn act-btn--reject"  onclick="rejectTour(${p.id})"  title="Rejeitar passeio" aria-label="Rejeitar passeio"><i class="fas fa-times"></i></button>
+          </div></td>
+        </tr>`).join('')}</tbody>
+      </table>`;
+    } catch {
+      sec.innerHTML = '<div class="empty"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar passeios</p></div>';
     }
+  }
 
-    // ── Load pending tours ───────────────────────────────────────
-    async function loadTours() {
-      try {
-        const res  = await fetch(`${API}/api/admin/passeios?status=pendente_aprovacao&limite=6`, { headers: authHeader() });
-        const data = await res.json();
-        const sec  = document.getElementById('toursSection');
-        if (!data.passeios?.length) {
-          sec.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>Nenhum passeio pendente!</p></div>';
-          return;
-        }
-        const rows = data.passeios.map(p => `
-          <tr>
-            <td>
-              <div style="font-weight:600;font-size:.83rem;color:var(--text)" class="truncate">${p.titulo}</div>
-              <div style="font-size:.72rem;color:var(--muted)">${p.guia?.nome_publico || '—'}</div>
-            </td>
-            <td>
-              <button class="action-btn action-btn--approve" onclick="approveTour(${p.id})" title="Aprovar"><i class="fas fa-check"></i></button>
-              <button class="action-btn action-btn--reject"  onclick="rejectTour(${p.id})"  title="Rejeitar"><i class="fas fa-times"></i></button>
-            </td>
-          </tr>`).join('');
-        sec.innerHTML = `<table class="admin-table">
-          <thead><tr><th>Passeio</th><th>Ação</th></tr></thead>
-          <tbody>${rows}</tbody></table>`;
-      } catch { document.getElementById('toursSection').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar passeios.</p></div>'; }
+  // ── Load Candidaturas ──────────────────────────────────────────
+  async function loadCandidaturas() {
+    const sec   = document.getElementById('candidaturasSection');
+    const badge = document.getElementById('candidaturasBadge');
+    try {
+      const res  = await fetch('/api/admin/candidaturas?status=pendente', { headers: headers() });
+      if (!res.ok) throw new Error();
+      const list = await res.json();
+      if (!list.length) {
+        sec.innerHTML = '<div class="empty"><i class="fas fa-check-circle" style="color:#059669"></i><p>Nenhuma solicitação pendente de guia</p></div>';
+        return;
+      }
+      badge.textContent = list.length; badge.style.display = '';
+      const rows = list.map(c => {
+        const docs = c.documentos?.length
+          ? c.documentos.map(d => `<a class="doc-pill" href="/uploads/${d.url_arquivo.replace('uploads/','')}" target="_blank" rel="noopener">${d.tipo_documento.replace(/_/g,' ')}</a>`).join('')
+          : '<span style="color:var(--muted);font-size:.72rem">Sem documentos</span>';
+        const bio = c.bio_publica ? `<div class="tbl-sub" style="margin-top:3px;max-width:280px">${c.bio_publica.substring(0,160)}${c.bio_publica.length>160?'…':''}</div>` : '';
+        const cadastur = c.numero_cadastur ? `<span class="badge badge--green" style="margin-top:3px">CADASTUR ${c.numero_cadastur}</span>` : '';
+        return `<tr>
+          <td><div class="tbl-name">${c.nome_publico}</div>${bio}</td>
+          <td><div style="font-size:.82rem">${c.usuario?.email||'—'}</div><div class="tbl-sub">${c.usuario?.telefone||''}</div></td>
+          <td>${docs}<div style="margin-top:4px">${cadastur}</div></td>
+          <td><div class="tbl-sub">${new Date(c.criado_em).toLocaleDateString('pt-BR')}</div></td>
+          <td><div class="act-btns">
+            <button class="act-btn act-btn--approve" onclick="handleCandidatura(${c.id},'aprovar')" title="Aprovar candidatura" aria-label="Aprovar candidatura de ${c.nome_publico}"><i class="fas fa-check"></i></button>
+            <button class="act-btn act-btn--reject"  onclick="handleCandidatura(${c.id},'rejeitar')" title="Rejeitar candidatura" aria-label="Rejeitar candidatura de ${c.nome_publico}"><i class="fas fa-times"></i></button>
+          </div></td>
+        </tr>`;
+      }).join('');
+      sec.innerHTML = `<table class="tbl">
+        <thead><tr><th>Solicitante</th><th>Contato</th><th>Documentos</th><th>Data</th><th>Ação</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    } catch {
+      sec.innerHTML = '<div class="empty"><i class="fas fa-exclamation-triangle"></i><p>Erro ao carregar candidaturas</p></div>';
     }
+  }
 
-    // ── Actions ──────────────────────────────────────────────────
-    window.approveReview = async (id) => {
-      await fetch(`${API}/api/admin/avaliacoes/${id}`, { method:'PATCH', headers: authHeader(), body: JSON.stringify({ status:'aprovada' }) });
-      loadReviews(); loadStats();
-    };
-    window.rejectReview = async (id) => {
-      await fetch(`${API}/api/admin/avaliacoes/${id}`, { method:'PATCH', headers: authHeader(), body: JSON.stringify({ status:'rejeitada' }) });
-      loadReviews(); loadStats();
-    };
-    window.approveTour = async (id) => {
-      await fetch(`${API}/api/admin/passeios/${id}/status`, { method:'PATCH', headers: authHeader(), body: JSON.stringify({ status:'ativo' }) });
-      loadTours(); loadStats();
-    };
-    window.rejectTour = async (id) => {
-      await fetch(`${API}/api/admin/passeios/${id}/status`, { method:'PATCH', headers: authHeader(), body: JSON.stringify({ status:'rejeitado' }) });
-      loadTours(); loadStats();
-    };
+  // ── Action handlers ────────────────────────────────────────────
+  window.approveReview = async (id) => {
+    await fetch(`/api/admin/avaliacoes/${id}`, { method:'PATCH', headers: headers(), body: JSON.stringify({ status:'aprovada' }) });
+    loadReviews(); loadStats();
+  };
+  window.rejectReview = async (id) => {
+    await fetch(`/api/admin/avaliacoes/${id}`, { method:'PATCH', headers: headers(), body: JSON.stringify({ status:'rejeitada' }) });
+    loadReviews(); loadStats();
+  };
+  window.approveTour = async (id) => {
+    await fetch(`/api/admin/passeios/${id}/status`, { method:'PATCH', headers: headers(), body: JSON.stringify({ status:'ativo' }) });
+    loadTours(); loadStats();
+  };
+  window.rejectTour = async (id) => {
+    await fetch(`/api/admin/passeios/${id}/status`, { method:'PATCH', headers: headers(), body: JSON.stringify({ status:'rejeitado' }) });
+    loadTours(); loadStats();
+  };
+  window.handleCandidatura = async (id, acao) => {
+    if (!confirm(`${acao === 'aprovar' ? 'Aprovar' : 'Rejeitar'} esta solicitação?`)) return;
+    const res  = await fetch(`/api/admin/candidaturas/${id}`, { method:'PATCH', headers: headers(), body: JSON.stringify({ acao }) });
+    const data = await res.json();
+    alert(data.message);
+    loadCandidaturas();
+  };
 
-    // ── Init ─────────────────────────────────────────────────────
-    loadStats();
-    loadReviews();
-    loadTours();
-  })();
-  </script>
+  // ── Init ───────────────────────────────────────────────────────
+  loadStats();
+  loadReviews();
+  loadTours();
+  loadCandidaturas();
+  loadChart();
+
+})();
+</script>
 </body>
 </html>

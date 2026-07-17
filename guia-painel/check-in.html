@@ -1,183 +1,221 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check-in de Clientes - Painel do Guia - Passeios da Serra</title>
+    <meta name="robots" content="noindex">
+    <title>Check-in de Clientes — Painel do Guia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/admin.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="stylesheet" href="../assets/css/animation.css">
-    <link rel="stylesheet" href="css/guia-painel.css">
-    <link rel="stylesheet" href="css/guia-check-in.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
     <link rel="stylesheet" href="css/guia-painel-v2.css">
+    <link rel="stylesheet" href="css/guide-sidebar.css">
+    <link rel="stylesheet" href="css/check-in-v2.css">
 </head>
 <body class="guide-panel-body">
-    <!-- Overlay da sidebar -->
-    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
-        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="guide-sidebar-profile-block">
-            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
-            <span class="guide-sidebar-name">Guia</span>
-            <span class="guide-sidebar-badge">Guia Verificado</span>
-        </div>
-        <ul class="guide-sidebar-nav">
-            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
-            <li><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
-            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
-            <li class="active"><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
-            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
-            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
-            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
-            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
-            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
-        </ul>
-        <div class="guide-sidebar-footer">
-            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
-            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
-        </div>
-    </nav>
+<!-- Toast -->
+<div id="ciToastContainer" class="ci-toast-container" aria-live="polite" aria-atomic="false"></div>
 
-    <header class="guide-panel-header">
-        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="guide-header-title">Check-in de Clientes</div>
-        <div class="guide-header-actions">
-            <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens">
-                <i class="fas fa-comments"></i>
-            </a>
-            </div>
-    </header>
+<!-- Sidebar overlay -->
+<div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <main class="admin-main guide-main-content" id="guideMainContent">
-        <div class="container-fluid">
-            <div class="admin-page-header">
-                <h1>Check-in de Clientes</h1>
-                <p class="text-muted">Confirme a presença dos participantes inserindo o código de reserva deles.</p>
-            </div>
+<!-- Sidebar -->
+<nav class="guide-sidebar" id="guideSidebar" aria-label="Menu do guia" aria-hidden="true">
+    <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+        <i class="fas fa-times"></i>
+    </button>
+    <div class="guide-sidebar-profile-block">
+        <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar" id="gpSidebarAvatar">
+        <span class="guide-sidebar-name" id="gpSidebarName">Guia</span>
+        <span class="guide-sidebar-badge">Guia Verificado</span>
+    </div>
+    <ul class="guide-sidebar-nav">
+        <li><a href="dashboard.html"><span class="gs-icon"><i class="fas fa-tachometer-alt"></i></span><span>Painel Inicial</span></a></li>
+        <li><a href="meus-passeios.html"><span class="gs-icon"><i class="fas fa-map-signs"></i></span><span>Meus Passeios</span></a></li>
+        <li><a href="minhas-reservas.html"><span class="gs-icon"><i class="fas fa-calendar-alt"></i></span><span>Minhas Reservas</span></a></li>
+        <li><a href="check-in.html"><span class="gs-icon"><i class="fas fa-qrcode"></i></span><span>Check-in de Clientes</span></a></li>
+        <li><a href="calendario-guia.html"><span class="gs-icon"><i class="fas fa-calendar-day"></i></span><span>Meu Calendário</span></a></li>
+        <li><a href="meu-financeiro.html"><span class="gs-icon"><i class="fas fa-wallet"></i></span><span>Meu Financeiro</span></a></li>
+        <li><a href="minhas-avaliacoes-guia.html"><span class="gs-icon"><i class="fas fa-star-half-alt"></i></span><span>Minhas Avaliações</span></a></li>
+        <li><a href="mensagens-guia.html"><span class="gs-icon"><i class="fas fa-comments"></i></span><span>Mensagens</span></a></li>
+        <li><a href="editar-perfil-guia.html"><span class="gs-icon"><i class="fas fa-user-edit"></i></span><span>Editar Perfil de Guia</span></a></li>
+    </ul>
+    <div class="guide-sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Ver Site</a>
+        <a href="#" id="guideLogoutButton"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </div>
+</nav>
 
-            <!-- Formulário de verificação de código -->
-            <div class="checkin-card" id="checkinFormCard">
-                <div class="checkin-icon">
-                    <i class="fas fa-qrcode"></i>
+<!-- Header -->
+<header class="guide-panel-header">
+    <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="guide-header-title">Check-in de Clientes</div>
+    <div class="guide-header-actions">
+        <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens">
+            <i class="fas fa-comments"></i>
+        </a>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="admin-main guide-main-content" id="guideMainContent">
+    <div class="container-fluid">
+        <div class="ci-wrap">
+
+            <!-- Hero -->
+            <div class="ci-hero">
+                <div class="ci-hero-inner">
+                    <div>
+                        <div class="ci-hero-eyebrow">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Painel do Guia
+                        </div>
+                        <h1 class="ci-hero-title">Check-in de Clientes</h1>
+                        <p class="ci-hero-sub">Confirme a presença dos participantes pelo código de reserva.</p>
+                    </div>
+                    <div class="ci-hero-qr" aria-hidden="true">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12v.01M12 4h.01M4 4h4v4H4V4zm12 0h4v4h-4V4zM4 16h4v4H4v-4z"/></svg>
+                    </div>
                 </div>
-                <h2>Inserir Código de Reserva</h2>
-                <p class="checkin-hint">Peça ao cliente para mostrar o código na página de confirmação do pagamento.</p>
+            </div>
 
-                <form id="checkinForm" class="checkin-form" autocomplete="off">
-                    <div class="checkin-input-group">
+            <!-- Check-in form card -->
+            <div class="ci-form-card" id="checkinFormCard">
+                <div class="ci-form-icon" aria-hidden="true">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12v.01M12 4h.01M4 4h4v4H4V4zm12 0h4v4h-4V4zM4 16h4v4H4v-4z"/></svg>
+                </div>
+                <h2 class="ci-form-title">Inserir Código de Reserva</h2>
+                <p class="ci-form-hint">Peça ao cliente para mostrar o código exibido na confirmação de pagamento.</p>
+
+                <form id="checkinForm" autocomplete="off" novalidate>
+                    <div class="ci-input-row">
                         <input
                             type="text"
                             id="codigoInput"
-                            class="checkin-code-input"
+                            class="ci-code-input"
                             placeholder="Ex: RSV-A1B2C3D4"
                             maxlength="20"
                             autocomplete="off"
                             spellcheck="false"
+                            autocapitalize="characters"
+                            aria-label="Código de reserva"
                         >
-                        <button type="submit" class="btn btn-primary btn-verify" id="btnVerificar">
-                            <i class="fas fa-search"></i> Verificar
+                        <button type="submit" class="ci-btn ci-btn-primary" id="btnVerificar">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            Verificar
                         </button>
                     </div>
-                    <div id="checkinFormError" class="checkin-form-error" style="display:none;"></div>
+                    <div id="checkinFormError" class="ci-form-error" style="display:none;" role="alert"></div>
                 </form>
             </div>
 
-            <!-- Card de resultado da verificação -->
-            <div class="checkin-result-card" id="checkinResultCard" style="display:none;">
-                <div class="checkin-result-header" id="checkinResultHeader">
-                    <!-- preenchido pelo JS -->
-                </div>
-                <div class="checkin-result-body">
-                    <div class="checkin-detail-grid">
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-hiking"></i> Passeio</span>
-                            <span class="checkin-detail-value" id="resultPasseio">—</span>
+            <!-- Result card (hidden initially) -->
+            <div class="ci-result-card" id="checkinResultCard" style="display:none;">
+                <!-- Banner filled by JS -->
+                <div id="checkinResultHeader"></div>
+
+                <div class="ci-result-body">
+                    <div class="ci-detail-grid">
+                        <div>
+                            <p class="ci-detail-label">Passeio</p>
+                            <p class="ci-detail-value" id="resultPasseio">—</p>
                         </div>
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-calendar-day"></i> Data e Hora</span>
-                            <span class="checkin-detail-value" id="resultData">—</span>
+                        <div>
+                            <p class="ci-detail-label">Data e Hora</p>
+                            <p class="ci-detail-value" id="resultData">—</p>
                         </div>
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-users"></i> Participantes</span>
-                            <span class="checkin-detail-value" id="resultParticipantes">—</span>
+                        <div>
+                            <p class="ci-detail-label">Cliente</p>
+                            <p class="ci-detail-value" id="resultCliente">—</p>
                         </div>
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-user"></i> Cliente</span>
-                            <span class="checkin-detail-value" id="resultCliente">—</span>
+                        <div>
+                            <p class="ci-detail-label">Participantes</p>
+                            <p class="ci-detail-value" id="resultParticipantes">—</p>
                         </div>
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-money-bill-wave"></i> Valor</span>
-                            <span class="checkin-detail-value" id="resultValor">—</span>
+                        <div>
+                            <p class="ci-detail-label">Valor</p>
+                            <p class="ci-detail-value big" id="resultValor">—</p>
                         </div>
-                        <div class="checkin-detail-item">
-                            <span class="checkin-detail-label"><i class="fas fa-ticket-alt"></i> Código</span>
-                            <span class="checkin-detail-value checkin-code-badge" id="resultCodigo">—</span>
+                        <div>
+                            <p class="ci-detail-label">Código</p>
+                            <p class="ci-detail-value code" id="resultCodigo">—</p>
                         </div>
                     </div>
 
-                    <div class="checkin-actions" id="checkinActions">
-                        <!-- preenchido pelo JS dependendo do estado -->
-                    </div>
+                    <div class="ci-result-actions" id="checkinActions"></div>
 
-                    <button class="btn btn-outline btn-sm" id="btnNovaVerificacao" style="margin-top: 1rem;">
-                        <i class="fas fa-redo"></i> Verificar outro código
-                    </button>
-                </div>
-            </div>
-
-            <!-- Lista de reservas de hoje -->
-            <div class="checkin-today-section">
-                <div class="checkin-today-header">
-                    <h2><i class="fas fa-list-ul"></i> Reservas de Hoje</h2>
-                    <button class="btn btn-outline btn-sm" id="btnRefreshHoje">
-                        <i class="fas fa-sync-alt"></i> Atualizar
-                    </button>
-                </div>
-                <div id="reservasHojeContainer">
-                    <div class="loading-placeholder">
-                        <i class="fas fa-spinner fa-spin"></i> Carregando reservas de hoje...
+                    <div class="ci-result-footer">
+                        <button class="ci-btn ci-btn-ghost ci-btn-sm" id="btnNovaVerificacao">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            Verificar outro código
+                        </button>
                     </div>
                 </div>
             </div>
+
+            <!-- Today's reservations -->
+            <div class="ci-today-section">
+                <div class="ci-today-head">
+                    <h2 class="ci-today-title">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Reservas de Hoje
+                    </h2>
+                    <button class="ci-btn ci-btn-outline ci-btn-sm" id="btnRefreshHoje">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        Atualizar
+                    </button>
+                </div>
+                <div id="reservasHojeContainer"></div>
+            </div>
+
         </div>
-    </main>
+    </div>
+</main>
 
-    <!-- Modal de não-comparecimento -->
-    <div class="modal-overlay" id="naoCompareceuModal" style="display:none;">
-        <div class="modal-box">
-            <div class="modal-box-header">
-                <h3><i class="fas fa-user-times" style="color:#e53935;"></i> Registrar Não-Comparecimento</h3>
-                <button class="modal-close-btn" id="btnFecharModalNaoComp">&times;</button>
-            </div>
-            <div class="modal-box-body">
-                <p>Você está prestes a registrar que o cliente <strong id="naoCompClienteNome">—</strong> <strong>não compareceu</strong> ao passeio.</p>
-                <div class="alert-warning-box">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <div>
-                        <strong>Atenção:</strong> Esta ação só pode ser feita 30 minutos após o horário de início do passeio. O repasse do valor será processado pela plataforma.
-                    </div>
+<!-- No-show modal -->
+<div id="naoCompareceuModal" style="display:none;">
+    <div class="ci-modal-backdrop" id="ciModalBackdrop">
+        <div class="ci-modal" role="dialog" aria-modal="true" aria-labelledby="ciModalTitle">
+            <div class="ci-modal-head">
+                <div class="ci-modal-head-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"/></svg>
                 </div>
-                <p>Deseja confirmar?</p>
+                <h3 class="ci-modal-title" id="ciModalTitle">Registrar Não-Comparecimento</h3>
+                <button class="ci-modal-close" id="btnFecharModalNaoComp" aria-label="Fechar">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
-            <div class="modal-box-footer">
-                <button class="btn btn-outline" id="btnCancelarNaoComp">Cancelar</button>
-                <button class="btn btn-danger" id="btnConfirmarNaoComp">
-                    <i class="fas fa-check"></i> Confirmar Não-Comparecimento
+            <div class="ci-modal-body">
+                <p>Você está prestes a registrar que <strong id="naoCompClienteNome">o cliente</strong> <strong>não compareceu</strong> ao passeio.</p>
+                <div class="ci-warn-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <p><strong>Atenção:</strong> Esta ação só pode ser feita 30 minutos após o horário de início do passeio. O repasse do valor será processado pela plataforma.</p>
+                </div>
+                <p>Deseja confirmar esta ação?</p>
+            </div>
+            <div class="ci-modal-foot">
+                <button class="ci-btn ci-btn-outline ci-btn-sm" id="btnCancelarNaoComp">Cancelar</button>
+                <button class="ci-btn ci-btn-danger ci-btn-sm" id="btnConfirmarNaoComp">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Confirmar Não-Comparecimento
                 </button>
             </div>
         </div>
     </div>
+</div>
 
-    <script src="../assets/js/core/auth.js"></script>
-    <script src="../assets/js/core/passeios.js"></script>
-    <script src="js/guia-painel.js"></script>
-    <script src="js/guia-check-in.js"></script>
+<script src="../assets/js/core/auth.js?v=3"></script>
+<script src="js/guia-painel.js?v=4"></script>
+<script src="js/guia-check-in.js?v=2"></script>
+<script src="/assets/js/core/notificacoes.js?v=1"></script>
 </body>
 </html>

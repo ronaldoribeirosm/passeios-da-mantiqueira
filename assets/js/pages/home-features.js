@@ -6,7 +6,7 @@
 (function () {
     'use strict';
 
-    const API = (window.API_BASE_URL || 'http://localhost:3001').replace(/\/$/, '');
+    const API = (window.API_BASE_URL || '').replace(/\/$/, '');
 
     // ── Helpers ───────────────────────────────────────────────────
     const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };

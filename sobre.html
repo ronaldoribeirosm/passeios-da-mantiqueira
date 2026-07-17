@@ -1,313 +1,462 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossa História — Passeios da Mantiqueira</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="assets/css/sobre.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
+  <title>Nossa História — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/sobre.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
-<body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
+<body class="sb-page">
 
-    <main id="main-content">
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-        <!-- ====== HERO ====== -->
-        <section class="sobre-hero">
-            <div class="sobre-hero-bg"
-                 style="background-image: url('assets/images/BannerPasseiosDaMantiqueira.jpg');">
-            </div>
-            <div class="sobre-hero-overlay"></div>
-            <div class="sobre-hero-content">
-                <span class="sobre-hero-eyebrow">Nossa História</span>
-                <h1 class="sobre-hero-title">Nascidos na Serra,<br>Movidos pela Paixão.</h1>
-                <p class="sobre-hero-sub">
-                    Conheça a visão e as pessoas por trás da plataforma que conecta você ao melhor da Mantiqueira.
-                </p>
-                <a href="#nossa-historia" class="sobre-hero-scroll" aria-label="Rolar para baixo">
-                    <i class="fas fa-chevron-down"></i>
-                </a>
-            </div>
-        </section>
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-hero" aria-label="Nossa História">
+    <img
+      class="sb-hero__img"
+      src="assets/images/BannerPasseiosDaMantiqueira.jpg"
+      alt="Serra da Mantiqueira ao amanhecer"
+      fetchpriority="high"
+      id="sbHeroImg"
+    >
+    <div class="sb-hero__overlay" aria-hidden="true"></div>
+    <div class="sb-hero__content">
+      <span class="sb-hero__badge" aria-label="Nossa História">
+        <i class="fas fa-mountain" aria-hidden="true"></i>
+        Nossa História
+      </span>
+      <h1 class="sb-hero__title">
+        Nascidos na Serra,<br>Movidos pela Paixão.
+      </h1>
+      <p class="sb-hero__sub">
+        Conheça a visão e as pessoas por trás da plataforma que conecta você ao melhor da Mantiqueira.
+      </p>
+      <a href="#nossa-historia" class="sb-hero__scroll" aria-label="Rolar para o conteúdo">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
 
-        <!-- ====== NÚMEROS ====== -->
-        <section class="sobre-numbers" aria-label="Números que nos definem">
-            <div class="container">
-                <div class="sobre-numbers-grid">
-                    <div class="sobre-number-item">
-                        <span class="sobre-number" id="snPasseios" data-target="6">6</span>
-                        <span class="sobre-number-label">Passeios Ativos</span>
-                    </div>
-                    <div class="sobre-number-item">
-                        <span class="sobre-number" id="snGuias" data-target="2">2</span>
-                        <span class="sobre-number-label">Guias Parceiros</span>
-                    </div>
-                    <div class="sobre-number-item">
-                        <span class="sobre-number" id="snAvaliacoes" data-target="6">6</span>
-                        <span class="sobre-number-label">Avaliações</span>
-                    </div>
-                    <div class="sobre-number-item">
-                        <span class="sobre-number">2024</span>
-                        <span class="sobre-number-label">Ano de Fundação</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====== HISTÓRIA ====== -->
-        <section class="sobre-story section-padding" id="nossa-historia">
-            <div class="container">
-                <div class="sobre-story-grid">
-                    <div class="sobre-story-text animate-on-scroll" data-animation="fadeInUp">
-                        <span class="sobre-label">Nossa Origem</span>
-                        <h2>Uma Plataforma Construída com Amor pela Mantiqueira</h2>
-                        <p>
-                            A <strong>Passeios da Mantiqueira</strong> nasceu de uma necessidade real: facilitar o acesso às
-                            riquezas naturais e culturais da Serra da Mantiqueira de forma autêntica, sustentável e segura.
-                        </p>
-                        <p>
-                            Campos do Jordão e sua região abrigam uma diversidade incrível de trilhas, sabores e experiências —
-                            mas muitas delas eram difíceis de encontrar para quem não conhecia os segredos locais. Criamos uma
-                            ponte sólida entre aventureiros e guias apaixonados.
-                        </p>
-                        <p>
-                            Cada detalhe da plataforma foi pensado para oferecer mais do que uma reserva: uma experiência
-                            completa, do primeiro clique ao último passo na trilha.
-                        </p>
-                    </div>
-                    <div class="sobre-story-visual animate-on-scroll" data-animation="fadeInUp" data-delay="0.15s">
-                        <div class="sobre-story-img-wrap">
-                            <img src="assets/images/ImagemTrilha1.jpeg"
-                                 alt="Trilha na Serra da Mantiqueira"
-                                 class="sobre-story-img"
-                                 loading="lazy">
-                            <div class="sobre-story-badge">
-                                <i class="fas fa-mountain"></i>
-                                <span>Serra da<br>Mantiqueira</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====== MANIFESTO ====== -->
-        <section class="sobre-manifesto" aria-label="Nossa missão">
-            <div class="container">
-                <blockquote class="sobre-manifesto-quote animate-on-scroll" data-animation="fadeInUp">
-                    <span class="sobre-manifesto-mark" aria-hidden="true">"</span>
-                    Acreditamos que a natureza tem o poder de transformar. Nossa missão é tornar cada aventura na
-                    Mantiqueira acessível, autêntica e inesquecível — para quem explora e para quem guia.
-                </blockquote>
-            </div>
-        </section>
-
-        <!-- ====== PILARES ====== -->
-        <section class="sobre-values section-padding">
-            <div class="container">
-                <div class="sobre-section-header animate-on-scroll" data-animation="fadeInUp">
-                    <span class="sobre-label">O que nos move</span>
-                    <h2>Nossos Pilares</h2>
-                </div>
-                <div class="sobre-values-grid">
-                    <div class="sobre-value-card animate-on-scroll" data-animation="fadeInUp" data-delay="0.05s">
-                        <div class="sobre-value-icon" aria-hidden="true">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                        <h3>Sustentabilidade</h3>
-                        <p>Turismo consciente que respeita e preserva o patrimônio natural da Serra da Mantiqueira para as gerações futuras.</p>
-                    </div>
-                    <div class="sobre-value-card animate-on-scroll" data-animation="fadeInUp" data-delay="0.1s">
-                        <div class="sobre-value-icon" aria-hidden="true">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3>Comunidade Local</h3>
-                        <p>Valorizamos e fortalecemos guias e empreendedores locais, gerando renda e orgulho para quem vive na região.</p>
-                    </div>
-                    <div class="sobre-value-card animate-on-scroll" data-animation="fadeInUp" data-delay="0.15s">
-                        <div class="sobre-value-icon" aria-hidden="true">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Autenticidade</h3>
-                        <p>Cada passeio é curado com atenção à qualidade e genuinidade — experiências que só a Mantiqueira pode oferecer.</p>
-                    </div>
-                    <div class="sobre-value-card animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
-                        <div class="sobre-value-icon" aria-hidden="true">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h3>Segurança e Confiança</h3>
-                        <p>Guias verificados, reservas transparentes e suporte dedicado para que sua aventura seja tranquila do início ao fim.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====== FUNDADOR ====== -->
-        <section class="sobre-founder section-padding">
-            <div class="container">
-                <div class="sobre-section-header animate-on-scroll" data-animation="fadeInUp">
-                    <span class="sobre-label">Por trás de tudo</span>
-                    <h2>O Fundador</h2>
-                </div>
-                <div class="sobre-founder-card animate-on-scroll" data-animation="fadeInUp" data-delay="0.1s">
-                    <div class="sobre-founder-photo-wrap">
-                        <div class="sobre-founder-photo-glow" aria-hidden="true"></div>
-                        <img src="assets/images/DonoPasseio.jpg"
-                             alt="Ronaldo Mendonça — Fundador da Passeios da Mantiqueira"
-                             class="sobre-founder-photo"
-                             loading="lazy">
-                    </div>
-                    <div class="sobre-founder-info">
-                        <div class="sobre-founder-roles" role="list" aria-label="Funções de Ronaldo Mendonça">
-                            <span class="sobre-role-badge" role="listitem">
-                                <i class="fas fa-seedling" aria-hidden="true"></i> Fundador
-                            </span>
-                            <span class="sobre-role-badge" role="listitem">
-                                <i class="fas fa-chess-king" aria-hidden="true"></i> CEO
-                            </span>
-                            <span class="sobre-role-badge" role="listitem">
-                                <i class="fas fa-code" aria-hidden="true"></i> Desenvolvedor
-                            </span>
-                            <span class="sobre-role-badge" role="listitem">
-                                <i class="fas fa-tasks" aria-hidden="true"></i> Gerente de Produto
-                            </span>
-                        </div>
-                        <h3 class="sobre-founder-name">Ronaldo Mendonça</h3>
-                        <p class="sobre-founder-tagline">Um homem, uma visão, uma plataforma.</p>
-                        <div class="sobre-founder-divider" aria-hidden="true"></div>
-                        <p class="sobre-founder-bio">
-                            Do zero ao lançamento, Ronaldo concebeu, desenvolveu e gerencia cada aspecto da Passeios da
-                            Mantiqueira. Com paixão profunda pela Serra e expertise técnica, ele construiu uma plataforma
-                            que conecta aventureiros a experiências autênticas — cuidando da visão de negócios, da
-                            arquitetura do sistema, das parcerias com guias e de cada detalhe da experiência do usuário.
-                        </p>
-                        <p class="sobre-founder-bio">
-                            Acredita que tecnologia e natureza não são opostos — são aliados poderosos quando colocados
-                            a serviço de uma comunidade que ama o que faz.
-                        </p>
-                        <div class="sobre-founder-quote">
-                            <i class="fas fa-quote-left" aria-hidden="true"></i>
-                            <p>
-                                Construí a Passeios da Mantiqueira porque queria que qualquer pessoa pudesse encontrar e
-                                viver experiências que me transformaram. A Mantiqueira merece ser descoberta — e eu quero
-                                ser o responsável por essa porta de entrada.
-                            </p>
-                            <span class="sobre-founder-quote-attr">— Ronaldo Mendonça</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====== POR QUE NÓS ====== -->
-        <section class="sobre-why section-padding">
-            <div class="container">
-                <div class="sobre-section-header animate-on-scroll" data-animation="fadeInUp">
-                    <span class="sobre-label">Sua escolha inteligente</span>
-                    <h2>Por Que Explorar com a Passeios da Mantiqueira?</h2>
-                </div>
-                <div class="sobre-why-grid">
-                    <div class="sobre-why-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.05s">
-                        <div class="sobre-why-icon" aria-hidden="true">
-                            <i class="fas fa-map-marked-alt"></i>
-                        </div>
-                        <div>
-                            <h4>Experiências Curadas</h4>
-                            <p>Cada passeio é selecionado por qualidade, segurança e autenticidade. Nada genérico.</p>
-                        </div>
-                    </div>
-                    <div class="sobre-why-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.1s">
-                        <div class="sobre-why-icon" aria-hidden="true">
-                            <i class="fas fa-user-check"></i>
-                        </div>
-                        <div>
-                            <h4>Guias Locais Verificados</h4>
-                            <p>Conectamos você com guias experientes que vivem e respiram a Mantiqueira.</p>
-                        </div>
-                    </div>
-                    <div class="sobre-why-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.15s">
-                        <div class="sobre-why-icon" aria-hidden="true">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <div>
-                            <h4>Reservas Simples e Seguras</h4>
-                            <p>Processo rápido, transparente e protegido para você planejar sem preocupações.</p>
-                        </div>
-                    </div>
-                    <div class="sobre-why-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
-                        <div class="sobre-why-icon" aria-hidden="true">
-                            <i class="fas fa-headset"></i>
-                        </div>
-                        <div>
-                            <h4>Suporte Personalizado</h4>
-                            <p>Atendimento direto com quem criou a plataforma — sem burocracia, com cuidado real.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====== CTA FINAL ====== -->
-        <section class="sobre-cta" aria-label="Chamada para ação">
-            <div class="sobre-cta-bg"
-                 style="background-image: url('assets/images/ImagemTrilha3.jpg');"
-                 role="presentation">
-            </div>
-            <div class="sobre-cta-overlay" aria-hidden="true"></div>
-            <div class="container sobre-cta-content animate-on-scroll" data-animation="fadeInUp">
-                <h2>Pronto para Explorar a Mantiqueira?</h2>
-                <p>Encontre seu passeio ideal e crie memórias que vão além das fotos.</p>
-                <div class="sobre-cta-actions">
-                    <a href="pesquisa.html" class="btn btn-primary btn-lg">
-                        <i class="fas fa-search" aria-hidden="true"></i> Ver Todos os Passeios
-                    </a>
-                    <a href="contato.html" class="btn sobre-btn-ghost btn-lg">
-                        <i class="fas fa-envelope" aria-hidden="true"></i> Fale Conosco
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section about">
-                    <h3>Sobre Nós</h3>
-                    <p>Passeios da Mantiqueira é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p>
-                </div>
-                <div class="footer-section links">
-                    <h3>Links Úteis</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="pesquisa.html">Passeios</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section contact">
-                    <h3>Contato</h3>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Av. Dr. Januário Miraglia, 1000</li>
-                        <li><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</li>
-                        <li><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p>
-            </div>
+  <!-- ═══════════════════════════════════════════════════════════════
+       STATS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-stats" aria-label="Números que nos definem">
+    <div class="sb-container">
+      <div class="sb-stats__grid">
+        <div class="sb-stats__item">
+          <span class="sb-stats__number" id="sbStatPasseios" data-target="6">6</span>
+          <span class="sb-stats__label">Passeios Ativos</span>
         </div>
-    </footer>
+        <div class="sb-stats__item">
+          <span class="sb-stats__number" id="sbStatGuias" data-target="3">3</span>
+          <span class="sb-stats__label">Guias Parceiros</span>
+        </div>
+        <div class="sb-stats__item">
+          <span class="sb-stats__number" id="sbStatAvaliacoes" data-target="6">6</span>
+          <span class="sb-stats__label">Avaliações 5 estrelas</span>
+        </div>
+        <div class="sb-stats__item">
+          <span class="sb-stats__number">2024</span>
+          <span class="sb-stats__label">Ano de Fundação</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/pages/sobre.js"></script>
+  <!-- ═══════════════════════════════════════════════════════════════
+       NOSSA HISTÓRIA
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-story" id="nossa-historia" aria-labelledby="sbStoryTitle">
+    <div class="sb-container">
+      <div class="sb-story__grid">
+
+        <div class="sb-animate" data-delay="1">
+          <span class="sb-eyebrow">Nossa Origem</span>
+          <h2 class="sb-story__heading" id="sbStoryTitle">
+            Uma Plataforma Construída com Amor pela Mantiqueira
+          </h2>
+          <p class="sb-story__body">
+            A <strong>Passeios da Mantiqueira</strong> nasceu de uma necessidade real: facilitar o acesso às riquezas naturais e culturais da Serra da Mantiqueira de forma autêntica, sustentável e segura.
+          </p>
+          <p class="sb-story__body">
+            Campos do Jordão e sua região abrigam uma diversidade incrível de trilhas, sabores e experiências — mas muitas delas eram difíceis de encontrar para quem não conhecia os segredos locais. Criamos uma <strong>ponte sólida</strong> entre aventureiros e guias apaixonados.
+          </p>
+          <p class="sb-story__body">
+            Cada detalhe da plataforma foi pensado para oferecer mais do que uma reserva: uma experiência completa, do primeiro clique ao último passo na trilha.
+          </p>
+        </div>
+
+        <div class="sb-story__img-wrap sb-animate" data-delay="2">
+          <img
+            class="sb-story__img"
+            src="assets/images/ImagemTrilha1.jpeg"
+            alt="Trilha na Serra da Mantiqueira"
+            loading="lazy"
+          >
+          <div class="sb-story__badge">
+            <i class="fas fa-leaf" aria-hidden="true"></i>
+            Turismo Sustentável
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MANIFESTO
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-manifesto" aria-label="Nossa filosofia">
+    <div class="sb-container">
+      <blockquote class="sb-manifesto__quote sb-animate">
+        <span class="sb-manifesto__mark" aria-hidden="true">"</span>
+        Acreditamos que a natureza não é apenas um destino — é uma forma de vida. Cada passeio que facilitamos é um convite à desaceleração, à contemplação e ao reencontro com o que realmente importa.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PILARES
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-values" aria-labelledby="sbValuesTitle">
+    <div class="sb-container">
+      <div class="sb-section-header">
+        <span class="sb-eyebrow">O que nos move</span>
+        <h2 class="sb-section-title" id="sbValuesTitle">Nossos Pilares</h2>
+      </div>
+      <div class="sb-values__grid">
+
+        <article class="sb-value-card sb-animate" data-delay="1">
+          <div class="sb-value-icon" aria-hidden="true">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="sb-value-title">Segurança Primeiro</h3>
+          <p class="sb-value-body">
+            Todos os guias parceiros são certificados e experientes. Cada rota é analisada quanto às condições climáticas e de terreno antes de cada saída.
+          </p>
+        </article>
+
+        <article class="sb-value-card sb-animate" data-delay="2">
+          <div class="sb-value-icon" aria-hidden="true">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h3 class="sb-value-title">Sustentabilidade</h3>
+          <p class="sb-value-body">
+            Praticamos o turismo de baixo impacto. Seguimos rigorosamente as diretrizes Leave No Trace e apoiamos iniciativas locais de preservação ambiental.
+          </p>
+        </article>
+
+        <article class="sb-value-card sb-animate" data-delay="3">
+          <div class="sb-value-icon" aria-hidden="true">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3 class="sb-value-title">Autenticidade</h3>
+          <p class="sb-value-body">
+            Nada de pacotes genéricos. Cada experiência é moldada pelo conhecimento genuíno dos moradores locais que amam profundamente esta terra.
+          </p>
+        </article>
+
+        <article class="sb-value-card sb-animate" data-delay="4">
+          <div class="sb-value-icon" aria-hidden="true">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="sb-value-title">Comunidade</h3>
+          <p class="sb-value-body">
+            Valorizamos os guias, artesãos e produtores locais. Parte de cada reserva é revertida em ações que fortalecem a economia da região serrana.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       DEPOIMENTOS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-testimonials" aria-labelledby="sbTestimonialsTitle">
+    <div class="sb-container">
+      <div class="sb-section-header">
+        <span class="sb-eyebrow">Quem já viveu</span>
+        <h2 class="sb-section-title" id="sbTestimonialsTitle">O Que Dizem Nossos Viajantes</h2>
+      </div>
+      <div class="sb-testimonials__grid" id="sbTestimonialsGrid">
+        <!-- Skeletons de loading -->
+        <div class="sb-testimonial-skeleton" aria-hidden="true">
+          <div class="sb-skel-line" style="height:12px;width:60%;margin-bottom:1rem;"></div>
+          <div class="sb-skel-line" style="height:10px;width:90%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:75%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:85%;margin-bottom:1.25rem;"></div>
+          <div style="display:flex;gap:.75rem;align-items:center;padding-top:.875rem;border-top:1px solid #e0e8e2;">
+            <div class="sb-skel-line" style="width:36px;height:36px;border-radius:50%;margin-bottom:0;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="sb-skel-line" style="height:10px;width:50%;"></div>
+              <div class="sb-skel-line" style="height:8px;width:70%;margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-testimonial-skeleton" aria-hidden="true">
+          <div class="sb-skel-line" style="height:12px;width:55%;margin-bottom:1rem;"></div>
+          <div class="sb-skel-line" style="height:10px;width:85%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:90%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:70%;margin-bottom:1.25rem;"></div>
+          <div style="display:flex;gap:.75rem;align-items:center;padding-top:.875rem;border-top:1px solid #e0e8e2;">
+            <div class="sb-skel-line" style="width:36px;height:36px;border-radius:50%;margin-bottom:0;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="sb-skel-line" style="height:10px;width:45%;"></div>
+              <div class="sb-skel-line" style="height:8px;width:65%;margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-testimonial-skeleton" aria-hidden="true">
+          <div class="sb-skel-line" style="height:12px;width:65%;margin-bottom:1rem;"></div>
+          <div class="sb-skel-line" style="height:10px;width:80%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:95%;"></div>
+          <div class="sb-skel-line" style="height:10px;width:60%;margin-bottom:1.25rem;"></div>
+          <div style="display:flex;gap:.75rem;align-items:center;padding-top:.875rem;border-top:1px solid #e0e8e2;">
+            <div class="sb-skel-line" style="width:36px;height:36px;border-radius:50%;margin-bottom:0;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="sb-skel-line" style="height:10px;width:55%;"></div>
+              <div class="sb-skel-line" style="height:8px;width:75%;margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FUNDADOR
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-founder" aria-labelledby="sbFounderName">
+    <div class="sb-container">
+      <div class="sb-section-header">
+        <span class="sb-eyebrow">Quem somos</span>
+        <h2 class="sb-section-title">O Coração por Trás do Projeto</h2>
+      </div>
+      <div class="sb-founder__card sb-animate">
+
+        <div class="sb-founder__photo-wrap">
+          <div class="sb-founder__photo-glow" aria-hidden="true"></div>
+          <div class="sb-founder__photo-placeholder" aria-label="Foto do fundador">
+            <i class="fas fa-user" aria-hidden="true"></i>
+          </div>
+          <div class="sb-founder__roles">
+            <span class="sb-founder__role-badge">
+              <i class="fas fa-circle" aria-hidden="true"></i>
+              Fundador
+            </span>
+            <span class="sb-founder__role-badge">
+              <i class="fas fa-circle" aria-hidden="true"></i>
+              Guia Certificado
+            </span>
+            <span class="sb-founder__role-badge">
+              <i class="fas fa-circle" aria-hidden="true"></i>
+              Nativo da Serra
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sb-founder__name" id="sbFounderName">Ronaldo da Silva Mendonça Júnior</h3>
+          <p class="sb-founder__tagline">Guia de montanha e apaixonado pela Mantiqueira há mais de 15 anos</p>
+          <div class="sb-founder__divider" aria-hidden="true"></div>
+          <p class="sb-founder__bio">
+            Cresci enxergando a Pedra do Baú do quintal de casa. Desde criança, a montanha foi meu playground, minha escola e minha maior inspiração. Depois de anos levando grupos por trilhas desconhecidas, percebi que muitas pessoas que chegavam a Campos do Jordão não sabiam nem por onde começar.
+          </p>
+          <p class="sb-founder__bio">
+            Criei a Passeios da Mantiqueira para resolver esse problema — e para garantir que cada visitante viva a serra com segurança, autenticidade e respeito à natureza. Cada guia parceiro foi escolhido pessoalmente por mim.
+          </p>
+          <blockquote class="sb-founder__quote">
+            <i class="fas fa-quote-left" aria-hidden="true"></i>
+            <p>"A Mantiqueira não é um destino turístico. É um convite para se reconectar com o que você é de verdade."</p>
+            <cite class="sb-founder__quote-attr">— Ronaldo, fundador</cite>
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       POR QUE NÓS
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-why" aria-labelledby="sbWhyTitle">
+    <div class="sb-container">
+      <div class="sb-section-header">
+        <span class="sb-eyebrow sb-animate">Por que escolher</span>
+        <h2 class="sb-section-title sb-animate" id="sbWhyTitle">Por Que a Mantiqueira</h2>
+      </div>
+      <div class="sb-why__grid">
+
+        <div class="sb-why__item sb-animate" data-delay="1">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Roteiros Exclusivos</h3>
+            <p class="sb-why__text">
+              Trilhas e experiências fora dos circuitos turísticos convencionais, desenhadas por quem conhece cada palmo da serra.
+            </p>
+          </div>
+        </div>
+
+        <div class="sb-why__item sb-animate" data-delay="2">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Guias Verificados</h3>
+            <p class="sb-why__text">
+              Cada profissional passa por uma seleção rigorosa. Certificações, experiência comprovada e amor pelo que fazem.
+            </p>
+          </div>
+        </div>
+
+        <div class="sb-why__item sb-animate" data-delay="3">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-star"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Avaliações Reais</h3>
+            <p class="sb-why__text">
+              Somente quem fez o passeio pode avaliar. Nada de reviews falsos — transparência total para você decidir com confiança.
+            </p>
+          </div>
+        </div>
+
+        <div class="sb-why__item sb-animate" data-delay="4">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Reserva Segura</h3>
+            <p class="sb-why__text">
+              Pagamento protegido, cancelamento flexível e suporte em tempo real. Sua aventura começa sem preocupações.
+            </p>
+          </div>
+        </div>
+
+        <div class="sb-why__item sb-animate" data-delay="1">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Impacto Positivo</h3>
+            <p class="sb-why__text">
+              Cada reserva fortalece diretamente a economia local e contribui com projetos de preservação da Mata Atlântica.
+            </p>
+          </div>
+        </div>
+
+        <div class="sb-why__item sb-animate" data-delay="2">
+          <div class="sb-why__icon" aria-hidden="true">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div>
+            <h3 class="sb-why__title">Suporte Humano</h3>
+            <p class="sb-why__text">
+              Problemas com sua reserva? Fale com uma pessoa real, não um bot. Nossa equipe responde em até 2 horas.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CTA FINAL
+  ═══════════════════════════════════════════════════════════════ -->
+  <section class="sb-cta" aria-label="Comece sua aventura">
+    <img
+      class="sb-cta__img"
+      src="assets/images/ImagemTrilha2.jpg"
+      alt="Vista panorâmica da Serra da Mantiqueira"
+      loading="lazy"
+    >
+    <div class="sb-cta__overlay" aria-hidden="true"></div>
+    <div class="sb-cta__content sb-animate">
+      <span class="sb-eyebrow" style="justify-content:center;color:#C49A6C;">Pronto para começar?</span>
+      <h2 class="sb-cta__title">Sua Próxima Aventura<br>Está Esperando</h2>
+      <p class="sb-cta__sub">
+        Explore trilhas deslumbrantes, gastronomia serrana e a hospitalidade única de Campos do Jordão.
+      </p>
+      <div class="sb-cta__actions">
+        <a href="pesquisa.html" class="sb-btn sb-btn--primary">
+          <i class="fas fa-binoculars" aria-hidden="true"></i>
+          Ver Passeios
+        </a>
+        <a href="contato.html" class="sb-btn sb-btn--ghost">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          Fale Conosco
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════ -->
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/sobre.js?v=1"></script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
+
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>

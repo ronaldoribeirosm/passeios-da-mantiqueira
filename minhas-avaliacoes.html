@@ -1,92 +1,297 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minhas Avaliações - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
+  <title>Minhas Avaliações — Passeios da Mantiqueira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/minhas-avaliacoes-v3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
-<body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
-<main id="main-content">
-        <section class="my-reviews-section section-padding">
-            <div class="container">
-                <div class="section-header animate-on-scroll" data-animation="fadeInUp">
-                    <h1>Minhas Avaliações</h1>
-                    <p>Acompanhe e gerencie as avaliações que você fez sobre os passeios.</p>
-                </div>
+<body class="ma-page">
 
-                <div class="my-reviews-list" id="myReviewsListContainer">
-                    <div class="my-review-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.1s">
-                        <div class="my-review-header">
-                            <div class="my-review-tour-info">
-                                <h3><a href="passeio?id=1" class="link-highlight">Trilha da Pedra do Baú</a></h3>
-                                <div class="stars" data-rating="5" aria-label="Avaliação de 5 de 5 estrelas">
-                                    </div>
-                            </div>
-                            <span class="my-review-date">Avaliado em: 28 de Maio, 2025</span>
-                        </div>
-                        <div class="my-review-content">
-                            <h4>Experiência Incrível!</h4>
-                            <p>Foi uma das melhores experiências da minha vida! O guia foi super atencioso e conhecia cada detalhe do local. A vista do topo é indescritível, vale cada minuto da trilha. Recomendo muito!</p>
-                        </div>
-                        <div class="my-review-actions">
-                            <button class="btn btn-sm btn-outline btn-edit-review" data-review-id="rev1"><i class="fas fa-edit"></i> Editar</button>
-                            <button class="btn btn-sm btn-danger-outline btn-delete-review" data-review-id="rev1"><i class="fas fa-trash-alt"></i> Excluir</button>
-                        </div>
-                    </div>
+  <!-- Toast -->
+  <div id="maToastArea" class="ma-toast-area" aria-live="polite" aria-atomic="false"></div>
 
-                    <div class="my-review-item animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
-                        <div class="my-review-header">
-                             <div class="my-review-tour-info">
-                                <h3><a href="passeio?id=2" class="link-highlight">Tour Gastronômico Sabores da Serra</a></h3>
-                                <div class="stars" data-rating="4" aria-label="Avaliação de 4 de 5 estrelas"></div>
-                            </div>
-                            <span class="my-review-date">Avaliado em: 15 de Maio, 2025</span>
-                        </div>
-                        <div class="my-review-content">
-                            <h4>Delicioso, mas um pouco corrido.</h4>
-                            <p>Os lugares visitados foram ótimos e a comida excelente. Achei apenas que o tempo em cada local poderia ser um pouco maior para aproveitarmos com mais calma. No geral, uma boa experiência.</p>
-                        </div>
-                        <div class="my-review-actions">
-                            <button class="btn btn-sm btn-outline btn-edit-review" data-review-id="rev2"><i class="fas fa-edit"></i> Editar</button>
-                            <button class="btn btn-sm btn-danger-outline btn-delete-review" data-review-id="rev2"><i class="fas fa-trash-alt"></i> Excluir</button>
-                        </div>
-                    </div>
-                    </div>
+  <!-- Hamburger -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-                <div class="empty-state" id="emptyMyReviewsState" style="display:none;">
-                    <div class="empty-state-icon">
-                        <i class="far fa-comment-dots"></i>
-                    </div>
-                    <h2 class="empty-state-title">Você ainda não fez nenhuma avaliação</h2>
-                    <p class="empty-state-text">Após participar de um passeio, compartilhe sua experiência para ajudar outros aventureiros!</p>
-                    <a href="pesquisa.html" class="btn btn-primary btn-lg">Explorar Passeios</a>
-                </div>
-                 <nav class="pagination my-reviews-pagination" aria-label="Paginação de minhas avaliações" style="display:none; margin-top: var(--space-xl);">
-                    </nav>
-            </div>
-        </section>
-    </main>
+  <!-- Back to top -->
+  <button id="maBackToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
-    <footer class="site-footer">
-        <div class="container">
-             <div class="footer-content">
-                <div class="footer-section about"><h3>Sobre Nós</h3><p>Passeios da Serra é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p></div>
-                <div class="footer-section links"><h3>Links Úteis</h3><ul><li><a href="index.html">Home</a></li><li><a href="pesquisa.html">Passeios</a></li><li><a href="contato.html">Contato</a></li></ul></div>
-                <div class="footer-section contact"><h3>Contato</h3><ul><li><i class="fas fa-map-marker-alt"></i> Av. Dr. Januário Miraglia, 1000</li><li><i class="fas fa-phone"></i> (12) 99671-1961</li><li><i class="fas fa-envelope"></i> contato@passeiosdaserra.com</li></ul></div>
-            </div>
-             <div class="footer-bottom"><p>&copy; 2025 Passeios da Serra. Todos os direitos reservados.</p></div>
+  <!-- ══════════════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════════════════ -->
+  <section class="ma-hero" aria-label="Minhas Avaliações">
+    <div class="ma-hero__decor" aria-hidden="true">
+      <div class="ma-hero__blur ma-hero__blur--1"></div>
+      <div class="ma-hero__blur ma-hero__blur--2"></div>
+      <div class="ma-hero__blur ma-hero__blur--3"></div>
+    </div>
+    <div class="ma-container">
+      <div class="ma-hero__content">
+        <p class="ma-hero__eyebrow">
+          <span class="ma-hero__eyebrow-line" aria-hidden="true"></span>
+          Sua jornada de aventuras
+        </p>
+        <h1 class="ma-hero__title">Minhas Avaliações</h1>
+        <p class="ma-hero__subtitle">
+          Gerencie as experiências que você compartilhou e inspire outros aventureiros.
+        </p>
+
+        <!-- Stats pills — preenchidos pelo JS -->
+        <div class="ma-hero__pills" id="maHeroPills">
+          <div class="ma-hero__pill">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <span id="pilTotal">—</span>
+            <span class="ma-hero__pill-label">avaliações</span>
+          </div>
+          <div class="ma-hero__pill-sep" aria-hidden="true"></div>
+          <div class="ma-hero__pill">
+            <i class="fas fa-chart-bar" aria-hidden="true"></i>
+            <span id="pilMedia">—</span>
+            <span class="ma-hero__pill-label">nota média</span>
+          </div>
+          <div class="ma-hero__pill-sep" aria-hidden="true"></div>
+          <div class="ma-hero__pill">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <span id="pilAprovadas">—</span>
+            <span class="ma-hero__pill-label">aprovadas</span>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/core/passeios.js"></script> <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/pages/minhas-avaliacoes.js"></script> </body>
+  <!-- ══════════════════════════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════════════════════════════ -->
+  <main id="maMain" class="ma-container" style="padding-top:2.5rem;padding-bottom:4rem;">
+
+    <!-- Sort bar -->
+    <div class="ma-sort-bar">
+      <span class="ma-sort-count" id="maSortCount" aria-live="polite"></span>
+      <select class="ma-sort-select" id="maSortSelect" aria-label="Ordenar avaliações">
+        <option value="recent">Mais recentes</option>
+        <option value="oldest">Mais antigas</option>
+        <option value="highest">Nota mais alta</option>
+        <option value="lowest">Nota mais baixa</option>
+      </select>
+    </div>
+
+    <!-- Skeleton -->
+    <div id="maSkeleton" class="ma-skeleton-list" hidden aria-label="Carregando avaliações" aria-busy="true">
+      <div class="ma-skel-card">
+        <div class="ma-skel-img"></div>
+        <div class="ma-skel-body">
+          <div class="ma-skel-line w-40" style="margin-bottom:4px"></div>
+          <div class="ma-skel-line w-70" style="height:16px;margin-bottom:8px"></div>
+          <div class="ma-skel-line w-30" style="margin-bottom:8px"></div>
+          <div class="ma-skel-line w-80"></div>
+          <div class="ma-skel-line w-60"></div>
+        </div>
+      </div>
+      <div class="ma-skel-card">
+        <div class="ma-skel-img"></div>
+        <div class="ma-skel-body">
+          <div class="ma-skel-line w-50" style="margin-bottom:4px"></div>
+          <div class="ma-skel-line w-80" style="height:16px;margin-bottom:8px"></div>
+          <div class="ma-skel-line w-30" style="margin-bottom:8px"></div>
+          <div class="ma-skel-line w-90"></div>
+          <div class="ma-skel-line w-50"></div>
+        </div>
+      </div>
+      <div class="ma-skel-card">
+        <div class="ma-skel-img"></div>
+        <div class="ma-skel-body">
+          <div class="ma-skel-line w-40" style="margin-bottom:4px"></div>
+          <div class="ma-skel-line w-60" style="height:16px;margin-bottom:8px"></div>
+          <div class="ma-skel-line w-30" style="margin-bottom:8px"></div>
+          <div class="ma-skel-line w-70"></div>
+          <div class="ma-skel-line w-40"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews list -->
+    <div id="maLista" role="list" aria-label="Lista de avaliações"></div>
+
+    <!-- Empty state -->
+    <div id="maEmpty" class="ma-empty" hidden role="status">
+      <div class="ma-empty__icon" aria-hidden="true">
+        <i class="fas fa-star-half-alt"></i>
+      </div>
+      <h2 class="ma-empty__title">Nenhuma avaliação ainda</h2>
+      <p class="ma-empty__text">
+        Depois de participar de um passeio, compartilhe sua experiência com a comunidade da Mantiqueira!
+      </p>
+      <a href="pesquisa.html" class="ma-btn ma-btn--primary">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        Encontrar passeios
+      </a>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="ma-pagination" id="maPagination" aria-label="Páginas de avaliações" hidden></nav>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       EDIT MODAL
+  ══════════════════════════════════════════════════════════════ -->
+  <div id="maEditModal"
+       class="ma-modal-backdrop"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="maModalTitle"
+       hidden>
+    <div class="ma-modal">
+      <div class="ma-modal__head">
+        <h2 class="ma-modal__title" id="maModalTitle">Editar Avaliação</h2>
+        <button class="ma-modal__close" id="maModalClose" aria-label="Fechar modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="ma-modal__body">
+        <!-- Passeio preview — preenchido pelo JS -->
+        <div class="ma-modal__passeio" id="maModalPasseio" aria-hidden="true"></div>
+
+        <!-- Star picker -->
+        <div class="ma-form-group">
+          <label class="ma-form-label" id="maStarPickerLabel">Sua nota *</label>
+          <div class="ma-star-picker" id="maStarPicker"
+               role="radiogroup"
+               aria-labelledby="maStarPickerLabel">
+            <button class="ma-star-pick" data-val="1" type="button"
+                    role="radio" aria-label="1 estrela — Péssimo" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+            <button class="ma-star-pick" data-val="2" type="button"
+                    role="radio" aria-label="2 estrelas — Ruim" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+            <button class="ma-star-pick" data-val="3" type="button"
+                    role="radio" aria-label="3 estrelas — Regular" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+            <button class="ma-star-pick" data-val="4" type="button"
+                    role="radio" aria-label="4 estrelas — Bom" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+            <button class="ma-star-pick" data-val="5" type="button"
+                    role="radio" aria-label="5 estrelas — Excelente" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+          </div>
+          <p class="ma-star-hint" id="maStarHint" aria-live="polite"></p>
+        </div>
+
+        <!-- Título -->
+        <div class="ma-form-group">
+          <label class="ma-form-label" for="maEditTitulo">
+            Título <span class="ma-form-optional">(opcional)</span>
+          </label>
+          <input type="text" id="maEditTitulo" class="ma-form-input"
+                 placeholder="Ex: Experiência inesquecível!"
+                 maxlength="120" autocomplete="off">
+        </div>
+
+        <!-- Comentário -->
+        <div class="ma-form-group">
+          <label class="ma-form-label" for="maEditComentario">
+            Comentário <span class="ma-form-optional">(opcional)</span>
+          </label>
+          <textarea id="maEditComentario" class="ma-form-textarea"
+                    placeholder="Conte sua experiência em detalhes…"
+                    maxlength="1000"
+                    rows="4"></textarea>
+          <p class="ma-char-count" id="maCharCount" aria-live="polite">0 / 1000</p>
+        </div>
+      </div>
+
+      <div class="ma-modal__foot">
+        <button class="ma-btn ma-btn--ghost" id="maModalCancel" type="button">Cancelar</button>
+        <button class="ma-btn ma-btn--primary" id="maModalSave" type="button">
+          <i class="fas fa-check" aria-hidden="true"></i>
+          Salvar alterações
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="maFooterYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/minhas-avaliacoes-v3.js?v=1"></script>
+  <script src="assets/js/core/notificacoes.js?v=1"></script>
+  <script>
+    document.getElementById('maFooterYear').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>

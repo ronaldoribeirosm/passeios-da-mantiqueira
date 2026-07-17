@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const API      = 'http://localhost:3001';
+  const API = '';
   const BASE_URL = 'https://passeiosdamantiqueira.com.br';
 
   // ── DOM refs ────────────────────────────────────────────────────

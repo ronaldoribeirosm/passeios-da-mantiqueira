@@ -1,347 +1,318 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Passeios - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .meus-passeios-main {
-            min-height: 100vh;
-            padding: 80px 0 60px;
-            background: #f8f9fa;
-        }
-        .mp-header {
-            margin-bottom: 2rem;
-        }
-        .mp-header h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin: 0 0 6px;
-        }
-        .mp-header p {
-            color: #777;
-            font-size: .9rem;
-            margin: 0;
-        }
-        .mp-card {
-            background: #fff;
-            border: 1px solid #e8e8e8;
-            border-radius: 10px;
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 1px 4px rgba(0,0,0,.06);
-            transition: box-shadow .2s;
-        }
-        .mp-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
-        .mp-card-img {
-            flex-shrink: 0;
-            width: 96px;
-            height: 96px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .mp-card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .mp-card-body { flex: 1; min-width: 0; }
-        .mp-card-body h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin: 0 0 6px;
-            color: #1a1a1a;
-        }
-        .mp-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: .84rem;
-            color: #666;
-            margin-bottom: .85rem;
-        }
-        .mp-meta i { width: 15px; color: #999; }
-        .btn-ver-codigo {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #2e7d32;
-            color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: .85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s;
-        }
-        .btn-ver-codigo:hover { background: #1b5e20; }
-        .mp-empty {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: #999;
-        }
-        .mp-empty i { font-size: 3rem; margin-bottom: 1rem; display: block; color: #ccc; }
-        .mp-empty p { margin: 0 0 1.25rem; font-size: .95rem; }
-        .mp-loading { color: #888; padding: 2rem 0; text-align: center; }
-
-        /* Modal */
-        #modalCodigo {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,.55);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        .modal-codigo-box {
-            background: #fff;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 360px;
-            overflow: hidden;
-            box-shadow: 0 12px 40px rgba(0,0,0,.25);
-        }
-        .modal-codigo-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid #eee;
-        }
-        .modal-codigo-header h3 {
-            margin: 0;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .modal-codigo-header h3 i { color: #2e7d32; }
-        .btn-fechar-modal {
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            cursor: pointer;
-            color: #888;
-            line-height: 1;
-        }
-        .modal-codigo-body { padding: 1.5rem; text-align: center; }
-        .modal-codigo-instrucao { margin: 0 0 .25rem; font-size: .85rem; color: #777; }
-        .modal-codigo-nome { margin: 0 0 1.25rem; font-size: .9rem; font-weight: 600; color: #333; }
-        .modal-codigo-display {
-            background: #f0f7f0;
-            border: 2px dashed #4caf50;
-            border-radius: 10px;
-            padding: 1.25rem .75rem;
-            margin-bottom: .75rem;
-        }
-        .modal-codigo-valor {
-            font-size: 2rem;
-            font-weight: 800;
-            letter-spacing: 4px;
-            color: #1b5e20;
-            font-family: monospace;
-            word-break: break-all;
-        }
-        .modal-codigo-data { font-size: .8rem; color: #888; margin: 0 0 1rem; }
-        .btn-copiar-codigo {
-            background: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #a5d6a7;
-            padding: 8px 20px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: .85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: background .2s;
-        }
-        .btn-copiar-codigo:hover { background: #c8e6c9; }
-
-        @media (max-width: 480px) {
-            .mp-card { flex-direction: column; }
-            .mp-card-img { width: 100%; height: 180px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Passeios — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/meus-passeios-v2.css?v=1">
 </head>
 <body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
 
-    <main class="meus-passeios-main">
-        <div class="container">
-            <div class="mp-header">
-                <h1><i class="fas fa-map-marked-alt" style="color:#2e7d32;margin-right:8px;"></i>Meus Passeios</h1>
-                <p>Passeios confirmados que ainda vão acontecer. Mostre o código ao guia no início do passeio.</p>
-            </div>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
 
-            <div id="mpLoading" class="mp-loading">
-                <i class="fas fa-circle-notch fa-spin"></i> Carregando seus passeios...
-            </div>
+<!-- ── HERO ──────────────────────────────────────────────────────── -->
+<section class="mp-hero" aria-label="Meus Passeios">
+  <div class="mp-hero__orb mp-hero__orb--1" aria-hidden="true"></div>
+  <div class="mp-hero__orb mp-hero__orb--2" aria-hidden="true"></div>
+  <div class="mp-hero__orb mp-hero__orb--3" aria-hidden="true"></div>
 
-            <div id="mpLista" style="display:none;"></div>
+  <div class="mp-hero__content">
+    <div class="mp-hero__icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <p class="mp-hero__eyebrow">Área do Viajante</p>
+    <h1 class="mp-hero__title">Meus Passeios</h1>
+    <p class="mp-hero__sub">Gerencie suas aventuras na Serra da Mantiqueira</p>
 
-            <div id="mpVazio" class="mp-empty" style="display:none;">
-                <i class="fas fa-map-marked-alt"></i>
-                <p>Você não tem passeios confirmados nos próximos dias.</p>
-                <a href="pesquisa.html" class="btn btn-primary">Explorar Passeios</a>
-            </div>
-        </div>
-    </main>
+    <div class="mp-hero__stats" id="mpHeroStats" aria-label="Resumo das suas reservas">
+      <div class="mp-stat">
+        <span class="mp-stat__num" id="statProximos">—</span>
+        <span class="mp-stat__label">próximos</span>
+      </div>
+      <div class="mp-stat__div" aria-hidden="true"></div>
+      <div class="mp-stat">
+        <span class="mp-stat__num" id="statTotal">—</span>
+        <span class="mp-stat__label">no histórico</span>
+      </div>
+      <div class="mp-stat__div" aria-hidden="true"></div>
+      <div class="mp-stat">
+        <span class="mp-stat__num" id="statGasto">—</span>
+        <span class="mp-stat__label">investidos</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Modal do Código -->
-    <div id="modalCodigo">
-        <div class="modal-codigo-box">
-            <div class="modal-codigo-header">
-                <h3><i class="fas fa-qrcode"></i> Código de Check-in</h3>
-                <button class="btn-fechar-modal" id="btnFecharCodigo">&times;</button>
-            </div>
-            <div class="modal-codigo-body">
-                <p class="modal-codigo-instrucao">Mostre este código ao guia no início do passeio</p>
-                <p class="modal-codigo-nome" id="modalCodigoNome"></p>
-                <div class="modal-codigo-display">
-                    <div class="modal-codigo-valor" id="modalCodigoValor"></div>
-                </div>
-                <p class="modal-codigo-data" id="modalCodigoData"></p>
-                <button class="btn-copiar-codigo" id="btnCopiarCodigo">
-                    <i class="fas fa-copy"></i> Copiar Código
-                </button>
-            </div>
-        </div>
+<!-- ── MAIN CONTENT ──────────────────────────────────────────────── -->
+<main class="mp-main">
+  <div class="mp-container">
+
+    <!-- Tabs -->
+    <div class="mp-tabs" role="tablist" aria-label="Filtrar reservas">
+      <button class="mp-tab mp-tab--active" role="tab" aria-selected="true"
+              aria-controls="panelProximos" id="tabProximos" data-tab="proximos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Próximos
+        <span class="mp-tab__count" id="tabCountProximos"></span>
+      </button>
+      <button class="mp-tab" role="tab" aria-selected="false"
+              aria-controls="panelHistorico" id="tabHistorico" data-tab="historico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Histórico
+        <span class="mp-tab__count" id="tabCountHistorico"></span>
+      </button>
+      <div class="mp-tab__bar" aria-hidden="true"></div>
     </div>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/core/sidebarMenuHandler.js"></script>
-    <script>
-    function resolveImgUrl(url) {
-        if (!url) return 'assets/images/BannerPasseiosDaMantiqueira.jpg';
-        const clean = url.replace(/\\/g, '/');
-        if (/^https?:\/\//i.test(clean)) return clean;
-        // paths como ../assets/... ou assets/... → servido pelo frontend
-        if (clean.startsWith('../assets/')) return clean.replace('../', '');
-        if (clean.startsWith('assets/')) return clean;
-        // paths como uploads/... → servido pelo backend
-        return 'http://localhost:3001/' + clean;
-    }
+    <!-- Panel: Próximos -->
+    <div id="panelProximos" role="tabpanel" aria-labelledby="tabProximos">
 
-    document.addEventListener('DOMContentLoaded', async function () {
-        const auth = new Auth();
-        const token = auth.getTokenFromStorage();
+      <!-- Skeleton -->
+      <div class="mp-skeletons" id="skeletonProximos" aria-hidden="true">
+        <div class="mp-skeleton-card"></div>
+        <div class="mp-skeleton-card"></div>
+        <div class="mp-skeleton-card"></div>
+      </div>
 
-        if (!token) {
-            window.location.href = 'login.html?redirect=meus-passeios.html';
-            return;
-        }
+      <!-- Cards list -->
+      <div class="mp-list" id="listProximos"></div>
 
-        const loadingEl = document.getElementById('mpLoading');
-        const listaEl   = document.getElementById('mpLista');
-        const vazioEl   = document.getElementById('mpVazio');
-        const modal     = document.getElementById('modalCodigo');
+      <!-- Empty -->
+      <div class="mp-empty" id="emptyProximos" style="display:none" role="status">
+        <div class="mp-empty__icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="mp-empty__title">Nenhum passeio marcado</h3>
+        <p class="mp-empty__desc">Você não tem passeios confirmados nos próximos dias. Que tal planejar sua próxima aventura?</p>
+        <a href="pesquisa.html" class="mp-empty__cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Explorar Passeios
+        </a>
+      </div>
 
-        // Fechar modal
-        document.getElementById('btnFecharCodigo').addEventListener('click', () => modal.style.display = 'none');
-        modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+    </div>
 
-        // Copiar código
-        document.getElementById('btnCopiarCodigo').addEventListener('click', function () {
-            const val = document.getElementById('modalCodigoValor').textContent;
-            navigator.clipboard.writeText(val).then(() => {
-                this.innerHTML = '<i class="fas fa-check"></i> Copiado!';
-                setTimeout(() => { this.innerHTML = '<i class="fas fa-copy"></i> Copiar Código'; }, 2000);
-            });
-        });
+    <!-- Panel: Histórico -->
+    <div id="panelHistorico" role="tabpanel" aria-labelledby="tabHistorico" hidden>
 
-        function abrirModal(codigo, nome, data) {
-            document.getElementById('modalCodigoValor').textContent = codigo;
-            document.getElementById('modalCodigoNome').textContent  = nome;
-            document.getElementById('modalCodigoData').textContent  = data;
-            modal.style.display = 'flex';
-        }
+      <!-- Filter bar -->
+      <div class="mp-filterbar" id="filterbar">
+        <span class="mp-filterbar__label">Filtrar:</span>
+        <div class="mp-filter-pills" role="group" aria-label="Filtrar por status">
+          <button class="mp-filter-pill mp-filter-pill--active" data-status="all">Todos</button>
+          <button class="mp-filter-pill" data-status="confirmada">Confirmadas</button>
+          <button class="mp-filter-pill" data-status="concluida">Concluídas</button>
+          <button class="mp-filter-pill" data-status="cancelada_pelo_usuario">Canceladas</button>
+        </div>
+      </div>
 
-        try {
-            const res = await fetch('http://localhost:3001/api/reservas/proximos', {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
+      <!-- Skeleton -->
+      <div class="mp-skeletons" id="skeletonHistorico" aria-hidden="true">
+        <div class="mp-skeleton-card"></div>
+        <div class="mp-skeleton-card"></div>
+      </div>
 
-            if (res.status === 401) {
-                auth.logout();
-                window.location.href = 'login.html?redirect=meus-passeios.html';
-                return;
-            }
+      <!-- Cards list -->
+      <div class="mp-list" id="listHistorico"></div>
 
-            if (!res.ok) throw new Error('Falha na API');
+      <!-- Pagination -->
+      <nav class="mp-pagination" id="paginationHistorico" aria-label="Paginação do histórico"></nav>
 
-            const reservas = await res.json();
+      <!-- Empty -->
+      <div class="mp-empty" id="emptyHistorico" style="display:none" role="status">
+        <div class="mp-empty__icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3 class="mp-empty__title">Histórico vazio</h3>
+        <p class="mp-empty__desc">Suas reservas concluídas e canceladas aparecerão aqui.</p>
+      </div>
 
-            loadingEl.style.display = 'none';
+    </div>
 
-            if (reservas.length === 0) {
-                vazioEl.style.display = 'block';
-                return;
-            }
+  </div>
+</main>
 
-            listaEl.style.display = 'block';
-            listaEl.innerHTML = reservas.map(r => {
-                const imgSrc = resolveImgUrl(r.passeio?.imagem_principal_url);
+<!-- ── MODAL: Código de Check-in ─────────────────────────────────── -->
+<div class="mp-backdrop" id="backdropCodigo" role="dialog" aria-modal="true" aria-labelledby="modalCodigoTitle" hidden>
+  <div class="mp-modal" id="modalCodigo">
+    <button class="mp-modal__close" id="btnFecharCodigo" aria-label="Fechar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
 
-                const dataFormatada = r.data_disponivel?.data_hora_inicio
-                    ? new Date(r.data_disponivel.data_hora_inicio).toLocaleString('pt-BR', {
-                        weekday: 'long', day: '2-digit', month: 'long',
-                        year: 'numeric', hour: '2-digit', minute: '2-digit'
-                      })
-                    : 'Data indisponível';
+    <div class="mp-modal__head">
+      <div class="mp-modal__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <h2 class="mp-modal__title" id="modalCodigoTitle">Código de Check-in</h2>
+      <p class="mp-modal__sub">Mostre ao guia no início do passeio</p>
+    </div>
 
-                const guia = r.passeio?.guia?.nome_publico || 'Guia';
+    <div class="mp-modal__body">
+      <p class="mp-modal__passeio-name" id="modalNomePasseio"></p>
+      <p class="mp-modal__passeio-date" id="modalDataPasseio"></p>
 
-                return `
-                <div class="mp-card">
-                    <div class="mp-card-img">
-                        <img src="${imgSrc}" alt="${r.passeio?.titulo || ''}"
-                             onerror="this.src='assets/images/ImagemUsuario.jpg'">
-                    </div>
-                    <div class="mp-card-body">
-                        <h3>${r.passeio?.titulo || 'Passeio'}</h3>
-                        <div class="mp-meta">
-                            <span><i class="fas fa-calendar-alt"></i> ${dataFormatada}</span>
-                            <span><i class="fas fa-map-marker-alt"></i> ${r.passeio?.localizacao_geral || ''}</span>
-                            <span><i class="fas fa-user-tie"></i> Guia: ${guia}</span>
-                        </div>
-                        <button class="btn-ver-codigo"
-                                data-codigo="${r.codigo_reserva}"
-                                data-nome="${(r.passeio?.titulo || '').replace(/"/g, '&quot;')}"
-                                data-data="${dataFormatada}">
-                            <i class="fas fa-qrcode"></i> Ver Código
-                        </button>
-                    </div>
-                </div>`;
-            }).join('');
+      <div class="mp-code-block">
+        <div class="mp-code-value" id="modalCodigoValor" aria-label="Código de reserva"></div>
+        <button class="mp-code-copy" id="btnCopiarCodigo" aria-label="Copiar código">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="iconCopiar"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="labelCopiar">Copiar</span>
+        </button>
+      </div>
 
-            listaEl.querySelectorAll('.btn-ver-codigo').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    abrirModal(this.dataset.codigo, this.dataset.nome, this.dataset.data);
-                });
-            });
+      <div class="mp-countdown" id="modalCountdown" aria-live="polite">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="countdownText"></span>
+      </div>
 
-        } catch (err) {
-            console.error(err);
-            loadingEl.style.display = 'none';
-            vazioEl.style.display = 'block';
-        }
-    });
-    </script>
+      <p class="mp-modal__hint">Guarde este código — você vai precisar dele no dia do passeio.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Cancelar Reserva ───────────────────────────────────── -->
+<div class="mp-backdrop" id="backdropCancelar" role="dialog" aria-modal="true" aria-labelledby="modalCancelarTitle" hidden>
+  <div class="mp-modal mp-modal--warn">
+    <button class="mp-modal__close" id="btnFecharCancelar" aria-label="Fechar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="mp-modal__head mp-modal__head--warn">
+      <div class="mp-modal__icon mp-modal__icon--warn" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 class="mp-modal__title" id="modalCancelarTitle">Cancelar Reserva?</h2>
+      <p class="mp-modal__sub">Esta ação não pode ser desfeita.</p>
+    </div>
+
+    <div class="mp-modal__body">
+      <div class="mp-cancel-info">
+        <p id="cancelPasseioNome" class="mp-cancel-nome"></p>
+        <p class="mp-cancel-warn">Dependendo da política do passeio, o reembolso pode não ser total. Se o pagamento já foi processado, o valor será estornado em até 5 dias úteis.</p>
+      </div>
+      <div class="mp-modal__actions">
+        <button class="mp-btn mp-btn--ghost" id="btnNaoCancelar">Manter reserva</button>
+        <button class="mp-btn mp-btn--danger" id="btnConfirmarCancelar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Cancelar reserva
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Avaliar Passeio ────────────────────────────────────── -->
+<div class="mp-backdrop" id="backdropAvaliar" role="dialog" aria-modal="true" aria-labelledby="modalAvaliarTitle" hidden>
+  <div class="mp-modal">
+    <button class="mp-modal__close" id="btnFecharAvaliar" aria-label="Fechar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="mp-modal__head">
+      <div class="mp-modal__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h2 class="mp-modal__title" id="modalAvaliarTitle">Avaliar Passeio</h2>
+      <p class="mp-modal__passeio-name" id="avaliarNomePasseio"></p>
+    </div>
+
+    <div class="mp-modal__body">
+      <form id="formAvaliar" novalidate>
+        <input type="hidden" id="avaliarPasseioId">
+
+        <div class="mp-stars-group" role="radiogroup" aria-label="Nota de 1 a 5 estrelas" aria-required="true">
+          <p class="mp-stars-label">Sua nota</p>
+          <div class="mp-stars" id="starsContainer">
+            <button type="button" class="mp-star" data-nota="1" aria-label="1 estrela" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="mp-star" data-nota="2" aria-label="2 estrelas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="mp-star" data-nota="3" aria-label="3 estrelas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="mp-star" data-nota="4" aria-label="4 estrelas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="mp-star" data-nota="5" aria-label="5 estrelas" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+          <p class="mp-stars-hint" id="starsHint" aria-live="polite">Clique para avaliar</p>
+        </div>
+
+        <div class="mp-field">
+          <label class="mp-field__label" for="avaliarComentario">Comentário <span class="mp-field__opt">(opcional)</span></label>
+          <textarea class="mp-field__textarea" id="avaliarComentario" rows="4" maxlength="500"
+                    placeholder="Conte como foi a experiência…"></textarea>
+          <span class="mp-field__count"><span id="charCount">0</span>/500</span>
+        </div>
+
+        <div class="mp-field__error" id="avaliarErro" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="mp-btn mp-btn--primary mp-btn--full" id="btnEnviarAvaliacao">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Enviar avaliação
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOASTS ──────────────────────────────────────────────────────── -->
+<div class="mp-toasts" id="mpToasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ── BACK TO TOP ────────────────────────────────────────────────── -->
+<button class="mp-back-top" id="mpBackTop" aria-label="Voltar ao topo" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="/index.html" class="footer-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l4-8 4 4 4-8 4 8"/></svg>
+          Passeios da Mantiqueira
+        </a>
+        <p>A melhor plataforma para experiências únicas na Serra da Mantiqueira.</p>
+      </div>
+      <nav class="footer-col" aria-label="Links úteis">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="/index.html">Início</a></li>
+          <li><a href="/pesquisa.html">Passeios</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Suporte">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="/contato.html">Contato</a></li>
+          <li><a href="/ajuda.html">Ajuda</a></li>
+          <li><a href="/politica-privacidade.html">Privacidade</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+<script src="assets/js/core/auth.js?v=3"></script>
+<script src="assets/js/core/sidebar.js?v=5"></script>
+<script src="assets/js/core/sidebarMenuHandler.js"></script>
+<script src="assets/js/core/notificacoes.js?v=1"></script>
+<script src="assets/js/pages/meus-passeios-v2.js?v=1"></script>
 </body>
 </html>

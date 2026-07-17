@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const API_BASE = 'http://localhost:3001';
+    const API_BASE = '/api';
 
     // Hero zoom-out on load
     const heroBg = document.querySelector('.ct-hero-bg');

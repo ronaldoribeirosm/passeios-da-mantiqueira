@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Reserva — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/checkout.css?v=1">
+  <script src="https://js.stripe.com/v3/" defer></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="ck-header">
+  <a href="index.html" class="ck-logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Passeios da Mantiqueira</span>
+  </a>
+  <div class="ck-secure-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Pagamento Seguro
+  </div>
+</header>
+
+<!-- LOADING STATE -->
+<div class="ck-loading" id="ckLoading">
+  <div class="ck-spinner"></div>
+  <p>Preparando o checkout…</p>
+</div>
+
+<!-- ERROR STATE -->
+<div class="ck-error-page" id="ckErrorPage" style="display:none">
+  <div class="ck-error-icon">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  </div>
+  <h2>Ops, algo deu errado</h2>
+  <p id="ckErrorMsg">Não foi possível iniciar o checkout.</p>
+  <a href="javascript:history.back()" class="ck-back-link">← Voltar</a>
+</div>
+
+<!-- MAIN CHECKOUT LAYOUT -->
+<main class="ck-main" id="ckMain" style="display:none">
+
+  <!-- LEFT: Resumo do pedido -->
+  <section class="ck-summary">
+    <div class="ck-summary__inner">
+
+      <a href="javascript:history.back()" class="ck-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar
+      </a>
+
+      <h1 class="ck-summary__title">Resumo da Reserva</h1>
+
+      <!-- Passeio card -->
+      <div class="ck-passeio-card">
+        <div class="ck-passeio-img-wrap">
+          <img id="ckPasseioImg" src="" alt="" class="ck-passeio-img" loading="lazy">
+          <div class="ck-passeio-img-placeholder" id="ckImgPlaceholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+        </div>
+        <div class="ck-passeio-info">
+          <p class="ck-passeio-label">Passeio</p>
+          <h2 class="ck-passeio-titulo" id="ckPasseioTitulo">—</h2>
+          <p class="ck-passeio-local" id="ckPasseioLocal">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="ckLocalText">—</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Detalhes -->
+      <div class="ck-details">
+        <div class="ck-detail-row">
+          <span class="ck-detail-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Data e Hora
+          </span>
+          <span class="ck-detail-value" id="ckDataHora">—</span>
+        </div>
+        <div class="ck-detail-row">
+          <span class="ck-detail-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Participantes
+          </span>
+          <span class="ck-detail-value" id="ckParticipantes">—</span>
+        </div>
+      </div>
+
+      <!-- Divisor -->
+      <div class="ck-divider"></div>
+
+      <!-- Total -->
+      <div class="ck-total-row">
+        <span class="ck-total-label">Total</span>
+        <span class="ck-total-value" id="ckTotal">—</span>
+      </div>
+
+      <!-- Garantias -->
+      <div class="ck-guarantees">
+        <div class="ck-guarantee-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Confirmação imediata por e-mail</span>
+        </div>
+        <div class="ck-guarantee-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Dados protegidos com criptografia</span>
+        </div>
+        <div class="ck-guarantee-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Processado pelo Stripe</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RIGHT: Payment Element -->
+  <section class="ck-payment">
+    <div class="ck-payment__inner">
+
+      <h2 class="ck-payment__title">Forma de Pagamento</h2>
+
+      <!-- Stripe Payment Element mount point -->
+      <form id="ckPaymentForm">
+        <div id="paymentElement" class="ck-stripe-element"></div>
+
+        <!-- Error message -->
+        <div id="ckPayError" class="ck-pay-error" style="display:none"></div>
+
+        <!-- Submit button -->
+        <button type="submit" class="ck-pay-btn" id="ckPayBtn" disabled>
+          <span id="ckPayBtnLabel">
+            <svg class="ck-btn-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Pagar <span id="ckBtnTotal"></span>
+          </span>
+          <span id="ckPayBtnSpinner" style="display:none">
+            <svg class="ck-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg>
+            Processando…
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Stripe branding -->
+      <div class="ck-stripe-brand">
+        <svg width="50" height="21" viewBox="0 0 50 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.01 8.05c0-.67.55-1.22 1.55-1.22 1.38 0 2.77.48 3.94 1.27l1.7-3.47C12.63 3.46 10.66 3 8.62 3 5.18 3 2.7 4.95 2.7 8.18c0 5.62 7.26 4.7 7.26 7.09 0 .79-.68 1.31-1.72 1.31-1.54 0-3.14-.64-4.43-1.67L2 18.08C3.58 19.35 5.7 20 7.83 20c3.57 0 6.14-1.87 6.14-5.15-.01-5.85-6.96-4.99-6.96-6.8zM18.18 3.8l-4.19.78-.01 13.53H18V9.93c.6-.76 1.62-1.22 2.55-1.22.37 0 .73.05 1.07.15V4.18a3.6 3.6 0 0 0-3.44 1.3V3.8zm8.36-.68-4.12.76V18.1h4.12V3.12zm-2.07-3.12a2.42 2.42 0 1 0 0 4.84 2.42 2.42 0 0 0 0-4.84zm12.6 3.03c-1.22 0-2.25.43-2.99 1.1V.7l-4.12.72v16.7h4.12v-1.02c.74.72 1.77 1.14 2.99 1.14 2.9 0 5.13-2.3 5.13-6.17 0-3.88-2.23-6.14-5.13-6.14zm-.77 8.88c-1.1 0-1.9-.45-2.22-1.07V9.57c.32-.62 1.12-1.07 2.22-1.07 1.5 0 2.36 1.08 2.36 2.77 0 1.69-.86 2.65-2.36 2.65zm12.95-5.8c1.07 0 1.8.43 2.13 1.22h-4.25c.33-.79 1.06-1.22 2.12-1.22zm0-3.11c-3.63 0-6.22 2.39-6.22 6.17 0 3.87 2.6 6.14 6.41 6.14 1.88 0 3.5-.55 4.73-1.56l-1.97-2.6c-.78.62-1.73.96-2.72.96-1.23 0-2.2-.54-2.54-1.6h7.58c.06-.35.09-.72.09-1.07-.01-3.79-2.4-6.44-5.36-6.44z" fill="#6c737a"/></svg>
+        <span>Pagamentos processados com segurança pelo Stripe</span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/pages/checkout.js?v=1"></script>
+</body>
+</html>

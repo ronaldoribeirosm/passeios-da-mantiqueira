@@ -3,94 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Configurações da Conta — Passeios da Mantiqueira</title>
+  <title>Configurações — Passeios da Mantiqueira</title>
   <meta name="description" content="Gerencie seu perfil, segurança, notificações e preferências da conta.">
   <meta name="robots" content="noindex">
+
+  <!-- Accessibility — zero-flash class application -->
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
   <link rel="stylesheet" href="assets/css/configuracoes.css">
-
-  <!-- Icons (inline SVG via JS — no icon font dependency) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-<!-- Toast container (global) -->
+<body class="cfg-page">
+
+<!-- ── Toast container ─────────────────────────────────────────── -->
 <div id="cfgToastContainer" class="cfg-toast-container" aria-live="polite" aria-atomic="false"></div>
 
-<!-- Delete account confirmation modal -->
+<!-- ── Delete account modal ───────────────────────────────────── -->
 <div id="deleteModal" class="cfg-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
   <div class="cfg-modal">
     <div class="cfg-modal-icon">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
     </div>
     <h2 class="cfg-modal-title" id="deleteModalTitle">Excluir conta permanentemente?</h2>
-    <p class="cfg-modal-desc">Esta ação é <strong>irreversível</strong>. Seu perfil, reservas, avaliações e todos os dados serão removidos definitivamente. Você será deslogado imediatamente.</p>
+    <p class="cfg-modal-desc">Esta ação é <strong>irreversível</strong>. Seu perfil, reservas, avaliações e todos os dados serão removidos definitivamente.</p>
     <div class="cfg-modal-actions">
       <button class="cfg-btn cfg-btn-outline" id="deleteModalCancel">Cancelar</button>
       <button class="cfg-btn cfg-btn-danger" id="deleteModalConfirm">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span class="cfg-spinner" aria-hidden="true"></span>
         Excluir minha conta
       </button>
     </div>
   </div>
 </div>
 
-<div class="cfg-page">
-  <!-- ── Sidebar ─────────────────────────────────────── -->
+<!-- ── Skip link ──────────────────────────────────────────────── -->
+<a href="#main-content" class="sr-only sr-only-focusable">Ir para o conteúdo principal</a>
+
+<!-- ─────────────────────────────────────────────────────────────
+     PAGE LAYOUT
+───────────────────────────────────────────────────────────────── -->
+<div class="cfg-layout">
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
   <aside class="cfg-sidebar" aria-label="Navegação de configurações">
-    <div class="cfg-user-card">
-      <img id="cfgSidebarAvatar" class="cfg-avatar" src="assets/images/ImagemUsuario.jpg" alt="Foto de perfil">
+
+    <a href="index.html" class="cfg-sidebar-brand" aria-label="Voltar ao início — Passeios da Mantiqueira">
+      <i class="fas fa-mountain" aria-hidden="true"></i>
+      <span>Passeios da<br>Mantiqueira</span>
+    </a>
+
+    <!-- User card -->
+    <div class="cfg-user-card" aria-label="Usuário atual">
+      <img id="cfgSidebarAvatar" class="cfg-avatar"
+           src="assets/images/ImagemUsuario.png"
+           alt="Foto de perfil">
       <div class="cfg-user-info">
-        <strong id="cfgSidebarName">Carregando...</strong>
-        <span id="cfgSidebarBadge" class="cfg-user-badge">—</span>
+        <span class="cfg-user-name" id="cfgSidebarName">Carregando…</span>
+        <span class="cfg-user-badge" id="cfgSidebarBadge" aria-label="Tipo de conta">—</span>
       </div>
     </div>
 
+    <span class="cfg-sidebar-eyebrow" aria-hidden="true">Configurações</span>
+
     <nav class="cfg-nav" aria-label="Seções das configurações">
       <button class="cfg-nav-item active" data-tab="profile" aria-current="page">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
         <span class="cfg-nav-label">Perfil e Contato</span>
       </button>
       <button class="cfg-nav-item" data-tab="security">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        <span class="cfg-nav-label">Segurança e Senha</span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="cfg-nav-label">Segurança</span>
       </button>
       <button class="cfg-nav-item" data-tab="notifications">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
         <span class="cfg-nav-label">Notificações</span>
       </button>
       <button class="cfg-nav-item" data-tab="privacy">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         <span class="cfg-nav-label">Privacidade</span>
       </button>
       <button class="cfg-nav-item" data-tab="accessibility">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
         <span class="cfg-nav-label">Acessibilidade</span>
       </button>
 
       <div class="cfg-nav-divider"></div>
 
       <a href="perfil.html" class="cfg-nav-item">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         <span class="cfg-nav-label">Ver Perfil Público</span>
       </a>
     </nav>
 
     <div class="cfg-sidebar-footer">
+      <div class="cfg-nav-divider"></div>
       <a href="index.html" class="cfg-nav-item">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span class="cfg-nav-label">Voltar ao Início</span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="cfg-nav-label">Início</span>
       </a>
     </div>
   </aside>
 
-  <!-- ── Content ─────────────────────────────────────── -->
+  <!-- ═══════════ CONTENT ═══════════ -->
   <main class="cfg-content" id="main-content">
+
+    <!-- Page header (desktop) -->
+    <div class="cfg-page-header">
+      <span class="cfg-page-eyebrow">Conta</span>
+      <h1 class="cfg-page-title">Configurações</h1>
+      <p class="cfg-page-desc">Gerencie seu perfil, segurança, notificações e preferências.</p>
+    </div>
 
     <!-- Mobile header -->
     <div class="cfg-mobile-header">
@@ -98,35 +129,35 @@
     </div>
 
     <!-- Mobile tab bar -->
-    <div class="cfg-mobile-tabs" role="tablist" aria-label="Navegação de configurações">
-      <button class="cfg-mobile-tab active" data-tab="profile" role="tab">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+    <nav class="cfg-mobile-tabs" role="tablist" aria-label="Seções de configuração">
+      <button class="cfg-mobile-tab active" data-tab="profile" role="tab" aria-selected="true" aria-controls="tab-profile">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
         Perfil
       </button>
-      <button class="cfg-mobile-tab" data-tab="security" role="tab">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <button class="cfg-mobile-tab" data-tab="security" role="tab" aria-selected="false" aria-controls="tab-security">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         Segurança
       </button>
-      <button class="cfg-mobile-tab" data-tab="notifications" role="tab">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      <button class="cfg-mobile-tab" data-tab="notifications" role="tab" aria-selected="false" aria-controls="tab-notifications">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
         Notificações
       </button>
-      <button class="cfg-mobile-tab" data-tab="privacy" role="tab">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      <button class="cfg-mobile-tab" data-tab="privacy" role="tab" aria-selected="false" aria-controls="tab-privacy">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         Privacidade
       </button>
-      <button class="cfg-mobile-tab" data-tab="accessibility" role="tab">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+      <button class="cfg-mobile-tab" data-tab="accessibility" role="tab" aria-selected="false" aria-controls="tab-accessibility">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
         Visual
       </button>
-    </div>
+    </nav>
 
     <!-- ══════════════════════════════════════════════════
-         PANE: PERFIL E CONTATO
+         PANE: PERFIL
     ══════════════════════════════════════════════════ -->
-    <section id="tab-profile" class="cfg-pane active" role="tabpanel">
+    <section id="tab-profile" class="cfg-pane active" role="tabpanel" aria-labelledby="tabLabelProfile">
       <div class="cfg-pane-header">
-        <h1 class="cfg-pane-title">Perfil e Contato</h1>
+        <h2 class="cfg-pane-title" id="tabLabelProfile">Perfil e Contato</h2>
         <p class="cfg-pane-desc">
           Mantenha suas informações atualizadas. Para alterar nome, foto e biografia, acesse seu
           <a href="perfil.html">Perfil Público</a>.
@@ -135,17 +166,17 @@
 
       <!-- E-mail -->
       <div class="cfg-card">
-        <h2 class="cfg-card-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <h3 class="cfg-card-title">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           E-mail da conta
-        </h2>
-        <p class="cfg-card-subtitle">O endereço de e-mail usado para login. Não pode ser alterado diretamente.</p>
-        <div class="cfg-email-locked">
-          <div class="cfg-email-locked-icon">
+        </h3>
+        <p class="cfg-card-subtitle">O endereço de e-mail usado para login e notificações.</p>
+        <div class="cfg-email-locked" aria-label="E-mail bloqueado para edição">
+          <div class="cfg-email-locked-icon" aria-hidden="true">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
           <div>
-            <div class="cfg-email-locked-addr" id="cfgEmailDisplay">—</div>
+            <div class="cfg-email-locked-addr" id="cfgEmailDisplay" aria-live="polite">—</div>
             <div class="cfg-email-locked-hint">Para alterar, <a href="contato.html">fale com o suporte</a>.</div>
           </div>
         </div>
@@ -153,20 +184,20 @@
 
       <!-- Dados pessoais -->
       <div class="cfg-card">
-        <h2 class="cfg-card-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+        <h3 class="cfg-card-title">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
           Informações pessoais
-        </h2>
-        <p class="cfg-card-subtitle">Telefone e data de nascimento para contato e verificações de segurança.</p>
+        </h3>
+        <p class="cfg-card-subtitle">Telefone e data de nascimento para contato e confirmações.</p>
 
         <form id="cfgProfileForm" novalidate>
-          <div class="cfg-form-row cols-2">
+          <div class="cfg-form-row">
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgPhone">Telefone celular</label>
               <input class="cfg-input" type="tel" id="cfgPhone" name="telefone"
                      placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel"
                      aria-describedby="cfgPhoneHint">
-              <p class="cfg-hint" id="cfgPhoneHint">Usado para contato e confirmações de reserva.</p>
+              <p class="cfg-hint" id="cfgPhoneHint">Para contato e confirmações de reserva.</p>
             </div>
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgBirthdate">Data de nascimento</label>
@@ -175,22 +206,21 @@
             </div>
           </div>
 
-          <hr class="cfg-divider">
+          <hr class="cfg-divider" aria-hidden="true">
 
-          <div class="cfg-card-title" style="margin-bottom:6px;">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px;height:16px;color:var(--cfg-text-muted)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span style="font-size:.875rem;font-weight:600;color:var(--cfg-text-sec)">Endereço (opcional)</span>
-          </div>
-          <p class="cfg-card-subtitle" style="margin-bottom:16px;">Utilizado somente para reservas que requerem confirmação de localização.</p>
+          <h4 style="font-family:var(--cfg-font-ui);font-size:.8rem;font-weight:700;color:var(--cfg-text-sec);margin-bottom:.375rem;display:flex;align-items:center;gap:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:15px;height:15px;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Endereço <span style="font-weight:400;color:var(--cfg-muted);">(opcional)</span>
+          </h4>
+          <p class="cfg-card-subtitle" style="margin-bottom:1rem;">Usado somente para reservas que requerem confirmação de localização.</p>
 
-          <div class="cfg-form-row cep-row" style="margin-bottom:16px;">
+          <div class="cfg-form-row cols-3" style="margin-bottom:1rem;">
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgCep">CEP</label>
-              <div class="cfg-input-wrap">
-                <input class="cfg-input" type="text" id="cfgCep" name="endereco_cep"
-                       placeholder="00000-000" maxlength="9" inputmode="numeric"
-                       autocomplete="postal-code">
-              </div>
+              <input class="cfg-input" type="text" id="cfgCep" name="endereco_cep"
+                     placeholder="00000-000" maxlength="9" inputmode="numeric"
+                     autocomplete="postal-code" aria-describedby="cfgCepHint">
+              <p class="cfg-hint" id="cfgCepHint" aria-live="polite"></p>
             </div>
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgStreet">Logradouro</label>
@@ -200,11 +230,11 @@
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgNumber">Número</label>
               <input class="cfg-input" type="text" id="cfgNumber" name="endereco_numero"
-                     placeholder="Ex.: 100" autocomplete="address-line2">
+                     placeholder="100" autocomplete="address-line2">
             </div>
           </div>
 
-          <div class="cfg-form-row cols-2" style="margin-bottom:16px;">
+          <div class="cfg-form-row" style="margin-bottom:1rem;">
             <div class="cfg-form-group">
               <label class="cfg-label" for="cfgComplement">Complemento</label>
               <input class="cfg-input" type="text" id="cfgComplement" name="endereco_complemento"
@@ -233,8 +263,8 @@
 
           <div class="cfg-form-actions">
             <button type="submit" class="cfg-btn cfg-btn-primary" id="cfgProfileSubmit">
-              <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span class="cfg-spinner"></span>
+              <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="cfg-spinner" aria-hidden="true"></span>
               Salvar alterações
             </button>
           </div>
@@ -245,63 +275,65 @@
     <!-- ══════════════════════════════════════════════════
          PANE: SEGURANÇA
     ══════════════════════════════════════════════════ -->
-    <section id="tab-security" class="cfg-pane" role="tabpanel">
+    <section id="tab-security" class="cfg-pane" role="tabpanel" aria-labelledby="tabLabelSecurity" hidden>
       <div class="cfg-pane-header">
-        <h1 class="cfg-pane-title">Segurança e Senha</h1>
-        <p class="cfg-pane-desc">Mantenha sua conta protegida com uma senha forte e gerencie as sessões ativas.</p>
+        <h2 class="cfg-pane-title" id="tabLabelSecurity">Segurança e Senha</h2>
+        <p class="cfg-pane-desc">Mantenha sua conta protegida com uma senha forte.</p>
       </div>
 
       <!-- Alterar senha -->
       <div class="cfg-card">
-        <h2 class="cfg-card-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+        <h3 class="cfg-card-title">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
           Alterar senha
-        </h2>
-        <p class="cfg-card-subtitle">Use uma senha com pelo menos 8 caracteres, misturando letras maiúsculas, minúsculas, números e símbolos.</p>
+        </h3>
+        <p class="cfg-card-subtitle">Use pelo menos 8 caracteres com letras, números e símbolos.</p>
 
         <form id="cfgPasswordForm" novalidate>
-          <div class="cfg-form-group" style="margin-bottom:16px;">
-            <label class="cfg-label" for="cfgCurrentPw">Senha atual <span class="required">*</span></label>
+          <div class="cfg-form-group" style="margin-bottom:1rem;">
+            <label class="cfg-label" for="cfgCurrentPw">Senha atual <span class="required" aria-label="obrigatório">*</span></label>
             <div class="cfg-input-wrap">
               <input class="cfg-input" type="password" id="cfgCurrentPw" name="senhaAtual"
-                     required autocomplete="current-password">
-              <button type="button" class="cfg-pw-toggle" data-target="cfgCurrentPw" aria-label="Mostrar senha">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                     required autocomplete="current-password" aria-required="true">
+              <button type="button" class="cfg-pw-toggle" data-target="cfgCurrentPw" aria-label="Mostrar senha atual">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
           </div>
 
-          <div class="cfg-form-group" style="margin-bottom:8px;">
-            <label class="cfg-label" for="cfgNewPw">Nova senha <span class="required">*</span></label>
+          <div class="cfg-form-group" style="margin-bottom:.625rem;">
+            <label class="cfg-label" for="cfgNewPw">Nova senha <span class="required" aria-label="obrigatório">*</span></label>
             <div class="cfg-input-wrap">
               <input class="cfg-input" type="password" id="cfgNewPw" name="novaSenha"
-                     required autocomplete="new-password" aria-describedby="cfgPwStrength">
+                     required autocomplete="new-password" aria-required="true"
+                     aria-describedby="cfgPwStrength">
               <button type="button" class="cfg-pw-toggle" data-target="cfgNewPw" aria-label="Mostrar nova senha">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
-            <div class="cfg-pw-strength" id="cfgPwStrength" role="status">
-              <div class="cfg-pw-strength-bar"><div class="cfg-pw-strength-fill" id="cfgPwFill"></div></div>
+            <div class="cfg-pw-strength" id="cfgPwStrength" role="status" aria-live="polite">
+              <div class="cfg-pw-strength-bar" aria-hidden="true"><div class="cfg-pw-strength-fill" id="cfgPwFill"></div></div>
               <span class="cfg-pw-strength-label" id="cfgPwLabel"></span>
             </div>
           </div>
 
           <div class="cfg-form-group" style="margin-bottom:0;">
-            <label class="cfg-label" for="cfgConfirmPw">Confirmar nova senha <span class="required">*</span></label>
+            <label class="cfg-label" for="cfgConfirmPw">Confirmar nova senha <span class="required" aria-label="obrigatório">*</span></label>
             <div class="cfg-input-wrap">
               <input class="cfg-input" type="password" id="cfgConfirmPw" name="confirmarSenha"
-                     required autocomplete="new-password">
-              <button type="button" class="cfg-pw-toggle" data-target="cfgConfirmPw" aria-label="Mostrar confirmação">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                     required autocomplete="new-password" aria-required="true"
+                     aria-describedby="cfgPwMatchError">
+              <button type="button" class="cfg-pw-toggle" data-target="cfgConfirmPw" aria-label="Mostrar confirmação de senha">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
-            <p class="cfg-hint error-text" id="cfgPwMatchError" style="display:none;">As senhas não coincidem.</p>
+            <p class="cfg-hint error-text" id="cfgPwMatchError" role="alert" style="display:none;">As senhas não coincidem.</p>
           </div>
 
           <div class="cfg-form-actions">
             <button type="submit" class="cfg-btn cfg-btn-primary" id="cfgPwSubmit">
-              <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-              <span class="cfg-spinner"></span>
+              <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span class="cfg-spinner" aria-hidden="true"></span>
               Atualizar senha
             </button>
           </div>
@@ -310,13 +342,13 @@
 
       <!-- 2FA -->
       <div class="cfg-card">
-        <h2 class="cfg-card-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          Autenticação em dois fatores (2FA)
-        </h2>
-        <p class="cfg-card-subtitle">Adicione uma camada extra de segurança à sua conta.</p>
-        <div class="cfg-2fa-status">
-          <div class="cfg-2fa-icon disabled">
+        <h3 class="cfg-card-title">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          Autenticação em dois fatores
+        </h3>
+        <p class="cfg-card-subtitle">Camada extra de proteção para sua conta.</p>
+        <div class="cfg-2fa-status" aria-label="Status da autenticação em dois fatores">
+          <div class="cfg-2fa-icon disabled" aria-hidden="true">
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
           <div class="cfg-2fa-text">
@@ -326,30 +358,29 @@
         </div>
       </div>
 
-      <!-- Sessões ativas -->
+      <!-- Sessões -->
       <div class="cfg-card">
         <div class="cfg-section-head">
-          <h2 class="cfg-card-title">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+          <h3 class="cfg-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
             Sessões ativas
-          </h2>
-          <button class="cfg-btn cfg-btn-outline cfg-btn-sm" id="cfgRevokeAllBtn">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </h3>
+          <button class="cfg-btn cfg-btn-outline cfg-btn-sm" id="cfgRevokeAllBtn" aria-label="Sair de todas as sessões menos a atual">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:14px;height:14px;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
             Sair de todas
           </button>
         </div>
-        <p class="cfg-card-subtitle" style="margin-bottom:20px;">Dispositivos onde sua conta está conectada. A sessão atual não pode ser revogada.</p>
-        <div class="cfg-sessions" id="cfgSessionsList">
-          <!-- Sessão atual (sempre visível) -->
-          <div class="cfg-session-item current">
-            <div class="cfg-session-icon">
+        <p class="cfg-card-subtitle" style="margin-bottom:1.25rem;">Dispositivos onde sua conta está conectada.</p>
+        <div class="cfg-sessions" id="cfgSessionsList" role="list">
+          <div class="cfg-session-item current" role="listitem">
+            <div class="cfg-session-icon" aria-hidden="true">
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
             </div>
             <div class="cfg-session-info">
               <div class="cfg-session-device" id="cfgCurrentDevice">Este dispositivo</div>
               <div class="cfg-session-meta" id="cfgCurrentMeta">Sessão atual</div>
             </div>
-            <span class="cfg-session-current-tag">Ativo agora</span>
+            <span class="cfg-session-current-tag" aria-label="Sessão ativa agora">Ativo agora</span>
           </div>
         </div>
       </div>
@@ -358,129 +389,134 @@
     <!-- ══════════════════════════════════════════════════
          PANE: NOTIFICAÇÕES
     ══════════════════════════════════════════════════ -->
-    <section id="tab-notifications" class="cfg-pane" role="tabpanel">
+    <section id="tab-notifications" class="cfg-pane" role="tabpanel" aria-labelledby="tabLabelNotif" hidden>
       <div class="cfg-pane-header">
-        <h1 class="cfg-pane-title">Preferências de Notificação</h1>
+        <h2 class="cfg-pane-title" id="tabLabelNotif">Preferências de Notificação</h2>
         <p class="cfg-pane-desc">Escolha quais mensagens deseja receber e por qual canal.</p>
       </div>
 
       <form id="cfgNotifForm" novalidate>
         <!-- E-mail -->
         <div class="cfg-card">
-          <h2 class="cfg-card-title">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <h3 class="cfg-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             Por e-mail
-          </h2>
-          <p class="cfg-card-subtitle">Comunicados enviados para <span id="cfgNotifEmail" style="font-weight:600;">seu e-mail</span>.</p>
+          </h3>
+          <p class="cfg-card-subtitle">Enviado para <span id="cfgNotifEmail" aria-live="polite" style="font-weight:600;">seu e-mail</span>.</p>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Promoções e ofertas especiais</span>
-              <p class="cfg-toggle-desc">Descontos exclusivos e campanhas de temporada.</p>
-            </div>
-            <label class="cfg-switch" aria-label="Promoções por e-mail">
-              <input type="checkbox" name="email_promocoes" id="notifEmailPromo">
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
+          <fieldset style="border:none;padding:0;margin:0;">
+            <legend class="sr-only">Configurações de notificação por e-mail</legend>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Novos passeios e lançamentos</span>
-              <p class="cfg-toggle-desc">Seja o primeiro a saber sobre novidades na plataforma.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Promoções e ofertas especiais</span>
+                <p class="cfg-toggle-desc">Descontos exclusivos e campanhas de temporada.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Receber promoções por e-mail">
+                <input type="checkbox" name="email_promocoes" id="notifEmailPromo">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Novidades por e-mail">
-              <input type="checkbox" name="email_novidades_passeios" id="notifEmailNovidades">
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Lembretes de reservas</span>
-              <p class="cfg-toggle-desc">Alertas antes das datas dos seus passeios confirmados.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Novos passeios e lançamentos</span>
+                <p class="cfg-toggle-desc">Seja o primeiro a saber sobre novidades na plataforma.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Receber novidades de passeios por e-mail">
+                <input type="checkbox" name="email_novidades_passeios" id="notifEmailNovidades">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Lembretes por e-mail">
-              <input type="checkbox" name="email_lembretes_reservas" id="notifEmailLembretes">
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Solicitações de avaliação</span>
-              <p class="cfg-toggle-desc">Pedidos para avaliar passeios que você concluiu.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Lembretes de reservas</span>
+                <p class="cfg-toggle-desc">Alertas antes das datas dos seus passeios confirmados.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Receber lembretes de reserva por e-mail">
+                <input type="checkbox" name="email_lembretes_reservas" id="notifEmailLembretes">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Avaliações por e-mail">
-              <input type="checkbox" name="email_solicitacao_avaliacao" id="notifEmailAval">
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Newsletter mensal</span>
-              <p class="cfg-toggle-desc">Dicas de trilhas, destinos e histórias da Mantiqueira.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Solicitações de avaliação</span>
+                <p class="cfg-toggle-desc">Pedidos para avaliar passeios que você concluiu.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Receber solicitações de avaliação por e-mail">
+                <input type="checkbox" name="email_solicitacao_avaliacao" id="notifEmailAval">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Newsletter por e-mail">
-              <input type="checkbox" name="email_newsletter" id="notifEmailNewsletter">
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
 
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">
-                Atualizações de conta
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-left:4px;color:var(--cfg-text-muted)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              </span>
-              <p class="cfg-toggle-desc">Confirmações de reserva, alterações e avisos críticos. Obrigatório.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Newsletter mensal</span>
+                <p class="cfg-toggle-desc">Dicas de trilhas, destinos e histórias da Mantiqueira.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Receber newsletter mensal por e-mail">
+                <input type="checkbox" name="email_newsletter" id="notifEmailNewsletter">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Atualizações de conta (obrigatório)">
-              <input type="checkbox" name="email_conta" id="notifEmailConta" checked disabled>
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
+
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">
+                  Atualizações de conta
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:13px;height:13px;display:inline;vertical-align:middle;margin-left:4px;color:var(--cfg-muted);" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </span>
+                <p class="cfg-toggle-desc">Confirmações de reserva e avisos críticos. Obrigatório.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Atualizações de conta por e-mail (obrigatório)">
+                <input type="checkbox" name="email_conta" id="notifEmailConta" checked disabled aria-disabled="true">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
         </div>
 
         <!-- Push -->
         <div class="cfg-card">
-          <h2 class="cfg-card-title">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <h3 class="cfg-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             Notificações push
-          </h2>
-          <div class="cfg-alert info">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Push notifications serão ativados quando o aplicativo móvel estiver disponível.
+          </h3>
+          <div class="cfg-alert info" role="note">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Push notifications estarão disponíveis quando o aplicativo móvel for lançado.
           </div>
-
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Alertas de reservas</span>
-              <p class="cfg-toggle-desc">Confirmações, cancelamentos e alterações instantâneas.</p>
+          <fieldset style="border:none;padding:0;margin:0;" disabled>
+            <legend class="sr-only">Notificações push (indisponível)</legend>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Alertas de reservas</span>
+                <p class="cfg-toggle-desc">Confirmações, cancelamentos e alterações instantâneas.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Alertas de reservas via push (indisponível)">
+                <input type="checkbox" name="push_alertas_reservas" id="notifPushReservas">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Alertas de reservas via push">
-              <input type="checkbox" name="push_alertas_reservas" id="notifPushReservas" disabled>
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
-
-          <div class="cfg-toggle-row">
-            <div class="cfg-toggle-info">
-              <span class="cfg-toggle-label">Novas mensagens dos guias</span>
-              <p class="cfg-toggle-desc">Avise-me quando um guia responder à minha mensagem.</p>
+            <div class="cfg-toggle-row">
+              <div class="cfg-toggle-info">
+                <span class="cfg-toggle-label">Mensagens dos guias</span>
+                <p class="cfg-toggle-desc">Avisos quando um guia responder à sua mensagem.</p>
+              </div>
+              <label class="cfg-switch" aria-label="Mensagens dos guias via push (indisponível)">
+                <input type="checkbox" name="push_mensagens_guias" id="notifPushMensagens">
+                <span class="cfg-switch-track" aria-hidden="true"></span>
+              </label>
             </div>
-            <label class="cfg-switch" aria-label="Mensagens dos guias via push">
-              <input type="checkbox" name="push_mensagens_guias" id="notifPushMensagens" disabled>
-              <span class="cfg-switch-track"></span>
-            </label>
-          </div>
+          </fieldset>
         </div>
 
         <div class="cfg-form-actions">
           <button type="submit" class="cfg-btn cfg-btn-primary" id="cfgNotifSubmit">
-            <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            <span class="cfg-spinner"></span>
+            <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="cfg-spinner" aria-hidden="true"></span>
             Salvar preferências
           </button>
         </div>
@@ -490,31 +526,32 @@
     <!-- ══════════════════════════════════════════════════
          PANE: PRIVACIDADE
     ══════════════════════════════════════════════════ -->
-    <section id="tab-privacy" class="cfg-pane" role="tabpanel">
+    <section id="tab-privacy" class="cfg-pane" role="tabpanel" aria-labelledby="tabLabelPrivacy" hidden>
       <div class="cfg-pane-header">
-        <h1 class="cfg-pane-title">Privacidade e Dados</h1>
-        <p class="cfg-pane-desc">Controle seus dados e como eles são usados na plataforma. <a href="politica-privacidade.html" target="_blank" rel="noopener">Leia nossa Política de Privacidade</a>.</p>
+        <h2 class="cfg-pane-title" id="tabLabelPrivacy">Privacidade e Dados</h2>
+        <p class="cfg-pane-desc">
+          Controle seus dados e como são usados. <a href="politica-privacidade.html" target="_blank" rel="noopener">Leia nossa Política de Privacidade</a>.
+        </p>
       </div>
 
       <!-- Visibilidade -->
       <div class="cfg-card">
-        <h2 class="cfg-card-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        <h3 class="cfg-card-title">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
           Visibilidade do perfil
-        </h2>
-        <p class="cfg-card-subtitle">Controla quem pode ver seu perfil e atividades na plataforma.</p>
-
-        <div>
+        </h3>
+        <p class="cfg-card-subtitle">Controla quem pode ver seu perfil e atividades.</p>
+        <div class="cfg-form-group" style="max-width:320px;">
           <label class="cfg-label" for="cfgVisibility">Visibilidade</label>
-          <select class="cfg-input" id="cfgVisibility" name="visibilidade_perfil" style="height:44px;cursor:pointer;max-width:320px;margin-top:6px;">
+          <select class="cfg-input" id="cfgVisibility" name="visibilidade_perfil" style="cursor:pointer;">
             <option value="publico">Público (recomendado para guias)</option>
             <option value="privado" selected>Privado (padrão para clientes)</option>
           </select>
         </div>
-
         <div class="cfg-form-actions">
           <button type="button" class="cfg-btn cfg-btn-outline cfg-btn-sm" id="cfgVisibilityBtn">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:14px;height:14px;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="cfg-spinner" aria-hidden="true"></span>
             Salvar visibilidade
           </button>
         </div>
@@ -525,26 +562,27 @@
         <div class="cfg-privacy-row">
           <div class="cfg-privacy-info">
             <h4>Solicitar cópia dos meus dados</h4>
-            <p>Receba um arquivo com todos os seus dados armazenados na plataforma (LGPD). O link chegará em até 72 horas no seu e-mail.</p>
+            <p>Baixe todos os seus dados armazenados na plataforma (LGPD, Art. 18). O arquivo será gerado imediatamente.</p>
           </div>
-          <button class="cfg-btn cfg-btn-outline cfg-btn-sm" id="cfgExportDataBtn" style="flex-shrink:0;">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <button class="cfg-btn cfg-btn-outline cfg-btn-sm" id="cfgExportDataBtn" style="flex-shrink:0;" aria-label="Exportar todos os meus dados">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:14px;height:14px;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="cfg-spinner" aria-hidden="true"></span>
             Exportar dados
           </button>
         </div>
       </div>
 
       <!-- Zona de perigo -->
-      <div class="cfg-danger-card">
+      <div class="cfg-danger-card" role="region" aria-label="Zona de perigo">
         <h3 class="cfg-danger-title">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
           Zona de perigo
         </h3>
         <p class="cfg-danger-desc">
-          A exclusão da conta é <strong>permanente e irreversível</strong>. Seu perfil, histórico de reservas, avaliações e todos os dados serão removidos definitivamente da plataforma.
+          A exclusão é <strong>permanente e irreversível</strong>. Seu perfil, reservas, avaliações e todos os dados serão removidos definitivamente.
         </p>
         <button class="cfg-btn cfg-btn-danger" id="cfgDeleteAccountBtn">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           Excluir minha conta permanentemente
         </button>
       </div>
@@ -553,35 +591,35 @@
     <!-- ══════════════════════════════════════════════════
          PANE: ACESSIBILIDADE
     ══════════════════════════════════════════════════ -->
-    <section id="tab-accessibility" class="cfg-pane" role="tabpanel">
+    <section id="tab-accessibility" class="cfg-pane" role="tabpanel" aria-labelledby="tabLabelA11y" hidden>
       <div class="cfg-pane-header">
-        <h1 class="cfg-pane-title">Acessibilidade</h1>
-        <p class="cfg-pane-desc">Personalize a aparência do site para uma experiência mais confortável. As configurações ficam salvas neste dispositivo.</p>
+        <h2 class="cfg-pane-title" id="tabLabelA11y">Acessibilidade</h2>
+        <p class="cfg-pane-desc">Personalize a aparência do site em <strong>todas as páginas</strong>. As configurações ficam salvas neste dispositivo.</p>
       </div>
 
       <form id="cfgA11yForm" novalidate>
         <!-- Tamanho da fonte -->
         <div class="cfg-card">
-          <h2 class="cfg-card-title">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+          <h3 class="cfg-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
             Tamanho do texto
-          </h2>
-          <p class="cfg-card-subtitle">Ajusta o tamanho base das fontes em toda a plataforma.</p>
+          </h3>
+          <p class="cfg-card-subtitle">Ajusta o tamanho base das fontes em todo o site.</p>
 
-          <div class="cfg-font-size-grid" role="radiogroup" aria-label="Tamanho do texto">
+          <div class="cfg-font-size-grid" role="radiogroup" aria-label="Escolha o tamanho do texto">
             <label class="cfg-font-option">
-              <input type="radio" name="fontSize" value="normal" id="fontNormal">
-              <span class="cfg-font-option-sample" style="font-size:15px;">A</span>
+              <input type="radio" name="fontSize" value="normal" id="fontNormal" checked>
+              <span class="cfg-font-option-sample" style="font-size:15px;" aria-hidden="true">A</span>
               <span class="cfg-font-option-label">Normal</span>
             </label>
             <label class="cfg-font-option">
               <input type="radio" name="fontSize" value="medium" id="fontMedium">
-              <span class="cfg-font-option-sample" style="font-size:18px;">A</span>
+              <span class="cfg-font-option-sample" style="font-size:18px;" aria-hidden="true">A</span>
               <span class="cfg-font-option-label">Médio</span>
             </label>
             <label class="cfg-font-option">
               <input type="radio" name="fontSize" value="large" id="fontLarge">
-              <span class="cfg-font-option-sample" style="font-size:22px;">A</span>
+              <span class="cfg-font-option-sample" style="font-size:22px;" aria-hidden="true">A</span>
               <span class="cfg-font-option-label">Grande</span>
             </label>
           </div>
@@ -589,41 +627,43 @@
 
         <!-- Contraste e movimento -->
         <div class="cfg-card">
-          <h2 class="cfg-card-title">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <h3 class="cfg-card-title">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             Visibilidade e movimento
-          </h2>
+          </h3>
 
           <div class="cfg-toggle-row">
             <div class="cfg-toggle-info">
               <span class="cfg-toggle-label">Alto contraste</span>
               <p class="cfg-toggle-desc">Aumenta o contraste de bordas, textos e elementos para maior legibilidade.</p>
             </div>
-            <label class="cfg-switch" aria-label="Ativar alto contraste">
+            <label class="cfg-switch" aria-label="Ativar alto contraste em todo o site">
               <input type="checkbox" name="highContrast" id="cfgHighContrast">
-              <span class="cfg-switch-track"></span>
+              <span class="cfg-switch-track" aria-hidden="true"></span>
             </label>
           </div>
 
           <div class="cfg-toggle-row">
             <div class="cfg-toggle-info">
               <span class="cfg-toggle-label">Reduzir movimento</span>
-              <p class="cfg-toggle-desc">Desativa animações e transições para reduzir distrações e desconforto.</p>
+              <p class="cfg-toggle-desc">Desativa animações e transições em todo o site.</p>
             </div>
-            <label class="cfg-switch" aria-label="Reduzir animações">
+            <label class="cfg-switch" aria-label="Reduzir animações em todo o site">
               <input type="checkbox" name="reduceMotion" id="cfgReduceMotion">
-              <span class="cfg-switch-track"></span>
+              <span class="cfg-switch-track" aria-hidden="true"></span>
             </label>
           </div>
         </div>
 
         <div class="cfg-form-actions">
           <button type="submit" class="cfg-btn cfg-btn-primary" id="cfgA11ySubmit">
-            <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            <span class="cfg-spinner"></span>
-            Salvar preferências
+            <svg class="cfg-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="cfg-spinner" aria-hidden="true"></span>
+            Salvar e aplicar
           </button>
-          <button type="button" class="cfg-btn cfg-btn-outline" id="cfgA11yReset">Restaurar padrões</button>
+          <button type="button" class="cfg-btn cfg-btn-outline" id="cfgA11yReset">
+            Restaurar padrões
+          </button>
         </div>
       </form>
     </section>
@@ -631,10 +671,56 @@
   </main>
 </div>
 
-<!-- Core scripts -->
-<script src="assets/js/core/auth.js"></script>
-<script src="assets/js/core/sidebar.js"></script>
-<script src="assets/js/core/main.js"></script>
-<script src="assets/js/pages/configuracoes.js"></script>
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <i class="fas fa-mountain" aria-hidden="true"></i>
+          Passeios da Mantiqueira
+        </a>
+        <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+        <nav class="footer-social" aria-label="Redes sociais">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+        </nav>
+      </div>
+      <nav class="footer-col" aria-label="Links úteis">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+          <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+          <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+          <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Suporte">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+          <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+          <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+          <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/core/auth.js?v=3"></script>
+<script src="assets/js/core/accessibility.js"></script>
+<script src="assets/js/pages/configuracoes.js?v=2"></script>
+<script src="/assets/js/core/notificacoes.js?v=1"></script>
+<script>
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>

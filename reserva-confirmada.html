@@ -1,150 +1,333 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserva Confirmada - Passeios da Mantiqueira</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="assets/css/reserva-confirmada.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva Confirmada — Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/reserva-confirmada-v2.css?v=1">
 </head>
 <body>
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
 
-    <main id="main-content" class="confirmacao-main">
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
 
-        <!-- Estado: Carregando -->
-        <div class="confirmacao-wrapper" id="estadoCarregando">
-            <div class="confirmacao-loader">
-                <i class="fas fa-circle-notch fa-spin"></i>
-                <p>Confirmando seu pagamento...</p>
+<!-- ── PAGE ──────────────────────────────────────────────────────── -->
+<main class="rc-page" id="main-content" aria-live="polite">
+
+  <!-- Decorative background orbs -->
+  <div class="rc-orb rc-orb--1" aria-hidden="true"></div>
+  <div class="rc-orb rc-orb--2" aria-hidden="true"></div>
+
+  <!-- ── LOADING ─────────────────────────────────────────────────── -->
+  <div class="rc-state" id="estadoCarregando" role="status" aria-label="Verificando pagamento">
+    <div class="rc-loading">
+      <div class="rc-spinner" aria-hidden="true"></div>
+      <p class="rc-loading__text">Confirmando seu pagamento…</p>
+    </div>
+  </div>
+
+  <!-- ── SUCESSO ─────────────────────────────────────────────────── -->
+  <div class="rc-state" id="estadoSucesso" style="display:none">
+    <article class="rc-card" aria-label="Reserva confirmada">
+
+      <div class="rc-card__head rc-card__head--success">
+        <div class="rc-head-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h1 class="rc-head-title">Reserva Confirmada!</h1>
+        <p class="rc-head-sub">Seu pagamento foi aprovado e sua vaga está garantida na Serra da Mantiqueira.</p>
+      </div>
+
+      <div class="rc-card__body">
+
+        <!-- Código -->
+        <div class="rc-code-block" aria-label="Código da reserva">
+          <span class="rc-code-label">Código da Reserva</span>
+          <span class="rc-code-value" id="codigoReserva" aria-live="polite">—</span>
+          <button class="rc-code-copy" id="btnCopiarCodigo" aria-label="Copiar código da reserva">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" id="iconCopiarRC">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="labelCopiarRC">Copiar código</span>
+          </button>
+        </div>
+
+        <!-- Detalhes -->
+        <div class="rc-details" role="list" aria-label="Detalhes da reserva">
+
+          <div class="rc-detail-row" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><path d="M3 17l4-8 4 4 4-8 4 8"/></svg>
             </div>
-        </div>
-
-        <!-- Estado: Sucesso -->
-        <div class="confirmacao-wrapper" id="estadoSucesso" style="display:none;">
-            <div class="confirmacao-card animate-on-scroll" data-animation="fadeInUp">
-
-                <div class="confirmacao-header">
-                    <div class="confirmacao-icon-sucesso">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <h1>Reserva Confirmada!</h1>
-                    <p class="confirmacao-subtitulo">Seu pagamento foi aprovado e sua vaga está garantida.</p>
-                </div>
-
-                <div class="confirmacao-codigo-wrapper">
-                    <span class="confirmacao-codigo-label">Código da Reserva</span>
-                    <span class="confirmacao-codigo" id="codigoReserva">—</span>
-                </div>
-
-                <div class="confirmacao-detalhes">
-                    <div class="confirmacao-detalhe-item">
-                        <i class="fas fa-hiking"></i>
-                        <div>
-                            <span class="detalhe-label">Passeio</span>
-                            <span class="detalhe-valor" id="detTitulo">—</span>
-                        </div>
-                    </div>
-                    <div class="confirmacao-detalhe-item">
-                        <i class="fas fa-calendar-alt"></i>
-                        <div>
-                            <span class="detalhe-label">Data e Horário</span>
-                            <span class="detalhe-valor" id="detData">—</span>
-                        </div>
-                    </div>
-                    <div class="confirmacao-detalhe-item">
-                        <i class="fas fa-users"></i>
-                        <div>
-                            <span class="detalhe-label">Participantes</span>
-                            <span class="detalhe-valor" id="detParticipantes">—</span>
-                        </div>
-                    </div>
-                    <div class="confirmacao-detalhe-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <span class="detalhe-label">Local</span>
-                            <span class="detalhe-valor" id="detLocal">—</span>
-                        </div>
-                    </div>
-                    <div class="confirmacao-detalhe-item">
-                        <i class="fas fa-credit-card"></i>
-                        <div>
-                            <span class="detalhe-label">Pagamento</span>
-                            <span class="detalhe-valor" id="detPagamento">—</span>
-                        </div>
-                    </div>
-                    <div class="confirmacao-detalhe-item confirmacao-total">
-                        <i class="fas fa-receipt"></i>
-                        <div>
-                            <span class="detalhe-label">Total Pago</span>
-                            <span class="detalhe-valor" id="detTotal">—</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="confirmacao-aviso">
-                    <i class="fas fa-envelope"></i>
-                    <p>Um e-mail de confirmação foi enviado para você com todos os detalhes.</p>
-                </div>
-
-                <div class="confirmacao-proximos-passos">
-                    <h3><i class="fas fa-clipboard-list"></i> Próximos Passos</h3>
-                    <ul>
-                        <li><i class="fas fa-check"></i> Aguarde o contato do guia com informações de ponto de encontro.</li>
-                        <li><i class="fas fa-check"></i> Leve documento de identidade com foto no dia do passeio.</li>
-                        <li><i class="fas fa-check"></i> Vista roupas confortáveis e leve água.</li>
-                        <li><i class="fas fa-check"></i> Em caso de dúvidas, entre em <a href="contato.html" class="link-highlight">contato conosco</a>.</li>
-                    </ul>
-                </div>
-
-                <div class="confirmacao-acoes">
-                    <a href="perfil.html" class="btn btn-primary">
-                        <i class="fas fa-calendar-check"></i> Minhas Reservas
-                    </a>
-                    <a href="index.html" class="btn btn-secondary">
-                        <i class="fas fa-home"></i> Página Inicial
-                    </a>
-                </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Passeio</p>
+              <p class="rc-detail-row__value" id="detTitulo">—</p>
             </div>
-        </div>
+          </div>
 
-        <!-- Estado: Erro / Pagamento Pendente -->
-        <div class="confirmacao-wrapper" id="estadoErro" style="display:none;">
-            <div class="confirmacao-card confirmacao-card-erro animate-on-scroll" data-animation="fadeInUp">
-                <div class="confirmacao-header">
-                    <div class="confirmacao-icon-erro">
-                        <i class="fas fa-times-circle"></i>
-                    </div>
-                    <h1 id="erroTitulo">Pagamento não confirmado</h1>
-                    <p class="confirmacao-subtitulo" id="erroMensagem">Não foi possível confirmar o seu pagamento.</p>
-                </div>
-                <div class="confirmacao-acoes">
-                    <a href="pesquisa.html" class="btn btn-primary">
-                        <i class="fas fa-search"></i> Ver Passeios
-                    </a>
-                    <a href="index.html" class="btn btn-secondary">
-                        <i class="fas fa-home"></i> Página Inicial
-                    </a>
-                </div>
+          <div class="rc-detail-row" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Data e Horário</p>
+              <p class="rc-detail-row__value" id="detData">—</p>
+            </div>
+          </div>
+
+          <div class="rc-detail-row" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Participantes</p>
+              <p class="rc-detail-row__value" id="detParticipantes">—</p>
+            </div>
+          </div>
+
+          <div class="rc-detail-row" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Local</p>
+              <p class="rc-detail-row__value" id="detLocal">—</p>
+            </div>
+          </div>
+
+          <div class="rc-detail-row" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Pagamento</p>
+              <p class="rc-detail-row__value" id="detPagamento">—</p>
+            </div>
+          </div>
+
+          <div class="rc-detail-row rc-detail-row--total" role="listitem">
+            <div class="rc-detail-row__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="rc-detail-row__info">
+              <p class="rc-detail-row__label">Total Pago</p>
+              <p class="rc-detail-row__value" id="detTotal">—</p>
+            </div>
+          </div>
+
         </div>
 
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-bottom"><p>&copy; 2025 Passeios da Mantiqueira. Todos os direitos reservados.</p></div>
+        <!-- E-mail notice -->
+        <div class="rc-notice rc-notice--email" role="note">
+          <div class="rc-notice__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span>Um e-mail de confirmação com todos os detalhes foi enviado para você.</span>
         </div>
-    </footer>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/pages/reserva-confirmada.js"></script>
+        <!-- Próximos passos -->
+        <div class="rc-steps">
+          <p class="rc-steps__title" aria-label="Próximos passos">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Próximos Passos
+          </p>
+          <ul class="rc-steps__list" role="list">
+            <li class="rc-steps__item">
+              <div class="rc-steps__check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Aguarde o contato do guia com informações de ponto de encontro.
+            </li>
+            <li class="rc-steps__item">
+              <div class="rc-steps__check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Leve documento de identidade com foto no dia do passeio.
+            </li>
+            <li class="rc-steps__item">
+              <div class="rc-steps__check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Vista roupas confortáveis e leve água e lanche leve.
+            </li>
+            <li class="rc-steps__item">
+              <div class="rc-steps__check" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#52B788" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Em caso de dúvidas, <a href="contato.html">entre em contato conosco</a>.
+            </li>
+          </ul>
+        </div>
+
+        <!-- CTAs -->
+        <div class="rc-actions">
+          <a href="meus-passeios.html" class="rc-btn rc-btn--primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 17l4-8 4 4 4-8 4 8"/></svg>
+            Meus Passeios
+          </a>
+          <a href="pesquisa.html" class="rc-btn rc-btn--ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Explorar Passeios
+          </a>
+        </div>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ── BOLETO ─────────────────────────────────────────────────── -->
+  <div class="rc-state" id="estadoBoleto" style="display:none">
+    <article class="rc-card" aria-label="Boleto gerado">
+
+      <div class="rc-card__head rc-card__head--boleto">
+        <div class="rc-head-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <line x1="6" y1="10" x2="6" y2="14"/>
+            <line x1="10" y1="10" x2="10" y2="14"/>
+            <line x1="14" y1="10" x2="14" y2="14"/>
+            <line x1="18" y1="10" x2="18" y2="14"/>
+          </svg>
+        </div>
+        <h1 class="rc-head-title">Boleto Gerado!</h1>
+        <p class="rc-head-sub">Pague o boleto até <strong id="boletoVencimento">—</strong> para confirmar sua reserva.</p>
+      </div>
+
+      <div class="rc-card__body">
+
+        <div class="rc-notice rc-notice--boleto" role="alert">
+          <div class="rc-notice__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span>Sua reserva será confirmada após o pagamento ser identificado (1-3 dias úteis). Não perca o prazo!</span>
+        </div>
+
+        <div class="rc-boleto-section">
+          <p class="rc-boleto-label">Linha digitável / Código de barras</p>
+          <div class="rc-barcode-wrap">
+            <div class="rc-barcode" id="boletoCodigoBarras" aria-label="Código de barras do boleto">—</div>
+            <button class="rc-barcode-copy" id="btnCopiarBoleto" aria-label="Copiar código de barras">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rc-actions">
+          <a id="boletoLink" href="#" target="_blank" rel="noopener" class="rc-btn rc-btn--amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Ver / Imprimir Boleto
+          </a>
+          <a href="pesquisa.html" class="rc-btn rc-btn--ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Ver Passeios
+          </a>
+        </div>
+
+        <p style="text-align:center;font-size:12px;color:#9A9A8A;font-family:'Poppins',sans-serif;margin-top:4px">
+          Você receberá um e-mail de confirmação assim que o pagamento for identificado.
+        </p>
+
+      </div>
+    </article>
+  </div>
+
+  <!-- ── ERRO ───────────────────────────────────────────────────── -->
+  <div class="rc-state" id="estadoErro" style="display:none">
+    <article class="rc-card" aria-label="Erro no pagamento">
+
+      <div class="rc-card__head rc-card__head--error">
+        <div class="rc-head-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h1 class="rc-head-title" id="erroTitulo">Pagamento não confirmado</h1>
+        <p class="rc-head-sub" id="erroMensagem">Não foi possível confirmar o seu pagamento.</p>
+      </div>
+
+      <div class="rc-card__body">
+        <div class="rc-actions">
+          <a href="pesquisa.html" class="rc-btn rc-btn--primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Ver Passeios
+          </a>
+          <a href="index.html" class="rc-btn rc-btn--ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Página Inicial
+          </a>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <!-- ── Hint de rodapé ─────────────────────────────────────────── -->
+  <p class="rc-footer-hint" id="footerHintRC">
+    Dúvidas? <a href="contato.html">Fale conosco</a> &nbsp;·&nbsp;
+    <a href="meus-passeios.html">Ver minhas reservas</a>
+  </p>
+
+</main>
+
+<script>
+(function () {
+  /* ── Copy helper ──────────────────────────────────────────────── */
+  function setupCopy(btnId, getValue, iconId, labelId) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const val = getValue();
+      if (!val || val === '—') return;
+      try {
+        await navigator.clipboard.writeText(val);
+        if (iconId) {
+          const icon = document.getElementById(iconId);
+          if (icon) icon.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+        }
+        if (labelId) {
+          const lbl = document.getElementById(labelId);
+          if (lbl) { const orig = lbl.textContent; lbl.textContent = 'Copiado!'; setTimeout(() => lbl.textContent = orig, 2000); }
+        }
+        setTimeout(() => {
+          const icon = document.getElementById(iconId);
+          if (icon) icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+        }, 2100);
+      } catch {}
+    });
+  }
+  setupCopy('btnCopiarCodigo',
+    () => document.getElementById('codigoReserva')?.textContent,
+    'iconCopiarRC', 'labelCopiarRC'
+  );
+  setupCopy('btnCopiarBoleto',
+    () => document.getElementById('boletoCodigoBarras')?.textContent,
+    null, null
+  );
+
+  /* ── Footer year ──────────────────────────────────────────────── */
+  const y = document.querySelector('.footer-bottom p');
+  if (y) y.innerHTML = `&copy; ${new Date().getFullYear()} Passeios da Mantiqueira. Todos os direitos reservados.`;
+})();
+</script>
+
+<script src="assets/js/core/auth.js?v=3"></script>
+<script src="assets/js/core/sidebar.js?v=5"></script>
+<script src="assets/js/core/sidebarMenuHandler.js"></script>
+<script src="assets/js/core/notificacoes.js?v=1"></script>
+<script src="assets/js/pages/reserva-confirmada.js?v=2"></script>
 </body>
 </html>

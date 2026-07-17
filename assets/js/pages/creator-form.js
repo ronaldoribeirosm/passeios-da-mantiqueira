@@ -1,7 +1,7 @@
 'use strict';
 
 (function () {
-  const API = (window.API_BASE_URL || 'http://localhost:3001').replace(/\/$/, '');
+  const API = (window.API_BASE_URL || '').replace(/\/$/, '');
 
   // ── Auth guard ──
   // Called after DOMContentLoaded so the DOM is ready before we potentially redirect.

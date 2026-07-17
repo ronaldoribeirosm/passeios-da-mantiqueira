@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const API = 'http://localhost:3001';
+  const API = '';
   const TOKEN_KEY = 'passeios-da-serra-token';
 
   // ── Toast System ──────────────────────────────────────────────

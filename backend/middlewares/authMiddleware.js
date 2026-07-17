@@ -1,8 +1,7 @@
 // ARQUIVO: backend/middlewares/authMiddleware.js
 
 const jwt = require('jsonwebtoken');
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../prismaClient');
 
 const authMiddleware = async (req, res, next) => {
     const authHeader = req.headers.authorization;

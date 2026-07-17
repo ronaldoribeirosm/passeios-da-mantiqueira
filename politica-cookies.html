@@ -1,162 +1,389 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Cookies - Passeios da Serra</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/animation.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
+
+  <title>Política de Cookies — Passeios da Mantiqueira</title>
+  <meta name="description" content="Entenda como a Passeios da Mantiqueira utiliza cookies e tecnologias similares, e gerencie suas preferências de privacidade.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Passeios da Mantiqueira">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animation.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+  <link rel="stylesheet" href="assets/css/cookies.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
-<body class="legal-page-body">
+<body class="ck-page">
 
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
-<main id="main-content">
-        <section class="legal-page-section section-padding">
-            <div class="container">
-                <div class="legal-page-header animate-on-scroll" data-animation="fadeInUp">
-                    <h1>Política de Cookies da Plataforma Passeios da Serra</h1>
-                    <p class="last-updated">Última atualização: 02 de Junho de 2025</p>
-                </div>
+  <div class="reading-progress-bar" id="readingProgress" aria-hidden="true"></div>
 
-                <div class="legal-layout">
-                    <aside class="legal-nav-sidebar animate-on-scroll" data-animation="slideInLeft" data-delay="0.1s">
-                        <h3 class="legal-nav-title">Nesta Página</h3>
-                        <ul id="cookiesTableOfContents">
-                            <li><a href="#cookies-secao1">1. O Que São Cookies?</a></li>
-                            <li><a href="#cookies-secao2">2. Como Utilizamos Cookies?</a></li>
-                            <li><a href="#cookies-secao3">3. Tipos de Cookies Que Usamos</a></li>
-                            <li><a href="#cookies-secao4">4. Cookies de Terceiros</a></li>
-                            <li><a href="#cookies-secao5">5. Gerenciando Suas Preferências de Cookies</a></li>
-                            <li><a href="#cookies-secao6">6. Alterações Nesta Política</a></li>
-                            <li><a href="#cookies-secao7">7. Contato</a></li>
-                        </ul>
-                    </aside>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-                    <article class="legal-content animate-on-scroll" data-animation="fadeIn" data-delay="0.2s">
-                        <p class="legal-intro">Esta Política de Cookies explica como a Passeios da Serra ("nós", "nosso", ou "Plataforma") utiliza cookies e tecnologias similares para reconhecer você quando visita nosso website e utiliza nossos serviços. Ela explica o que são essas tecnologias e por que as usamos, bem como seus direitos de controlar nosso uso delas.</p>
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
-                        <section id="cookies-secao1" class="legal-section">
-                            <h2>1. O Que São Cookies?</h2>
-                            <p>Cookies são pequenos arquivos de texto que são colocados no seu computador ou dispositivo móvel quando você visita um website. Eles são amplamente utilizados para fazer os websites funcionarem, ou funcionarem de forma mais eficiente, bem como para fornecer informações de relatório.</p>
-                            <p>Os cookies definidos pelo proprietário do website (neste caso, Passeios da Serra) são chamados de "cookies primários". Cookies definidos por partes que não o proprietário do website são chamados de "cookies de terceiros". Cookies de terceiros permitem que recursos ou funcionalidades de terceiros sejam fornecidos no ou através do website (por exemplo, publicidade, conteúdo interativo e análises).</p>
-                        </section>
+  <main id="main-content">
 
-                        <section id="cookies-secao2" class="legal-section">
-                            <h2>2. Como Utilizamos Cookies?</h2>
-                            <p>Utilizamos cookies primários e de terceiros por diversos motivos. Alguns cookies são necessários por razões técnicas para que nossa Plataforma funcione, e nos referimos a eles como cookies "essenciais" ou "estritamente necessários". Outros cookies também nos permitem rastrear e direcionar os interesses de nossos usuários para aprimorar a experiência em nossa Plataforma. Por exemplo, usamos cookies para:</p>
-                            <ul>
-                                <li>Lembrar suas informações de login e preferências.</li>
-                                <li>Entender como você usa nosso site para que possamos melhorá-lo.</li>
-                                <li>Personalizar o conteúdo e os anúncios que você vê.</li>
-                                <li>Permitir funcionalidades de redes sociais.</li>
-                                <li>Analisar o tráfego do site e o desempenho da plataforma.</li>
-                            </ul>
-                        </section>
-
-                        <section id="cookies-secao3" class="legal-section">
-                            <h2>3. Tipos de Cookies Que Usamos</h2>
-                            <p>Abaixo está uma descrição mais detalhada dos tipos de cookies que usamos em nossa Plataforma e suas finalidades:</p>
-                            <h3>3.1. Cookies Essenciais (Estritamente Necessários)</h3>
-                            <p>Estes cookies são indispensáveis para fornecer a você os serviços disponíveis através da nossa Plataforma e para usar alguns de seus recursos, como acesso a áreas seguras. Sem esses cookies, os serviços que você solicitou, como carrinhos de compras ou faturamento eletrônico, não podem ser fornecidos.</p>
-                            <div class="cookie-management-category">
-                                <div class="cookie-toggle-wrapper">
-                                    <span>Cookies Essenciais</span>
-                                    <span class="always-active-badge">Sempre Ativos</span>
-                                </div>
-                                <p class="cookie-category-description">Necessários para o funcionamento básico do site, como login e navegação.</p>
-                            </div>
-
-                            <h3>3.2. Cookies de Desempenho e Análise</h3>
-                            <p>Estes cookies coletam informações sobre como os visitantes usam a Plataforma, por exemplo, quais páginas os visitantes acessam com mais frequência e se recebem mensagens de erro de páginas da web. Esses cookies não coletam informações que identificam um visitante. Todas as informações que esses cookies coletam são agregadas e, portanto, anônimas. São usados apenas para melhorar o funcionamento da Plataforma.</p>
-                            <div class="cookie-management-category">
-                                <div class="cookie-toggle-wrapper">
-                                    <span>Cookies de Desempenho e Análise</span>
-                                    <label class="toggle-switch small-toggle">
-                                        <input type="checkbox" class="cookie-preference-toggle" data-cookie-type="performance" checked>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
-                                <p class="cookie-category-description">Ajudam-nos a entender como você usa o site para que possamos melhorar sua experiência (ex: Google Analytics).</p>
-                            </div>
-
-                            <h3>3.3. Cookies de Funcionalidade</h3>
-                            <p>Estes cookies permitem que a Plataforma se lembre das escolhas que você faz (como seu nome de usuário, idioma ou a região em que você está) e forneça recursos aprimorados e mais pessoais. Por exemplo, a Plataforma pode ser capaz de fornecer informações meteorológicas locais ou notícias de trânsito armazenando em um cookie a região em que você está atualmente.</p>
-                             <div class="cookie-management-category">
-                                <div class="cookie-toggle-wrapper">
-                                    <span>Cookies de Funcionalidade</span>
-                                    <label class="toggle-switch small-toggle">
-                                        <input type="checkbox" class="cookie-preference-toggle" data-cookie-type="functionality" checked>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
-                                <p class="cookie-category-description">Lembram suas escolhas (como idioma ou região) para uma experiência mais personalizada.</p>
-                            </div>
-
-                            <h3>3.4. Cookies de Publicidade e Marketing</h3>
-                            <p>Estes cookies são usados para tornar as mensagens publicitárias mais relevantes para você e seus interesses. Eles também desempenham funções como impedir que o mesmo anúncio reapareça continuamente, garantir que os anúncios sejam exibidos corretamente para os anunciantes e, em alguns casos, selecionar anúncios baseados em seus interesses.</p>
-                             <div class="cookie-management-category">
-                                <div class="cookie-toggle-wrapper">
-                                    <span>Cookies de Publicidade e Marketing</span>
-                                    <label class="toggle-switch small-toggle">
-                                        <input type="checkbox" class="cookie-preference-toggle" data-cookie-type="marketing">
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
-                                <p class="cookie-category-description">Usados para mostrar anúncios relevantes para você em outros sites (ex: Facebook Pixel, Google Ads).</p>
-                            </div>
-                             <div class="form-actions" style="margin-top: var(--space-lg); justify-content: flex-start;">
-                                <button class="btn btn-primary" id="saveCookiePreferencesBtn"><i class="fas fa-save"></i> Salvar Minhas Preferências</button>
-                            </div>
-                        </section>
-                        
-                        <section id="cookies-secao4" class="legal-section">
-                            <h2>4. Cookies de Terceiros</h2>
-                            <p>Além dos nossos próprios cookies, também podemos usar vários cookies de terceiros para relatar estatísticas de uso da Plataforma, entregar anúncios na e através da Plataforma, e assim por diante. Esses terceiros podem incluir, por exemplo, Google Analytics, Facebook, Instagram. Cada um desses serviços possui suas próprias políticas de privacidade e de cookies.</p>
-                        </section>
-
-                        <section id="cookies-secao5" class="legal-section">
-                            <h2>5. Gerenciando Suas Preferências de Cookies</h2>
-                            <p>Você tem o direito de decidir se aceita ou rejeita cookies. Você pode exercer suas preferências de cookies usando os controles interativos fornecidos na seção "Tipos de Cookies Que Usamos" acima.</p>
-                            <p>Além disso, a maioria dos navegadores permite que você controle cookies através de suas configurações. Para saber mais sobre cookies, incluindo como ver quais cookies foram configurados e como gerenciá-los e excluí-los, visite <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" class="link-highlight">www.allaboutcookies.org</a>.</p>
-                            <p>Observe que, se você optar por bloquear ou excluir cookies, alguns recursos da nossa Plataforma podem não funcionar corretamente.</p>
-                        </section>
-
-                        <section id="cookies-secao6" class="legal-section">
-                            <h2>6. Alterações Nesta Política</h2>
-                            <p>Podemos atualizar esta Política de Cookies de tempos em tempos para refletir, por exemplo, mudanças nos cookies que usamos ou por outras razões operacionais, legais ou regulatórias. Portanto, visite esta Política de Cookies regularmente para se manter informado sobre nosso uso de cookies e tecnologias relacionadas.</p>
-                            <p>A data no topo desta Política de Cookies indica quando ela foi atualizada pela última vez.</p>
-                        </section>
-
-                        <section id="cookies-secao7" class="legal-section">
-                            <h2>7. Contato</h2>
-                            <p>Se você tiver alguma dúvida sobre nosso uso de cookies ou outras tecnologias, entre em contato conosco em: <a href="mailto:privacidade@passeiosdaserra.com.br" class="link-highlight">privacidade@passeiosdaserra.com.br</a> ou através da nossa página de <a href="contato.html" class="link-highlight">Contato</a>.</p>
-                            <p>Para informações mais detalhadas sobre como lidamos com seus dados pessoais, consulte nossa <a href="politica-privacidade.html" class="link-highlight">Política de Privacidade</a>.</p>
-                        </section>
-                        
-                        <p class="legal-signature">Passeios da Serra<br>Última revisão: 02 de Junho de 2025</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-             <div class="footer-content">
-                <div class="footer-section about"><h3>Sobre Nós</h3><p>Passeios da Serra é a melhor plataforma para encontrar e reservar experiências únicas em Campos do Jordão e região.</p></div>
-                <div class="footer-section links"><h3>Links Úteis</h3><ul><li><a href="index.html">Home</a></li><li><a href="pesquisa.html">Passeios</a></li><li><a href="contato.html">Contato</a></li></ul></div>
-                <div class="footer-section contact"><h3>Contato</h3><ul><li><i class="fas fa-map-marker-alt"></i> Av. Dr. Januário Miraglia, 1000</li><li><i class="fas fa-phone"></i> (12) 99671-1961</li><li><i class="fas fa-envelope"></i> contato@passeiosdaserra.com</li></ul></div>
-            </div>
-             <div class="footer-bottom"><p>&copy; 2025 Passeios da Serra. Todos os direitos reservados.</p></div>
+    <!-- ══ HERO ══════════════════════════════════════════════════ -->
+    <section class="ck-hero" aria-label="Política de Cookies">
+      <div class="ck-hero__bg" aria-hidden="true">
+        <div class="ck-hero__overlay"></div>
+        <div class="ck-hero__dots"></div>
+        <div class="ck-hero__glow"></div>
+      </div>
+      <div class="container">
+        <div class="ck-hero__content">
+          <p class="ck-hero__eyebrow animate-on-scroll" data-animation="fadeInDown">
+            Transparência &amp; Privacidade
+          </p>
+          <h1 class="ck-hero__title animate-on-scroll" data-animation="fadeInUp" data-delay="0.05s">
+            Política de Cookies
+          </h1>
+          <p class="ck-hero__subtitle animate-on-scroll" data-animation="fadeInUp" data-delay="0.12s">
+            Entenda como usamos cookies e gerencie suas preferências de privacidade de forma simples e transparente.
+          </p>
+          <div class="ck-hero__meta animate-on-scroll" data-animation="fadeInUp" data-delay="0.2s">
+            <span class="ck-hero__badge">
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+              Atualizado em 02 jun. 2025
+            </span>
+            <span class="ck-hero__badge">
+              <i class="fas fa-shield-alt" aria-hidden="true"></i>
+              Conforme LGPD
+            </span>
+            <span class="ck-hero__badge">
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              Leitura: ~4 min
+            </span>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="assets/js/core/main.js"></script>
-    <script src="assets/js/pages/legal-pages.js"></script> <script src="assets/js/pages/politica-cookies.js"></script>     <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
+    <!-- ══ CONTENT ════════════════════════════════════════════════ -->
+    <div class="ck-content">
+      <div class="container">
+        <div class="ck-layout">
+
+          <!-- ── SIDEBAR ─────────────────────────────────────── -->
+          <aside class="ck-sidebar" aria-label="Índice da página">
+            <div class="ck-sidebar__inner">
+              <p class="ck-sidebar__title">
+                <i class="fas fa-list-ul" aria-hidden="true"></i>
+                Nesta Página
+              </p>
+              <nav aria-label="Sumário">
+                <ul class="ck-toc" id="ckToc">
+                  <li><a href="#ck-s1" class="ck-toc__link">1. O Que São Cookies?</a></li>
+                  <li><a href="#ck-s2" class="ck-toc__link">2. Como Utilizamos</a></li>
+                  <li><a href="#ck-s3" class="ck-toc__link">3. Tipos e Preferências</a></li>
+                  <li><a href="#ck-s4" class="ck-toc__link">4. Cookies de Terceiros</a></li>
+                  <li><a href="#ck-s5" class="ck-toc__link">5. Suas Preferências</a></li>
+                  <li><a href="#ck-s6" class="ck-toc__link">6. Alterações</a></li>
+                  <li><a href="#ck-s7" class="ck-toc__link">7. Contato</a></li>
+                </ul>
+              </nav>
+
+              <div class="ck-sidebar__divider" aria-hidden="true"></div>
+
+              <div class="ck-sidebar__links">
+                <a href="politica-privacidade.html" class="ck-sidebar__link">
+                  <i class="fas fa-file-alt" aria-hidden="true"></i>
+                  Política de Privacidade
+                </a>
+                <a href="termos-de-uso.html" class="ck-sidebar__link">
+                  <i class="fas fa-scroll" aria-hidden="true"></i>
+                  Termos de Uso
+                </a>
+                <a href="contato.html" class="ck-sidebar__link">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  Fale Conosco
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ── ARTICLE ─────────────────────────────────────── -->
+          <article class="ck-article" id="ckArticle">
+
+            <div class="ck-intro">
+              <p>Esta Política explica como a <strong>Passeios da Mantiqueira</strong> utiliza cookies e tecnologias similares para reconhecer você quando visita nosso site. Entenda o que são essas tecnologias, por que as usamos e como você pode controlar nosso uso delas.</p>
+            </div>
+
+            <!-- S1 -->
+            <section id="ck-s1" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">01</span> O Que São Cookies?</h2>
+              <p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo quando você visita um site. Eles são amplamente utilizados para fazer os sites funcionarem de forma mais eficiente e para fornecer informações aos proprietários.</p>
+              <p>Cookies definidos pelo próprio site são chamados de <strong>"cookies primários"</strong>. Cookies definidos por terceiros são chamados de <strong>"cookies de terceiros"</strong> e permitem que recursos ou funcionalidades externas sejam fornecidos através do site.</p>
+            </section>
+
+            <!-- S2 -->
+            <section id="ck-s2" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">02</span> Como Utilizamos Cookies?</h2>
+              <p>Utilizamos cookies por diversas razões. Alguns são tecnicamente necessários para que o site funcione. Outros nos permitem entender como você usa o site para melhorar sua experiência:</p>
+              <ul class="ck-list">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Manter suas informações de login e preferências</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Entender como você usa o site para identificar melhorias</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Personalizar o conteúdo que você visualiza</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Permitir integrações com redes sociais</li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i> Analisar o tráfego e desempenho da plataforma</li>
+              </ul>
+            </section>
+
+            <!-- S3 — Cookie Management -->
+            <section id="ck-s3" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">03</span> Tipos de Cookies e Suas Preferências</h2>
+              <p>Abaixo você encontra os tipos de cookies que utilizamos. Gerencie suas preferências diretamente aqui — suas escolhas são salvas e respeitadas em todo o site.</p>
+
+              <div class="ck-categories" id="ckCategories" role="list">
+
+                <!-- Essential -->
+                <div class="ck-card ck-card--essential" role="listitem">
+                  <div class="ck-card__icon" aria-hidden="true">
+                    <i class="fas fa-shield-alt"></i>
+                  </div>
+                  <div class="ck-card__body">
+                    <div class="ck-card__top">
+                      <div class="ck-card__info">
+                        <h3 class="ck-card__title">Cookies Essenciais</h3>
+                        <p class="ck-card__desc">Indispensáveis para o funcionamento básico do site — login seguro, sessões de usuário e navegação entre páginas.</p>
+                      </div>
+                      <span class="ck-always-on" aria-label="Sempre ativos, não podem ser desativados">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        Sempre ativos
+                      </span>
+                    </div>
+                    <div class="ck-card__tags">
+                      <span>Autenticação JWT</span>
+                      <span>Sessão de usuário</span>
+                      <span>Proteção CSRF</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Performance -->
+                <div class="ck-card" role="listitem" data-category="performance">
+                  <div class="ck-card__icon" aria-hidden="true">
+                    <i class="fas fa-chart-bar"></i>
+                  </div>
+                  <div class="ck-card__body">
+                    <div class="ck-card__top">
+                      <div class="ck-card__info">
+                        <h3 class="ck-card__title">Desempenho e Análise</h3>
+                        <p class="ck-card__desc">Coletam dados anônimos sobre como você usa o site para que possamos identificar e implementar melhorias.</p>
+                      </div>
+                      <label class="ck-toggle" aria-label="Ativar cookies de desempenho e análise">
+                        <input type="checkbox" class="ck-toggle__input" data-cookie-type="performance" id="toggle-performance">
+                        <span class="ck-toggle__track" aria-hidden="true">
+                          <span class="ck-toggle__thumb"></span>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="ck-card__tags">
+                      <span>Google Analytics</span>
+                      <span>Métricas de página</span>
+                      <span>Tempo de sessão</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Functionality -->
+                <div class="ck-card" role="listitem" data-category="functionality">
+                  <div class="ck-card__icon" aria-hidden="true">
+                    <i class="fas fa-sliders-h"></i>
+                  </div>
+                  <div class="ck-card__body">
+                    <div class="ck-card__top">
+                      <div class="ck-card__info">
+                        <h3 class="ck-card__title">Funcionalidade</h3>
+                        <p class="ck-card__desc">Lembram suas escolhas de idioma, região e configurações de acessibilidade para uma experiência personalizada.</p>
+                      </div>
+                      <label class="ck-toggle" aria-label="Ativar cookies de funcionalidade">
+                        <input type="checkbox" class="ck-toggle__input" data-cookie-type="functionality" id="toggle-functionality">
+                        <span class="ck-toggle__track" aria-hidden="true">
+                          <span class="ck-toggle__thumb"></span>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="ck-card__tags">
+                      <span>Preferências de idioma</span>
+                      <span>Acessibilidade</span>
+                      <span>Histórico local</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Marketing -->
+                <div class="ck-card" role="listitem" data-category="marketing">
+                  <div class="ck-card__icon" aria-hidden="true">
+                    <i class="fas fa-bullseye"></i>
+                  </div>
+                  <div class="ck-card__body">
+                    <div class="ck-card__top">
+                      <div class="ck-card__info">
+                        <h3 class="ck-card__title">Publicidade e Marketing</h3>
+                        <p class="ck-card__desc">Usados para exibir anúncios relevantes em outros sites com base nos seus interesses e navegação.</p>
+                      </div>
+                      <label class="ck-toggle" aria-label="Ativar cookies de publicidade e marketing">
+                        <input type="checkbox" class="ck-toggle__input" data-cookie-type="marketing" id="toggle-marketing">
+                        <span class="ck-toggle__track" aria-hidden="true">
+                          <span class="ck-toggle__thumb"></span>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="ck-card__tags">
+                      <span>Facebook Pixel</span>
+                      <span>Google Ads</span>
+                      <span>Retargeting</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /.ck-categories -->
+
+              <!-- Bulk actions -->
+              <div class="ck-bulk-actions">
+                <button type="button" class="ck-bulk-btn" id="ckAcceptAll">Aceitar todos</button>
+                <button type="button" class="ck-bulk-btn ck-bulk-btn--outline" id="ckRejectAll">Somente essenciais</button>
+              </div>
+
+              <!-- Save -->
+              <div class="ck-save-area">
+                <button class="ck-save-btn" id="ckSaveBtn" type="button" aria-live="polite">
+                  <span class="ck-save-btn__idle">
+                    <i class="fas fa-save" aria-hidden="true"></i>
+                    Salvar Preferências
+                  </span>
+                  <span class="ck-save-btn__loading" aria-hidden="true">
+                    <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                    Salvando...
+                  </span>
+                  <span class="ck-save-btn__ok" aria-hidden="true">
+                    <i class="fas fa-check" aria-hidden="true"></i>
+                    Preferências Salvas!
+                  </span>
+                </button>
+                <p class="ck-save-note" id="ckSaveNote" role="status"></p>
+              </div>
+
+            </section>
+
+            <!-- S4 -->
+            <section id="ck-s4" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">04</span> Cookies de Terceiros</h2>
+              <p>Além dos nossos próprios cookies, também podemos usar cookies de terceiros para reportar estatísticas de uso e entregar funcionalidades externas. Esses terceiros incluem:</p>
+              <ul class="ck-list">
+                <li><i class="fab fa-google" aria-hidden="true"></i> <strong>Google Analytics</strong> — análise de audiência anônima</li>
+                <li><i class="fab fa-facebook" aria-hidden="true"></i> <strong>Facebook Pixel</strong> — publicidade direcionada (somente com consentimento)</li>
+                <li><i class="fab fa-instagram" aria-hidden="true"></i> <strong>Instagram</strong> — integração de conteúdo social</li>
+              </ul>
+              <p>Cada um desses serviços possui suas próprias políticas de privacidade, independentes da nossa.</p>
+            </section>
+
+            <!-- S5 -->
+            <section id="ck-s5" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">05</span> Gerenciando Suas Preferências</h2>
+              <p>Você tem controle total sobre os cookies que aceitamos. Use os controles na seção 3 acima para ajustar suas preferências a qualquer momento.</p>
+              <p>Você também pode controlar cookies diretamente no seu navegador. Para mais informações, visite <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" class="ck-link">www.allaboutcookies.org</a>.</p>
+              <div class="ck-info-box">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                <p>Bloquear cookies essenciais pode impedir partes do site de funcionarem corretamente, como o login e a realização de reservas.</p>
+              </div>
+            </section>
+
+            <!-- S6 -->
+            <section id="ck-s6" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">06</span> Alterações Nesta Política</h2>
+              <p>Podemos atualizar esta Política de Cookies periodicamente para refletir mudanças nos cookies que usamos ou por razões operacionais, legais ou regulatórias.</p>
+              <p>A data no topo desta página indica quando ela foi atualizada pela última vez. Recomendamos que você a consulte regularmente.</p>
+            </section>
+
+            <!-- S7 -->
+            <section id="ck-s7" class="ck-section">
+              <h2><span class="ck-num" aria-hidden="true">07</span> Contato</h2>
+              <p>Dúvidas sobre nossa política de cookies ou privacidade? Entre em contato:</p>
+              <div class="ck-contact-grid">
+                <a href="mailto:privacidade@passeiosdamantiqueira.com.br" class="ck-contact-card">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <span>privacidade@passeiosdamantiqueira.com.br</span>
+                </a>
+                <a href="contato.html" class="ck-contact-card">
+                  <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                  <span>Página de Contato</span>
+                </a>
+              </div>
+              <p>Para informações completas sobre dados pessoais, consulte nossa <a href="politica-privacidade.html" class="ck-link">Política de Privacidade</a>.</p>
+            </section>
+
+            <footer class="ck-footer">
+              <p><strong>Passeios da Mantiqueira</strong></p>
+              <p>Última revisão: 02 de junho de 2025 · Versão 1.0</p>
+            </footer>
+
+          </article>
+
+        </div><!-- /.ck-layout -->
+      </div><!-- /.container -->
+    </div><!-- /.ck-content -->
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/main.js"></script>
+  <script src="assets/js/core/auth.js?v=4"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/cookies.js?v=1"></script>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
 </body>
 </html>

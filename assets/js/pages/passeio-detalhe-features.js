@@ -1,534 +1,819 @@
-// js/passeio-detalhe-features.js
-document.addEventListener('DOMContentLoaded', function() {
-    const API_BASE_URL = (window.API_BASE_URL || 'http://localhost:3001').replace(/\/$/, '');
+// passeio-detalhe-features.js — v2
+'use strict';
+
+document.addEventListener('DOMContentLoaded', function () {
+    const API = '/api';
     const auth = new Auth();
     let currentUser = auth.getCurrentUser();
-    let currentPasseio = null; // Guarda os dados do passeio atual
+    let currentPasseio = null;
+    let lbImages = [];
+    let lbIndex = 0;
 
-    // --- Função Utilitária para URLs de Mídia ---
-    function resolveMediaUrl(path) {
+    // ── Image helper ────────────────────────────────────────────────
+    function resolveImg(path) {
         if (!path) return 'assets/images/placeholder-passeio.svg';
-        const normalizedPath = path.replace(/\\/g, '/');
-        if (/^https?:\/\//i.test(normalizedPath)) return normalizedPath;
-        // Paths like "../assets/..." are frontend assets, strip the leading "../"
-        if (normalizedPath.startsWith('../')) return normalizedPath.slice(3);
-        return `${API_BASE_URL}/${normalizedPath.replace(/^\//, '')}`;
+        const p = path.replace(/\\/g, '/');
+        if (/^https?:\/\//i.test(p)) return p;
+        if (p.startsWith('../')) return p.slice(3);
+        return p.replace(/^\//, '');
     }
 
-    // --- Função para buscar detalhes do Passeio via API ---
+    // ── Fetch tour details ───────────────────────────────────────────
     async function fetchPasseioDetails(id) {
         try {
-            const response = await fetch(`${API_BASE_URL}/api/passeios/${id}`);
-            if (!response.ok) {
-                // Se a resposta não for OK (ex: 404 Not Found), trata como passeio não encontrado
-                if (response.status === 404) {
-                    console.warn(`Passeio com ID ${id} não encontrado.`);
-                    displayPasseioData(null); // Mostra mensagem de "não encontrado"
-                } else {
-                    // Outros erros de servidor
-                    throw new Error(`Erro ${response.status}: ${response.statusText}`);
-                }
-                return;
-            }
-            const passeioData = await response.json();
-            console.log("Dados recebidos da API:", passeioData);
-            currentPasseio = passeioData; // Armazena os dados do passeio
+            const res = await fetch(`${API}/passeios/${id}`);
+            if (res.status === 404) { displayPasseioData(null); return; }
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            currentPasseio = await res.json();
             displayPasseioData(currentPasseio);
-        } catch (error) {
-            console.error('Erro ao buscar detalhes do passeio:', error);
-            const container = document.querySelector('.passeio-container');
-            if (container) {
-                container.innerHTML = '<p style="text-align:center; font-size:1.2rem; padding: 2rem;">Ocorreu um erro ao carregar as informações. Por favor, tente novamente mais tarde.</p>';
-            }
+        } catch (err) {
+            console.error('Erro ao buscar passeio:', err);
+            showErrorState();
+        } finally {
+            removeSkeleton();
         }
     }
 
-    // --- Função para formatar datas ---
-    function formatDate(dateString) {
-        if (!dateString) return 'Data indisponível';
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        // Adiciona fuso horário para evitar problemas de data off-by-one
-        return new Date(dateString + 'T00:00:00-03:00').toLocaleDateString('pt-BR', options);
+    function removeSkeleton() {
+        const s = document.getElementById('pdHeroSkel');
+        if (s) {
+            s.style.opacity = '0';
+            s.style.transition = 'opacity .4s ease';
+            setTimeout(() => s.remove(), 450);
+        }
+        document.querySelectorAll('.pd-skel-img').forEach(el => {
+            el.classList.remove('pd-skel-img');
+        });
     }
 
-
-    // --- Função para exibir os dados do Passeio no HTML ---
+    // ── Populate page ────────────────────────────────────────────────
     function displayPasseioData(passeio) {
-        const titleElement = document.getElementById('passeioTitle');
-        const containerElement = document.querySelector('.passeio-container'); // O container principal
-
-        // Se o passeio não for encontrado
         if (!passeio) {
-            if (titleElement) titleElement.textContent = "Passeio não encontrado";
-            if (containerElement) containerElement.innerHTML = '<p style="text-align:center; font-size:1.2rem; padding: 2rem;">Desculpe, o passeio que você procura não foi encontrado ou não está mais disponível. <a href="pesquisa.html" class="link-highlight">Voltar para a busca de passeios</a>.</p>';
-            // Esconde elementos que não fazem sentido sem um passeio
-            const heroSection = document.querySelector('.passeio-hero');
-            if (heroSection) heroSection.style.display = 'none';
+            document.getElementById('passeioTitle').textContent = 'Passeio não encontrado';
+            const heroEl = document.querySelector('.passeio-hero');
+            if (heroEl) heroEl.hidden = true;
+            const c = document.querySelector('.passeio-container');
+            if (c) c.innerHTML = `
+                <div class="pd-not-found">
+                    <i class="fas fa-map-signs"></i>
+                    <h2>Passeio não encontrado</h2>
+                    <p>Este passeio não está mais disponível.</p>
+                    <a href="pesquisa.html" class="btn-block btn-primary" style="max-width:180px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;">
+                        <i class="fas fa-search"></i> Ver passeios
+                    </a>
+                </div>`;
             return;
         }
 
-        // --- Preenche os elementos HTML com os dados do passeio ---
+        document.title = `${passeio.titulo} — Passeios da Mantiqueira`;
 
-        document.title = `${passeio.titulo} - Passeios da Serra`;
+        // Breadcrumb
+        setText('pdBreadcrumbTitle', passeio.titulo);
 
-        // Hero Section
-        if (titleElement) titleElement.textContent = passeio.titulo;
-        const heroImage = document.getElementById('passeioHeroImage');
-        if (heroImage) {
-            heroImage.style.backgroundImage = `url('${resolveMediaUrl(passeio.imagem_principal_url)}')`;
+        // Hero image — Ken-Burns triggers in inline script after load
+        const imgEl = document.getElementById('passeioHeroImage');
+        if (imgEl) {
+            imgEl.style.backgroundImage = `url('${resolveImg(passeio.imagem_principal_url)}')`;
         }
 
-        // Meta Info (Avaliação, Localização)
-        const ratingOverall = document.getElementById('passeioRatingOverall');
-        if (ratingOverall) {
-            const starsDiv = ratingOverall.querySelector('.stars');
-            const ratingValue = passeio.rating || 0;
-            const reviewsCount = passeio.reviews || 0;
+        // Tags (category + difficulty)
+        const tagsEl = document.getElementById('pdHeroTags');
+        if (tagsEl) {
+            const cat  = passeio.categoria?.nome || '';
+            const diff = passeio.dificuldade || '';
+            tagsEl.innerHTML = [
+                cat  ? `<span class="pd-tag pd-tag--cat"><i class="fas fa-tag" aria-hidden="true"></i> ${cat}</span>` : '',
+                diff ? `<span class="pd-tag pd-tag--diff pd-tag--${diff}">${capitalize(diff)}</span>` : '',
+            ].join('');
+        }
+
+        // Title
+        setText('passeioTitle', passeio.titulo);
+
+        // Rating
+        const ratingEl = document.getElementById('passeioRatingOverall');
+        if (ratingEl) {
+            const val   = Number(passeio.rating  || 0);
+            const count = Number(passeio.reviews || 0);
+            const starsDiv = ratingEl.querySelector('.stars');
             if (starsDiv) {
-                starsDiv.style.setProperty('--rating', ratingValue); // Define a variável CSS para as estrelas
-                starsDiv.setAttribute('aria-label', `Avaliação de ${ratingValue.toFixed(1)} de 5 estrelas`);
+                starsDiv.style.setProperty('--rating', val);
+                starsDiv.setAttribute('aria-label', `Avaliação: ${val.toFixed(1)} de 5`);
             }
-           ratingOverall.querySelector('.rating-text').textContent = `(${reviewsCount} ${reviewsCount === 1 ? 'avaliação' : 'avaliações'})`; // CORRETO
-        }
-        const locationHeader = document.getElementById('passeioLocationHeader');
-        if (locationHeader) {
-            locationHeader.querySelector('span').textContent = passeio.localizacao_geral || 'Local não informado';
+            const textEl = ratingEl.querySelector('.rating-text');
+            if (textEl) textEl.textContent = `${val.toFixed(1)} (${count} ${count === 1 ? 'avaliação' : 'avaliações'})`;
         }
 
-        // Seção "Sobre o Passeio"
-        const longDesc = document.getElementById('passeioLongDesc');
-        if (longDesc) {
-            // Usar innerHTML pode ser um risco se a descrição vier de fontes não confiáveis.
-            // Se a descrição for segura (ex: Markdown processado no backend), OK.
-            // Se for texto puro, use textContent.
-            longDesc.innerHTML = passeio.descricao_longa || '<p>Descrição detalhada não disponível.</p>';
+        // Location
+        const locEl = document.getElementById('passeioLocationHeader');
+        if (locEl) {
+            const spanEl = locEl.querySelector('span');
+            if (spanEl) spanEl.textContent = passeio.localizacao_geral || '';
         }
 
-        // Galeria de Imagens
-        const galleryContainer = document.getElementById('passeioGalleryContainer');
-        if (galleryContainer) {
-            galleryContainer.innerHTML = ''; // Limpa
-            let galleryImages = [];
-            // Verifica se galeria_imagens_urls existe e é um array ou string JSON válida
-            if (passeio.galeria_imagens_urls) {
-                if (Array.isArray(passeio.galeria_imagens_urls)) {
-                    galleryImages = passeio.galeria_imagens_urls;
-                } else if (typeof passeio.galeria_imagens_urls === 'string') {
-                    try {
-                        galleryImages = JSON.parse(passeio.galeria_imagens_urls);
-                        // Garante que é um array após o parse
-                        if (!Array.isArray(galleryImages)) galleryImages = [];
-                    } catch (e) {
-                        console.error("Erro ao parsear galeria de imagens (JSON string inválida):", e);
-                        galleryImages = [];
-                    }
+        // Price
+        const fmtPrice = `R$ ${parseFloat(passeio.preco || 0).toFixed(2).replace('.', ',')}`;
+        setText('bookingCardPrice', fmtPrice);
+        setText('pdStickyAmount', fmtPrice);
+
+        // Description
+        const descEl = document.getElementById('passeioLongDesc');
+        if (descEl) {
+            descEl.classList.remove('pd-skel-block');
+            descEl.innerHTML = passeio.descricao_longa || '<p>Descrição não disponível.</p>';
+        }
+
+        // Gallery
+        buildGallery(passeio.galeria_imagens_urls);
+
+        // Info grid
+        buildInfoGrid(passeio);
+
+        // Guide card
+        buildGuideCard(passeio.guia);
+
+        // Booking dates
+        buildBookingDates(passeio);
+
+        // Favorites
+        initFavoriteBtn(passeio.id);
+
+        // Share buttons
+        setupShare(passeio.titulo);
+
+        // Reviews
+        displayReviews(passeio.avaliacoes || []);
+
+        // Re-trigger scroll reveals now that content is populated
+        document.querySelectorAll('.passeio-section').forEach(el => {
+            el.style.transitionDelay = '';
+        });
+        setTimeout(() => {
+            document.querySelectorAll('.passeio-section').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('visible');
                 }
-            }
+            });
+        }, 60);
+    }
 
-            if (galleryImages.length > 0) {
-                galleryImages.forEach(imageUrl => {
-                    const galleryItem = document.createElement('div');
-                    galleryItem.className = 'gallery-item';
-                    galleryItem.style.backgroundImage = `url('${resolveMediaUrl(imageUrl)}')`;
-                    // Opcional: Adicionar funcionalidade de lightbox ao clicar
-                    galleryContainer.appendChild(galleryItem);
-                });
-            } else {
-                galleryContainer.innerHTML = '<p>Nenhuma imagem adicional na galeria.</p>';
+    // ── Gallery ──────────────────────────────────────────────────────
+    function buildGallery(rawUrls) {
+        const el = document.getElementById('passeioGalleryContainer');
+        if (!el) return;
+        el.innerHTML = '';
+
+        let urls = [];
+        if (rawUrls) {
+            if (Array.isArray(rawUrls)) urls = rawUrls;
+            else {
+                try {
+                    const parsed = JSON.parse(rawUrls);
+                    if (Array.isArray(parsed)) urls = parsed;
+                } catch (_) {}
             }
         }
 
-        // Seção "Informações Detalhadas"
-        const infoGrid = document.getElementById('passeioInfoGrid');
-        if (infoGrid) {
-            // Limpa o grid antes de adicionar
-            infoGrid.innerHTML = `
-                <div class="info-item">
-                    <i class="fas fa-clock"></i>
-                    <div>
-                        <h4>Duração</h4>
-                        <p>${passeio.duracao_horas ? `${passeio.duracao_horas} horas` : 'N/A'}</p>
-                    </div>
+        lbImages = urls.map(resolveImg);
+
+        if (!lbImages.length) {
+            el.innerHTML = '<p class="pd-empty-gallery">Nenhuma imagem adicional disponível.</p>';
+            return;
+        }
+
+        lbImages.forEach((src, i) => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.style.backgroundImage = `url('${src}')`;
+            item.setAttribute('role', 'button');
+            item.setAttribute('tabindex', '0');
+            item.setAttribute('aria-label', `Ver imagem ${i + 1} de ${lbImages.length}`);
+            item.innerHTML = '<span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand-alt"></i></span>';
+            item.addEventListener('click', () => openLightbox(i));
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
+            });
+            el.appendChild(item);
+        });
+    }
+
+    // ── Lightbox ────────────────────────────────────────────────────
+    function openLightbox(index) {
+        const lb = document.getElementById('pdLightbox');
+        if (!lb || !lbImages.length) return;
+        lbIndex = index;
+        lb.removeAttribute('hidden');
+        document.body.classList.add('lb-open');
+        updateLbImage();
+        document.getElementById('pdLbClose')?.focus();
+    }
+
+    function closeLightbox() {
+        const lb = document.getElementById('pdLightbox');
+        if (!lb) return;
+        lb.setAttribute('hidden', '');
+        document.body.classList.remove('lb-open');
+    }
+
+    function updateLbImage() {
+        const img     = document.getElementById('pdLbImg');
+        const counter = document.getElementById('pdLbCounter');
+        if (img) { img.src = lbImages[lbIndex]; img.alt = `Imagem ${lbIndex + 1} de ${lbImages.length}`; }
+        if (counter) counter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+    }
+
+    const lbPrev = () => { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; updateLbImage(); };
+    const lbNext = () => { lbIndex = (lbIndex + 1) % lbImages.length; updateLbImage(); };
+
+    document.getElementById('pdLbClose')?.addEventListener('click', closeLightbox);
+    document.getElementById('pdLbPrev')?.addEventListener('click', lbPrev);
+    document.getElementById('pdLbNext')?.addEventListener('click', lbNext);
+    document.getElementById('pdLightbox')?.addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+        const lb = document.getElementById('pdLightbox');
+        if (!lb || lb.hasAttribute('hidden')) return;
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); lbPrev(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); lbNext(); }
+    });
+
+    // ── Info grid ────────────────────────────────────────────────────
+    function buildInfoGrid(p) {
+        const el = document.getElementById('passeioInfoGrid');
+        if (!el) return;
+
+        let included = [];
+        if (p.itens_inclusos) {
+            if (Array.isArray(p.itens_inclusos)) included = p.itens_inclusos;
+            else {
+                try {
+                    const r = JSON.parse(p.itens_inclusos);
+                    if (Array.isArray(r)) included = r;
+                } catch (_) {}
+            }
+        }
+
+        const items = [
+            { icon: 'fa-clock',    label: 'Duração',      val: p.duracao_horas ? `${p.duracao_horas}h` : 'N/A' },
+            { icon: 'fa-hiking',   label: 'Dificuldade',  val: p.dificuldade ? capitalize(p.dificuldade) : 'N/A' },
+            { icon: 'fa-list-alt', label: 'Requisitos',   val: p.requisitos || 'Nenhum requisito especial.' },
+            { icon: 'fa-box-open', label: 'Incluso',      val: included.length ? included.join(', ') : 'Não especificado.' },
+        ];
+
+        el.innerHTML = items.map(it => `
+            <div class="info-item">
+                <i class="fas ${it.icon}" aria-hidden="true"></i>
+                <div>
+                    <h4>${it.label}</h4>
+                    <p>${it.val}</p>
                 </div>
-                <div class="info-item">
-                    <i class="fas fa-hiking"></i>
-                    <div>
-                        <h4>Dificuldade</h4>
-                        <p>${passeio.dificuldade ? (passeio.dificuldade.charAt(0).toUpperCase() + passeio.dificuldade.slice(1)) : 'N/A'}</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-list-alt"></i>
-                    <div>
-                        <h4>Requisitos</h4>
-                        <p>${passeio.requisitos || 'Nenhum requisito especial.'}</p>
-                    </div>
-                </div>
-            `;
-            // Itens Inclusos (trata como array ou string JSON)
-            let includedItems = [];
-             if (passeio.itens_inclusos) {
-                 if (Array.isArray(passeio.itens_inclusos)) {
-                     includedItems = passeio.itens_inclusos;
-                 } else if (typeof passeio.itens_inclusos === 'string') {
-                    try {
-                        const parsedItems = JSON.parse(passeio.itens_inclusos);
-                        if(Array.isArray(parsedItems)) includedItems = parsedItems;
-                    } catch(e) { console.error("Erro ao parsear itens inclusos:", e); }
-                 }
-            }
-            if (includedItems.length > 0) {
-                infoGrid.innerHTML += `
-                    <div class="info-item">
-                        <i class="fas fa-box-open"></i>
-                        <div>
-                            <h4>Itens Inclusos</h4>
-                            <p>${includedItems.join(', ')}</p>
-                        </div>
-                    </div>`;
-            } else {
-                 infoGrid.innerHTML += `
-                    <div class="info-item">
-                        <i class="fas fa-box-open"></i>
-                        <div>
-                            <h4>Itens Inclusos</h4>
-                            <p>Não especificado.</p>
-                        </div>
-                    </div>`;
-            }
+            </div>`).join('');
+    }
+
+    // ── Guide card ───────────────────────────────────────────────────
+    function buildGuideCard(guia) {
+        const el = document.getElementById('guideCard');
+        if (!el) return;
+
+        if (!guia?.usuario) { el.hidden = true; return; }
+        el.hidden = false;
+
+        setText('guideName', guia.nome_publico || 'Guia');
+
+        const avatarEl = document.getElementById('guideAvatar');
+        if (avatarEl) {
+            avatarEl.src = resolveImg(guia.usuario.avatar_url) || 'assets/images/avatar-placeholder.svg';
+            avatarEl.alt = `Foto de ${guia.nome_publico || 'Guia'}`;
         }
 
-        // Card do Guia
-        const guideCard = document.getElementById('guideCard');
-        if (guideCard) {
-            if (passeio.guia && passeio.guia.usuario) { // Verifica se guia e usuário existem
-                guideCard.style.display = 'block'; // Mostra o card
-                document.getElementById('guideName').textContent = passeio.guia.nome_publico || 'Guia';
-                const guideAvatar = document.getElementById('guideAvatar');
-                if (guideAvatar) {
-                    guideAvatar.src = resolveMediaUrl(passeio.guia.usuario.avatar_url) || 'assets/images/avatar-placeholder.svg'; // Fallback
-                    guideAvatar.alt = `Foto de ${passeio.guia.nome_publico || 'Guia'}`;
-                }
-                const guideBioShort = document.getElementById('guideBioShort');
-                if(guideBioShort) {
-                    const bio = passeio.guia.bio_publica || 'Guia especialista na região.';
-                    guideBioShort.textContent = bio.length > 150 ? bio.substring(0, 150) + '...' : bio;
-                }
-                const guideProfileLink = document.getElementById('guideProfileLink');
-                 if(guideProfileLink && passeio.guia.id) { // Usa o ID do PerfilDeGuia
-                     // ASSUMINDO que a API retorna o ID do PerfilDeGuia em passeio.guia.id
-                     // Se a API retornar o ID do Usuario em passeio.guia.usuario_id, ajuste aqui.
-                    guideProfileLink.href = `perfil-guia?id=${passeio.guia.id}`;
-                 } else if (guideProfileLink) {
-                     guideProfileLink.style.display = 'none'; // Esconde o link se não houver ID
-                 }
-
-            } else {
-                guideCard.style.display = 'none'; // Esconde se não houver dados do guia
-            }
+        const bioEl = document.getElementById('guideBioShort');
+        if (bioEl) {
+            const bio = guia.bio_publica || 'Guia especialista na região da Mantiqueira.';
+            bioEl.textContent = bio.length > 150 ? bio.slice(0, 150) + '...' : bio;
         }
 
-        // Card de Reserva (Preço e Datas)
-        const bookingCardPrice = document.getElementById('bookingCardPrice');
-        if (bookingCardPrice) {
-            bookingCardPrice.textContent = `R$ ${parseFloat(passeio.preco || 0).toFixed(2).replace('.', ',')}`;
+        const linkEl = document.getElementById('guideProfileLink');
+        if (linkEl) {
+            if (guia.id) linkEl.href = `perfil-guia.html?id=${guia.id}`;
+            else linkEl.hidden = true;
+        }
+    }
+
+    // ── Booking dates ────────────────────────────────────────────────
+    function buildBookingDates(passeio) {
+        const dateEl = document.getElementById('booking-date');
+        const partEl = document.getElementById('booking-participants');
+        const totalEl = document.getElementById('bookingTotalPrice');
+        const btnEl   = document.getElementById('bookNowButton');
+        if (!dateEl) return;
+
+        const agora = new Date();
+        const futureDates = (passeio.datas_disponiveis || []).filter(d => {
+            const dt   = new Date(d.data_hora_inicio);
+            const vagas = (d.vagas_maximas || 0) - (d.vagas_ocupadas || 0);
+            return dt > agora && vagas > 0;
+        });
+
+        if (!futureDates.length) {
+            dateEl.innerHTML = '<option value="">Sem datas disponíveis</option>';
+            dateEl.disabled = true;
+            if (partEl) partEl.disabled = true;
+            if (btnEl)  btnEl.disabled  = true;
+            return;
         }
 
-        const bookingDateSelect = document.getElementById('booking-date');
-        const bookingParticipantsSelect = document.getElementById('booking-participants');
-        const bookingTotalPrice = document.getElementById('bookingTotalPrice');
-        const bookNowButton = document.getElementById('bookNowButton');
+        dateEl.innerHTML = '<option value="">Selecione data e horário</option>';
+        futureDates.forEach(d => {
+            const dt   = new Date(d.data_hora_inicio);
+            const vagas = (d.vagas_maximas || 0) - (d.vagas_ocupadas || 0);
+            const label = `${dt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' })} às ${dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} (${vagas} vaga${vagas !== 1 ? 's' : ''})`;
+            const opt = new Option(label, d.id);
+            opt.dataset.maxVagas  = vagas;
+            opt.dataset.dateTime  = d.data_hora_inicio;
+            dateEl.add(opt);
+        });
+        dateEl.disabled = false;
 
-        if (bookingDateSelect) {
-            bookingDateSelect.innerHTML = '<option value="">Selecione data e horário</option>'; // Opção padrão
-            if (passeio.datas_disponiveis && passeio.datas_disponiveis.length > 0) {
-                passeio.datas_disponiveis.forEach(data => {
-                    const dataObj = new Date(data.data_hora_inicio);
-                    // Verifica se a data é futura
-                    if (dataObj > new Date()) {
-                        const vagasDisponiveis = (data.vagas_maximas || 0) - (data.vagas_ocupadas || 0);
-                        if (vagasDisponiveis > 0) { // Só mostra datas com vagas
-                            const dataFormatada = dataObj.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
-                            const horaFormatada = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                            const option = document.createElement('option');
-                            option.value = data.id; // USA O ID DA DATA DISPONÍVEL COMO VALUE
-                            option.dataset.maxVagas = vagasDisponiveis; // Guarda o número de vagas
-                            option.dataset.dateTime = data.data_hora_inicio; // Guarda data/hora ISO
-                            option.textContent = `${dataFormatada} às ${horaFormatada} (${vagasDisponiveis} vagas)`;
-                            bookingDateSelect.appendChild(option);
-                        }
-                    }
-                });
-                // Habilita o select se houver opções
-                bookingDateSelect.disabled = bookingDateSelect.options.length <= 1;
-            } else {
-                bookingDateSelect.innerHTML = '<option value="" disabled>Nenhuma data disponível</option>';
-                bookingDateSelect.disabled = true;
-                if(bookingParticipantsSelect) bookingParticipantsSelect.disabled = true;
-                if(bookNowButton) bookNowButton.disabled = true;
-            }
-        }
+        function updateTotal() {
+            const opt     = dateEl.options[dateEl.selectedIndex];
+            const maxVagas = opt?.value ? parseInt(opt.dataset.maxVagas || 1) : 1;
 
-        // Atualiza o total e o select de participantes ao mudar a data ou o número de participantes
-        function updateBookingTotal() {
-            const selectedDateOption = bookingDateSelect ? bookingDateSelect.options[bookingDateSelect.selectedIndex] : null;
-            const participants = bookingParticipantsSelect ? parseInt(bookingParticipantsSelect.value) : 1;
-            const maxVagas = selectedDateOption ? parseInt(selectedDateOption.dataset.maxVagas || 1) : 1;
-
-            if (bookingParticipantsSelect) {
-                // Atualiza as opções de participantes com base nas vagas da data selecionada
-                const currentParticipantValue = bookingParticipantsSelect.value;
-                bookingParticipantsSelect.innerHTML = ''; // Limpa opções
+            if (partEl) {
+                const prev = partEl.value;
+                partEl.innerHTML = '';
                 for (let i = 1; i <= maxVagas; i++) {
-                    const option = document.createElement('option');
-                    option.value = i;
-                    option.textContent = `${i} pessoa${i > 1 ? 's' : ''}`;
-                    bookingParticipantsSelect.appendChild(option);
+                    partEl.add(new Option(`${i} pessoa${i !== 1 ? 's' : ''}`, i));
                 }
-                // Tenta manter o valor selecionado anteriormente, se ainda for válido
-                if (parseInt(currentParticipantValue) <= maxVagas) {
-                    bookingParticipantsSelect.value = currentParticipantValue;
-                } else {
-                     bookingParticipantsSelect.value = '1'; // Reseta para 1 se o valor anterior for maior que as vagas
-                }
-                 bookingParticipantsSelect.disabled = !selectedDateOption || !selectedDateOption.value; // Desabilita se nenhuma data selecionada
+                if (parseInt(prev) <= maxVagas) partEl.value = prev;
+                partEl.disabled = !opt?.value;
             }
 
-            if (bookingTotalPrice && passeio.preco && participants > 0 && selectedDateOption && selectedDateOption.value) {
-                const total = parseFloat(passeio.preco) * participants;
-                bookingTotalPrice.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
-                if (bookNowButton) bookNowButton.disabled = false;
+            const parts = parseInt(partEl?.value || 1);
+            if (opt?.value && passeio.preco) {
+                const total = parseFloat(passeio.preco) * parts;
+                if (totalEl) totalEl.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+                if (btnEl)   btnEl.disabled = false;
             } else {
-                if (bookingTotalPrice) bookingTotalPrice.textContent = `R$ 0,00`;
-                if (bookNowButton) bookNowButton.disabled = true;
+                if (totalEl) totalEl.textContent = 'R$ 0,00';
+                if (btnEl)   btnEl.disabled = true;
             }
         }
 
-        if (bookingDateSelect) bookingDateSelect.addEventListener('change', updateBookingTotal);
-        if (bookingParticipantsSelect) bookingParticipantsSelect.addEventListener('change', updateBookingTotal);
-        updateBookingTotal(); // Chama uma vez para inicializar
+        dateEl.addEventListener('change', updateTotal);
+        partEl?.addEventListener('change', updateTotal);
+        updateTotal();
+    }
 
+    // ── Confirmation modal ──────────────────────────────────────────
+    function _fmtCurrencyModal(v) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+    }
 
-        // Seção de Avaliações
-        displayReviews(passeio.avaliacoes || []); // Chama a função para exibir avaliações
+    function _fmtDateModal(iso) {
+        if (!iso) return '—';
+        return new Intl.DateTimeFormat('pt-BR', {
+            day: '2-digit', month: 'long', year: 'numeric',
+            hour: '2-digit', minute: '2-digit',
+            timeZone: 'America/Sao_Paulo',
+        }).format(new Date(iso));
+    }
 
-    } // Fim da função displayPasseioData
+    function openConfirmModal(data) {
+        const { passeio, dateTimeISO, dataId, participantes } = data;
+        const preco = parseFloat(passeio.preco) || 0;
+        const total = preco * participantes;
 
+        // Passeio card
+        const img = document.getElementById('pdConfirmImg');
+        if (img) {
+            img.src = resolveImg(passeio.imagem_principal_url);
+            img.alt = passeio.titulo || 'Passeio';
+        }
+        setText('pdConfirmPasseioName', passeio.titulo || '—');
+        setText('pdConfirmLocalText', passeio.localizacao_geral || '—');
 
-    // --- Função para Exibir Avaliações ---
-    function displayReviews(reviews) {
-        const reviewsSummaryContainer = document.getElementById('passeioReviewsSummaryContainer');
-        const reviewsListContainer = document.getElementById('passeioReviewsListContainer');
-        const addReviewContainer = document.getElementById('addReviewContainer'); // Onde o form de add review ficará
-
-        if (!reviewsSummaryContainer || !reviewsListContainer || !addReviewContainer) return;
-
-        // Calcular Resumo
-        const totalReviews = reviews.length;
-        const averageRating = totalReviews > 0
-            ? (reviews.reduce((sum, rev) => sum + (rev.nota || 0), 0) / totalReviews)
-            : 0;
-
-        // Exibir Resumo (similar ao admin/reviews.html ou passeio.html)
-        reviewsSummaryContainer.innerHTML = `
-            <div class="summary-overall">
-                <div class="overall-rating">${averageRating.toFixed(1)}</div>
-                <div class="stars" style="--rating: ${averageRating};" aria-label="Avaliação média de ${averageRating.toFixed(1)} de 5 estrelas"></div>
-                <div class="total-reviews">Baseado em ${totalReviews} ${totalReviews === 1 ? 'avaliação' : 'avaliações'}</div>
-            </div>
-            `;
-
-        // Exibir Lista de Avaliações
-        if (totalReviews === 0) {
-            reviewsListContainer.innerHTML = '<p>Este passeio ainda não possui avaliações. Seja o primeiro a avaliar!</p>';
+        // Booking details
+        setText('pdConfirmDate', _fmtDateModal(dateTimeISO));
+        setText('pdConfirmParts', `${participantes} ${participantes === 1 ? 'pessoa' : 'pessoas'}`);
+        const guiaNome = passeio.guia?.nome_publico;
+        const guiaRow  = document.getElementById('pdConfirmGuiaRow');
+        if (guiaNome) {
+            setText('pdConfirmGuia', guiaNome);
+            if (guiaRow) guiaRow.hidden = false;
         } else {
-            reviewsListContainer.innerHTML = reviews.map(review => {
-                const reviewDate = review.data_avaliacao ? formatDate(review.data_avaliacao.split('T')[0]) : 'Data indisponível';
-                const authorName = review.usuario?.nome_completo || 'Anônimo';
-                const authorAvatar = resolveMediaUrl(review.usuario?.avatar_url) || 'assets/images/avatar-placeholder.svg';
+            if (guiaRow) guiaRow.hidden = true;
+        }
+
+        // Pricing
+        setText('pdConfirmPriceBreakdown',
+            `${_fmtCurrencyModal(preco)} × ${participantes} ${participantes === 1 ? 'pessoa' : 'pessoas'}`);
+        setText('pdConfirmSubtotal', _fmtCurrencyModal(total));
+        setText('pdConfirmTotal', _fmtCurrencyModal(total));
+
+        // Wire CTA
+        const payBtn = document.getElementById('pdConfirmPayBtn');
+        if (payBtn) {
+            payBtn.dataset.passeioId    = passeio.id;
+            payBtn.dataset.dataId       = dataId;
+            payBtn.dataset.participantes = participantes;
+        }
+
+        // Show modal with animation
+        const backdrop = document.getElementById('pdConfirmBackdrop');
+        const modal    = document.getElementById('pdConfirmModal');
+        if (backdrop) {
+            backdrop.classList.add('is-open');
+            backdrop.removeAttribute('aria-hidden');
+        }
+        if (modal) {
+            modal.removeAttribute('aria-hidden');
+            // rAF: let display kick in before adding is-open for transition to fire
+            requestAnimationFrame(() => {
+                modal.classList.add('is-open');
+                requestAnimationFrame(() => {
+                    document.getElementById('pdConfirmClose')?.focus();
+                });
+            });
+        }
+        document.body.classList.add('pd-modal-open');
+    }
+
+    function closeConfirmModal() {
+        const backdrop = document.getElementById('pdConfirmBackdrop');
+        const modal    = document.getElementById('pdConfirmModal');
+        if (backdrop) {
+            backdrop.classList.remove('is-open');
+            backdrop.setAttribute('aria-hidden', 'true');
+        }
+        if (modal) {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+        document.body.classList.remove('pd-modal-open');
+        document.getElementById('bookNowButton')?.focus();
+    }
+
+    // Modal event wiring
+    document.getElementById('pdConfirmClose')?.addEventListener('click', closeConfirmModal);
+    document.getElementById('pdConfirmCancel')?.addEventListener('click', closeConfirmModal);
+    document.getElementById('pdConfirmBackdrop')?.addEventListener('click', closeConfirmModal);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        const modal = document.getElementById('pdConfirmModal');
+        if (modal && modal.classList.contains('is-open')) {
+            e.stopPropagation();
+            closeConfirmModal();
+        }
+    });
+
+    document.getElementById('pdConfirmPayBtn')?.addEventListener('click', function () {
+        const qs = new URLSearchParams({
+            passeioId:     this.dataset.passeioId,
+            dataId:        this.dataset.dataId,
+            participantes: this.dataset.participantes,
+        });
+        window.location.href = `/checkout.html?${qs}`;
+    });
+
+    // ── Booking form submit ──────────────────────────────────────────
+    document.getElementById('bookingForm')?.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!currentUser) {
+            window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+            return;
+        }
+
+        const dateEl = document.getElementById('booking-date');
+        const partEl = document.getElementById('booking-participants');
+        const opt    = dateEl?.options[dateEl.selectedIndex];
+
+        if (!opt?.value || !currentPasseio) {
+            alert('Por favor, selecione uma data e o número de participantes.');
+            return;
+        }
+
+        openConfirmModal({
+            passeio:       currentPasseio,
+            dateTimeISO:   opt.dataset.dateTime,
+            dataId:        opt.value,
+            participantes: parseInt(partEl?.value || 1),
+        });
+    });
+
+    // ── Reviews ──────────────────────────────────────────────────────
+    function displayReviews(reviews) {
+        const summaryEl = document.getElementById('passeioReviewsSummaryContainer');
+        const listEl    = document.getElementById('passeioReviewsListContainer');
+        const addEl     = document.getElementById('addReviewContainer');
+        if (!summaryEl || !listEl || !addEl) return;
+
+        const total = reviews.length;
+        const avg   = total > 0 ? reviews.reduce((s, r) => s + (r.nota || 0), 0) / total : 0;
+
+        summaryEl.innerHTML = `
+            <div class="summary-overall">
+                <div class="overall-rating">${avg.toFixed(1)}</div>
+                <div>
+                    <div class="stars" style="--rating: ${avg};" aria-label="Média ${avg.toFixed(1)} de 5 estrelas"></div>
+                    <div class="total-reviews">Baseado em ${total} ${total === 1 ? 'avaliação' : 'avaliações'}</div>
+                </div>
+            </div>`;
+
+        if (!total) {
+            listEl.innerHTML = '<p class="pd-no-reviews">Este passeio ainda não possui avaliações. Seja o primeiro a avaliar!</p>';
+        } else {
+            listEl.innerHTML = reviews.map(r => {
+                const date  = r.data_avaliacao
+                    ? new Date(r.data_avaliacao).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+                    : '';
+                const name  = r.usuario?.nome_completo || 'Anônimo';
+                const aUrl  = resolveImg(r.usuario?.avatar_url);
+                const reply = r.resposta_do_guia;
+                const guiaName  = currentPasseio?.guia?.nome_publico || 'Guia';
+                const guiaAvUrl = resolveImg(currentPasseio?.guia?.usuario?.avatar_url);
 
                 return `
-                    <div class="review">
-                        <div class="review-header">
-                            <div class="review-author">
-                                <img src="${authorAvatar}" alt="${authorName}">
-                                <div>
-                                    <h4>${authorName}</h4>
-                                    <div class="review-meta">
-                                        <div class="review-rating">
-                                            <div class="stars" style="--rating: ${review.nota || 0};" aria-label="Avaliação de ${review.nota || 0} de 5 estrelas"></div>
-                                        </div>
-                                        <span class="review-date">${reviewDate}</span>
+                <div class="review">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <img src="${aUrl}" alt="${name}" width="40" height="40"
+                                 onerror="this.src='assets/images/avatar-placeholder.svg'">
+                            <div>
+                                <h4>${name}</h4>
+                                <div class="review-meta">
+                                    <div class="review-rating">
+                                        <div class="stars" style="--rating: ${r.nota || 0};"
+                                             aria-label="${r.nota || 0} de 5 estrelas"></div>
                                     </div>
+                                    <span class="review-date">${date}</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="review-content">
-                            ${review.titulo ? `<h3>${review.titulo}</h3>` : ''}
-                            <p>${review.comentario || ''}</p>
-                        </div>
-                        ${review.resposta_do_guia ? `
-                            <div class="review-replies">
-                                <div class="reply">
-                                    <div class="reply-author">
-                                        <img src="${resolveMediaUrl(currentPasseio?.guia?.usuario?.avatar_url) || 'assets/images/DonoPasseio.jpg'}" alt="Guia">
-                                        <div>
-                                            <h5>${currentPasseio?.guia?.nome_publico || 'Guia'} <span class="reply-badge">Guia</span></h5>
-                                            <span class="reply-date">${review.data_resposta ? formatDate(review.data_resposta.split('T')[0]) : ''}</span>
-                                        </div>
-                                    </div>
-                                    <div class="reply-content">
-                                        <p>${review.resposta_do_guia}</p>
-                                    </div>
-                                </div>
-                            </div>` : ''
-                        }
                     </div>
-                `;
+                    <div class="review-content">
+                        ${r.titulo ? `<h3>${r.titulo}</h3>` : ''}
+                        <p>${r.comentario || ''}</p>
+                    </div>
+                    ${reply ? `
+                    <div class="review-replies">
+                        <div class="reply">
+                            <div class="reply-author">
+                                <img src="${guiaAvUrl}" alt="${guiaName}" width="32" height="32"
+                                     onerror="this.src='assets/images/avatar-placeholder.svg'">
+                                <div>
+                                    <h5>${guiaName} <span class="reply-badge">Guia</span></h5>
+                                    <span class="reply-date">${r.data_resposta ? new Date(r.data_resposta).toLocaleDateString('pt-BR') : ''}</span>
+                                </div>
+                            </div>
+                            <div class="reply-content"><p>${reply}</p></div>
+                        </div>
+                    </div>` : ''}
+                </div>`;
             }).join('');
         }
 
+        // Review form section
         if (!currentUser) {
-            addReviewContainer.innerHTML = '<p>Faça <a href="login.html" class="link-highlight">login</a> para deixar sua avaliação.</p>';
+            addEl.innerHTML = `
+                <div class="write-review--locked">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    <p>Faça <a href="login.html?redirect=${encodeURIComponent(window.location.href)}">login</a> para deixar sua avaliação.</p>
+                </div>`;
             return;
         }
 
-        // Only show the review form if the user has completed this passeio
         const token = auth.getTokenFromStorage();
-        fetch(`${API_BASE_URL}/api/reservas`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        })
-        .then(r => r.json())
-        .then(reservas => {
-            const agora = new Date();
-            const participou = Array.isArray(reservas) && reservas.some(r =>
-                r.passeio?.id === (currentPasseio?.id) &&
-                ['confirmada', 'concluida'].includes(r.status_reserva) &&
-                r.data_disponivel?.data_hora_inicio &&
-                new Date(r.data_disponivel.data_hora_inicio) < agora
-            );
+        fetch(`${API}/reservas`, { headers: { 'Authorization': `Bearer ${token}` } })
+            .then(r => r.ok ? r.json() : [])
+            .then(reservas => {
+                const agora = new Date();
+                const participated = Array.isArray(reservas) && reservas.some(r =>
+                    r.passeio?.id === currentPasseio?.id &&
+                    ['confirmada', 'concluida'].includes(r.status_reserva) &&
+                    r.data_disponivel?.data_hora_inicio &&
+                    new Date(r.data_disponivel.data_hora_inicio) < agora
+                );
 
-            if (participou) {
-                addReviewContainer.innerHTML = `
-                    <div class="write-review">
-                        <h3>Deixe sua avaliação</h3>
-                        <form id="addReviewForm" class="review-form">
-                            <div class="form-group">
-                                <label for="review-rating-add">Sua Nota*</label>
-                                <select id="review-rating-add" class="form-control" required>
-                                    <option value="">Selecione uma nota</option>
-                                    <option value="5">5 — Excelente</option>
-                                    <option value="4">4 — Muito bom</option>
-                                    <option value="3">3 — Bom</option>
-                                    <option value="2">2 — Regular</option>
-                                    <option value="1">1 — Ruim</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="review-title-add">Título (Opcional)</label>
-                                <input type="text" id="review-title-add" class="form-control">
-                            </div>
-                            <div class="form-group">
-                                <label for="review-text-add">Seu Comentário*</label>
-                                <textarea id="review-text-add" rows="4" class="form-control" required></textarea>
-                            </div>
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Enviar Avaliação</button>
-                            </div>
-                            <div id="addReviewStatus" class="form-status-message" style="display:none;"></div>
-                        </form>
-                    </div>
-                `;
-            } else {
-                addReviewContainer.innerHTML = `
-                    <div class="write-review write-review--locked">
-                        <i class="fas fa-lock"></i>
-                        <p>Avaliações são exclusivas para quem participou do passeio. Reserve sua vaga e viva essa experiência!</p>
-                        <a href="#bookingCard" class="btn btn-primary">Reservar agora</a>
-                    </div>
-                `;
-            }
-        })
-        .catch(() => {
-            addReviewContainer.innerHTML = '';
-        });
+                if (participated) {
+                    addEl.innerHTML = `
+                        <div class="write-review">
+                            <h3>Deixe sua avaliação</h3>
+                            <form id="addReviewForm" class="review-form" novalidate>
+                                <div class="form-group">
+                                    <label for="rev-nota">Nota <span aria-hidden="true">*</span></label>
+                                    <select id="rev-nota" class="form-control" required>
+                                        <option value="">Selecione uma nota...</option>
+                                        <option value="5">★★★★★ &nbsp;Excelente</option>
+                                        <option value="4">★★★★☆ &nbsp;Muito bom</option>
+                                        <option value="3">★★★☆☆ &nbsp;Bom</option>
+                                        <option value="2">★★☆☆☆ &nbsp;Regular</option>
+                                        <option value="1">★☆☆☆☆ &nbsp;Ruim</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rev-titulo">Título (opcional)</label>
+                                    <input type="text" id="rev-titulo" class="form-control" maxlength="100"
+                                           placeholder="Resuma sua experiência">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rev-comentario">Comentário <span aria-hidden="true">*</span></label>
+                                    <textarea id="rev-comentario" rows="4" class="form-control"
+                                              required placeholder="Conte como foi o passeio..."></textarea>
+                                </div>
+                                <div id="rev-status" role="status" aria-live="polite"
+                                     class="pd-form-status" style="display:none;"></div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary" id="rev-submit">
+                                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar avaliação
+                                    </button>
+                                </div>
+                            </form>
+                        </div>`;
+                    wireReviewForm(token);
+                } else {
+                    addEl.innerHTML = `
+                        <div class="write-review write-review--locked">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <p>Avaliações são exclusivas para quem participou do passeio. Reserve sua vaga!</p>
+                            <a href="#bookingCard" class="btn-block btn-primary"
+                               style="max-width:180px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;">
+                               <i class="fas fa-calendar-check" aria-hidden="true"></i> Reservar agora
+                            </a>
+                        </div>`;
+                }
+            })
+            .catch(() => { addEl.innerHTML = ''; });
+    }
 
-    } // Fim da função displayReviews
+    function wireReviewForm(token) {
+        const form = document.getElementById('addReviewForm');
+        if (!form) return;
 
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const nota       = document.getElementById('rev-nota').value;
+            const titulo     = document.getElementById('rev-titulo').value.trim();
+            const comentario = document.getElementById('rev-comentario').value.trim();
+            const statusEl   = document.getElementById('rev-status');
+            const submitBtn  = document.getElementById('rev-submit');
 
-     // --- Lógica do Formulário de Reserva ---
-    const bookingForm = document.getElementById('bookingForm');
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', async function(event) {
-            event.preventDefault();
-
-            if (!currentUser) {
-                alert('Você precisa estar logado para fazer uma reserva.');
-                window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+            if (!nota || !comentario) {
+                showRevStatus(statusEl, 'Por favor, selecione uma nota e escreva um comentário.', 'error');
                 return;
             }
 
-            const selectedDateOption = document.getElementById('booking-date').options[document.getElementById('booking-date').selectedIndex];
-            const dataDisponivelId = selectedDateOption ? selectedDateOption.value : null; // ID da DataDisponivel
-            const selectedDateTime = selectedDateOption ? selectedDateOption.dataset.dateTime : null; // Data/Hora ISO
-            const participantes = parseInt(document.getElementById('booking-participants').value);
-            const precoUnitario = currentPasseio ? parseFloat(currentPasseio.preco) : 0;
-            const valorTotalCalculado = precoUnitario * participantes;
-            const passeioId = currentPasseio ? currentPasseio.id : null;
-
-            if (!passeioId || !dataDisponivelId || isNaN(participantes) || participantes <= 0) {
-                alert('Por favor, selecione uma data e o número de participantes.');
-                return;
-            }
-
-            const bookNowButton = document.getElementById('bookNowButton');
-            bookNowButton.disabled = true;
-            bookNowButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecionando para pagamento...';
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Enviando...';
+            statusEl.style.display = 'none';
 
             try {
-                const token = auth.getTokenFromStorage();
-                const response = await fetch(`${API_BASE_URL}/api/checkout-session`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        passeioId: passeioId,
-                        dataDisponivelId: dataDisponivelId,
-                        participantes: participantes,
-                    })
+                const res = await fetch(`${API}/avaliacoes`, {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body:    JSON.stringify({
+                        passeio_id: currentPasseio.id,
+                        nota:       parseInt(nota),
+                        titulo,
+                        comentario,
+                    }),
                 });
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || 'Erro ao iniciar o pagamento.');
-                }
-
-                // Redireciona para a página de checkout do Stripe
-                window.location.href = result.url;
-
-            } catch (error) {
-                console.error('Erro ao iniciar checkout:', error);
-                alert(`Erro ao iniciar o pagamento: ${error.message}`);
-                bookNowButton.disabled = false;
-                bookNowButton.innerHTML = 'Reservar Agora';
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Erro ao enviar avaliação.');
+                showRevStatus(statusEl, data.message || 'Avaliação enviada! Aguardando aprovação.', 'success');
+                form.reset();
+                submitBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Enviado!';
+            } catch (err) {
+                showRevStatus(statusEl, err.message, 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar avaliação';
             }
         });
     }
 
-
-    // --- INICIALIZAÇÃO DA PÁGINA ---
-    const urlParams = new URLSearchParams(window.location.search);
-    const passeioIdFromUrl = urlParams.get('id');
-
-    if (passeioIdFromUrl) {
-        fetchPasseioDetails(passeioIdFromUrl);
-    } else {
-        // Se não houver ID, mostra a mensagem de "não encontrado"
-        displayPasseioData(null);
+    function showRevStatus(el, msg, type) {
+        el.className = `pd-form-status pd-form-status--${type}`;
+        el.textContent = msg;
+        el.style.display = 'block';
     }
 
+    // ── Favorites ────────────────────────────────────────────────────
+    function initFavoriteBtn(passeioId) {
+        const btn = document.getElementById('favoriteButtonPasseio');
+        if (!btn) return;
 
+        if (!currentUser) {
+            btn.addEventListener('click', () => {
+                window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+            });
+            return;
+        }
+
+        const token = auth.getTokenFromStorage();
+
+        // Load initial state
+        fetch(`${API}/favoritos`, { headers: { 'Authorization': `Bearer ${token}` } })
+            .then(r => r.ok ? r.json() : [])
+            .then(ids => { setFavState(btn, Array.isArray(ids) && ids.includes(passeioId)); })
+            .catch(() => {});
+
+        btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            try {
+                const res = await fetch(`${API}/favoritos/${passeioId}`, {
+                    method:  'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    setFavState(btn, data.favorited);
+                }
+            } catch (_) {}
+            btn.disabled = false;
+        });
+    }
+
+    function setFavState(btn, isFav) {
+        btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+        btn.classList.toggle('favorited', isFav);
+        const icon = btn.querySelector('i');
+        const span = btn.querySelector('span');
+        if (icon) icon.className = isFav ? 'fas fa-heart' : 'far fa-heart';
+        if (span) span.textContent = isFav ? 'Favoritado' : 'Favoritar';
+    }
+
+    // ── Share ────────────────────────────────────────────────────────
+    function setupShare(titulo) {
+        const url = window.location.href;
+
+        document.getElementById('pdShareWA')?.addEventListener('click', () => {
+            window.open(
+                `https://wa.me/?text=${encodeURIComponent(`Confira: ${titulo} — ${url}`)}`,
+                '_blank',
+                'noopener,noreferrer'
+            );
+        });
+
+        document.getElementById('pdShareCopy')?.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                const btn  = document.getElementById('pdShareCopy');
+                const icon = btn?.querySelector('i');
+                if (icon) {
+                    icon.className = 'fas fa-check';
+                    setTimeout(() => { icon.className = 'fas fa-link'; }, 2000);
+                }
+            } catch (_) {}
+        });
+    }
+
+    // ── Mobile sticky bar ────────────────────────────────────────────
+    (function setupStickyBar() {
+        const bookCard  = document.getElementById('bookingCard');
+        const stickyBar = document.getElementById('pdStickyBar');
+        if (!bookCard || !stickyBar) return;
+
+        const io = new IntersectionObserver(([entry]) => {
+            stickyBar.hidden = entry.isIntersecting;
+        }, { threshold: 0 });
+
+        io.observe(bookCard);
+    })();
+
+    // ── Error state ──────────────────────────────────────────────────
+    function showErrorState() {
+        const c = document.querySelector('.passeio-container');
+        if (c) c.innerHTML = `
+            <div class="pd-not-found">
+                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                <h2>Erro ao carregar</h2>
+                <p>Não foi possível carregar os dados do passeio.</p>
+                <button onclick="location.reload()" class="btn-block btn-primary"
+                        style="max-width:180px;margin:0 auto;">
+                    <i class="fas fa-redo" aria-hidden="true"></i> Tentar novamente
+                </button>
+            </div>`;
+    }
+
+    // ── Utilities ────────────────────────────────────────────────────
+    function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+    }
+
+    function capitalize(s) {
+        return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    }
+
+    // ── Init ─────────────────────────────────────────────────────────
+    const passeioId = new URLSearchParams(window.location.search).get('id');
+    if (passeioId) {
+        fetchPasseioDetails(passeioId);
+    } else {
+        removeSkeleton();
+        displayPasseioData(null);
+    }
 });

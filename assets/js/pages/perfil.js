@@ -2,9 +2,10 @@
 (function () {
     'use strict';
 
-    const API = 'http://localhost:3001';
+    const API = '';
     let _auth, _token, _user;
     let _ocorrenciaReservaId = null;
+    let _cancelarReservaId   = null;
 
     // ── Bootstrap ──────────────────────────────────────────────────────────────
 
@@ -24,13 +25,16 @@
         initTabs();
         initCepLookup();
         initFormSubmit();
+        initPasswordChange();
+        initPasswordToggles();
         initAvatarUpload();
         initModalCodigo();
         initModalOcorrencia();
+        initModalCancelar();
         loadAll();
     });
 
-    // ── Load everything in parallel ────────────────────────────────────────────
+    // ── Load everything ────────────────────────────────────────────────────────
 
     async function loadAll() {
         await loadProfile();
@@ -38,6 +42,7 @@
             loadReservas(),
             loadProximos(),
             loadAvaliacoesCount(),
+            loadFavoritos(),
         ]);
     }
 
@@ -68,21 +73,18 @@
             return;
         }
 
-        const get = id => document.getElementById(id);
-
         // Hero
-        const avatarImg = get('pfAvatarImg');
-        if (_user.avatar_url) {
+        const avatarImg = document.getElementById('pfAvatarImg');
+        if (_user.avatar_url && avatarImg) {
             avatarImg.src = /^https?:\/\//i.test(_user.avatar_url)
                 ? _user.avatar_url
                 : `${API}/${_user.avatar_url.replace(/^\//, '')}`;
         }
 
-        const name = _user.nome_completo || 'Usuário';
-        setText('pfName', name);
+        setText('pfName',  _user.nome_completo || 'Usuário');
         setText('pfEmail', _user.email || '');
 
-        const badgeEl = get('pfTypeBadge');
+        const badgeEl = document.getElementById('pfTypeBadge');
         const BADGE_MAP = {
             admin:   ['Administrador', 'pf-badge-admin'],
             guia:    ['Guia',          'pf-badge-guia'],
@@ -107,7 +109,6 @@
         setVal('pfInputCidade',       _user.endereco_cidade       || '');
         setVal('pfInputEstado',       _user.endereco_estado       || '');
 
-        // Sidebar sync
         if (typeof window.sidebarUpdateUser === 'function') window.sidebarUpdateUser();
     }
 
@@ -147,16 +148,128 @@
             } catch (err) {
                 toast('error', 'Erro ao salvar', err.message);
             } finally {
-                setLoading(btn, false, 'Salvar Alterações');
+                setLoading(btn, false, '<i class="fas fa-save" aria-hidden="true"></i> Salvar Alterações');
             }
+        });
+    }
+
+    // ── Password change — 2-step OTP flow ──────────────────────────────────────
+
+    function initPasswordChange() {
+        const btnSolicitar  = document.getElementById('pfBtnSenha');
+        const btnConfirmar  = document.getElementById('pfBtnConfirmarSenha');
+        const otpStep       = document.getElementById('pfOtpStep');
+        const otpInfoText   = document.getElementById('pfOtpInfoText');
+        const errEl         = document.getElementById('pfSenhaErro');
+        if (!btnSolicitar) return;
+
+        // Step 1: solicitar código OTP por e-mail
+        btnSolicitar.addEventListener('click', async () => {
+            const senhaAtual = document.getElementById('pfSenhaAtual')?.value || '';
+            const senhaNova  = document.getElementById('pfSenhaNova')?.value  || '';
+            const confirm    = document.getElementById('pfSenhaConfirm')?.value || '';
+
+            errEl.hidden = true;
+
+            if (!senhaAtual) {
+                showError(errEl, 'Informe a senha atual antes de solicitar o código.');
+                document.getElementById('pfSenhaAtual')?.focus();
+                return;
+            }
+            if (senhaNova.length < 8) {
+                showError(errEl, 'A nova senha deve ter no mínimo 8 caracteres.');
+                document.getElementById('pfSenhaNova')?.focus();
+                return;
+            }
+            if (senhaNova !== confirm) {
+                showError(errEl, 'As senhas não coincidem. Verifique e tente novamente.');
+                document.getElementById('pfSenhaConfirm')?.focus();
+                return;
+            }
+
+            setLoading(btnSolicitar, true, 'Enviando código…');
+            try {
+                const data = await apiFetch('/api/auth/solicitar-codigo-senha', { method: 'POST' });
+                // Show OTP step
+                if (otpStep) otpStep.hidden = false;
+                if (otpInfoText) otpInfoText.textContent = `Código enviado para ${data.email_mascarado || 'seu e-mail'}. Insira abaixo para confirmar.`;
+                if (btnConfirmar) btnConfirmar.hidden = false;
+                document.getElementById('pfSenhaCodigo')?.focus();
+                setLoading(btnSolicitar, false, '<i class="fas fa-redo" aria-hidden="true"></i> Reenviar Código');
+            } catch (err) {
+                showError(errEl, err.message || 'Erro ao enviar código. Tente novamente.');
+                setLoading(btnSolicitar, false, '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Código de Verificação');
+            }
+        });
+
+        // Step 2: confirmar código + alterar senha
+        if (btnConfirmar) {
+            btnConfirmar.addEventListener('click', async () => {
+                const senhaAtual = document.getElementById('pfSenhaAtual')?.value || '';
+                const senhaNova  = document.getElementById('pfSenhaNova')?.value  || '';
+                const codigo     = (document.getElementById('pfSenhaCodigo')?.value || '').replace(/\s/g, '');
+
+                errEl.hidden = true;
+
+                if (!codigo || codigo.length < 6) {
+                    showError(errEl, 'Insira o código de 6 dígitos enviado para seu e-mail.');
+                    document.getElementById('pfSenhaCodigo')?.focus();
+                    return;
+                }
+
+                setLoading(btnConfirmar, true, 'Confirmando…');
+                try {
+                    await apiFetch('/api/senha', {
+                        method: 'PUT',
+                        body: JSON.stringify({ senhaAtual, novaSenha: senhaNova, codigo }),
+                    });
+                    // Reset all fields + hide OTP step
+                    ['pfSenhaAtual', 'pfSenhaNova', 'pfSenhaConfirm', 'pfSenhaCodigo'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.value = '';
+                    });
+                    if (otpStep) otpStep.hidden = true;
+                    if (btnConfirmar) btnConfirmar.hidden = true;
+                    setLoading(btnSolicitar, false, '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Código de Verificação');
+                    toast('success', 'Senha alterada!', 'Sua senha foi atualizada com sucesso.');
+                } catch (err) {
+                    showError(errEl, err.message || 'Erro ao confirmar. Verifique o código e tente novamente.');
+                    setLoading(btnConfirmar, false, '<i class="fas fa-check-circle" aria-hidden="true"></i> Confirmar Alteração');
+                }
+            });
+        }
+    }
+
+    function initPasswordToggles() {
+        document.querySelectorAll('.pf-pw-toggle').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const targetId = this.dataset.target;
+                const input    = document.getElementById(targetId);
+                if (!input) return;
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.className = isHidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+                }
+                this.setAttribute('aria-label', isHidden ? 'Ocultar senha' : 'Mostrar senha');
+            });
         });
     }
 
     // ── Avatar upload (POST /api/avatar) ───────────────────────────────────────
 
     function initAvatarUpload() {
+        const wrap  = document.getElementById('pfAvatarWrap');
         const input = document.getElementById('pfAvatarInput');
-        if (!input) return;
+        if (!wrap || !input) return;
+
+        const openPicker = () => input.click();
+
+        wrap.addEventListener('click', openPicker);
+        wrap.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); }
+        });
 
         input.addEventListener('change', async function () {
             const file = this.files[0];
@@ -164,14 +277,17 @@
                 toast('error', 'Arquivo inválido', 'Selecione uma imagem JPG, PNG ou WEBP.');
                 return;
             }
+            if (file.size > 5 * 1024 * 1024) {
+                toast('error', 'Imagem muito grande', 'O arquivo deve ter no máximo 5 MB.');
+                return;
+            }
 
             const formData = new FormData();
             formData.append('avatar', file);
 
             const avatarImg = document.getElementById('pfAvatarImg');
-            const prevSrc = avatarImg.src;
+            const prevSrc   = avatarImg.src;
 
-            // Optimistic preview
             const reader = new FileReader();
             reader.onload = e => { avatarImg.src = e.target.result; };
             reader.readAsDataURL(file);
@@ -196,7 +312,7 @@
     // ── CEP Lookup ─────────────────────────────────────────────────────────────
 
     function initCepLookup() {
-        const btn = document.getElementById('pfBtnBuscarCep');
+        const btn   = document.getElementById('pfBtnBuscarCep');
         const input = document.getElementById('pfInputCep');
         if (!btn || !input) return;
 
@@ -207,7 +323,7 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
             try {
-                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const res  = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
                 const data = await res.json();
                 if (data.erro) { toast('error', 'CEP não encontrado'); return; }
                 setVal('pfInputLogradouro', data.logradouro || '');
@@ -215,18 +331,20 @@
                 setVal('pfInputCidade',     data.localidade || '');
                 setVal('pfInputEstado',     data.uf         || '');
                 document.getElementById('pfInputNumero')?.focus();
+                toast('success', 'Endereço encontrado!');
             } catch {
                 toast('error', 'Não foi possível buscar o CEP', 'Verifique sua conexão.');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-search"></i> <span>Buscar</span>';
+                btn.innerHTML = '<i class="fas fa-search" aria-hidden="true"></i> <span>Buscar</span>';
             }
         };
 
         btn.addEventListener('click', lookup);
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lookup(); } });
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); lookup(); }
+        });
 
-        // Auto-format CEP as user types
         input.addEventListener('input', function () {
             let v = this.value.replace(/\D/g, '').slice(0, 8);
             this.value = v.length > 5 ? `${v.slice(0,5)}-${v.slice(5)}` : v;
@@ -250,14 +368,15 @@
 
                 tab.classList.add('active');
                 tab.setAttribute('aria-selected', 'true');
-                document.getElementById(`pfPanel${cap(target)}`)?.classList.add('active');
+
+                const panelId = 'pfPanel' + cap(target);
+                document.getElementById(panelId)?.classList.add('active');
 
                 sessionStorage.setItem('pfActiveTab', target);
             });
         });
 
-        // Restore last tab
-        const saved = sessionStorage.getItem('pfActiveTab');
+        const saved  = sessionStorage.getItem('pfActiveTab');
         const initial = saved || 'info';
         const t = document.querySelector(`.pf-tab[data-tab="${initial}"]`);
         if (t && initial !== 'info') t.click();
@@ -303,7 +422,7 @@
 
             list.innerHTML = reservas.map(r => {
                 const imgSrc = r.passeio?.imagem_principal_url
-                    ? `${API}/${r.passeio.imagem_principal_url.replace(/\\/g, '/')}`
+                    ? resolveImg(r.passeio.imagem_principal_url)
                     : 'assets/images/avatar-placeholder.svg';
 
                 const data = r.data_disponivel?.data_hora_inicio
@@ -315,14 +434,17 @@
 
                 const participantes = r.pagamento?.dados_pagamento?.participantes || '—';
                 const metodo  = METODO_LABEL[r.pagamento?.metodo_pagamento] || 'Cartão';
-                const total   = parseFloat(r.valor_total || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                const st      = STATUS_CONFIG[r.status_reserva] || { texto: r.status_reserva, cls: 'pf-status-pendente' };
+                const total   = parseFloat(r.valor_total || 0)
+                    .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const st      = STATUS_CONFIG[r.status_reserva]
+                    || { texto: r.status_reserva, cls: 'pf-status-pendente' };
 
                 return `
-                <article class="pf-reserva-card" data-id="${r.id}">
+                <article class="pf-reserva-card" data-id="${r.id}" role="listitem">
                     <div class="pf-reserva-img">
                         <img src="${imgSrc}" alt="${escHtml(r.passeio?.titulo || 'Passeio')}"
-                             loading="lazy" onerror="this.src='assets/images/avatar-placeholder.svg'">
+                             loading="lazy"
+                             onerror="this.src='assets/images/avatar-placeholder.svg'">
                     </div>
                     <div class="pf-reserva-body">
                         <h3 class="pf-reserva-title">${escHtml(r.passeio?.titulo || 'Passeio')}</h3>
@@ -334,7 +456,7 @@
                         </div>
                         <div class="pf-reserva-footer">
                             <span class="pf-status ${st.cls}">
-                                <i class="fas fa-circle" style="font-size:.5rem;" aria-hidden="true"></i>
+                                <i class="fas fa-circle" style="font-size:.45rem" aria-hidden="true"></i>
                                 ${st.texto}
                             </span>
                             <a href="passeio?id=${r.passeio?.id}" class="pf-btn-sm pf-btn-outline-sm">
@@ -342,14 +464,17 @@
                             </a>
                             ${podeCancel(r.status_reserva)
                                 ? `<button class="pf-btn-sm pf-btn-cancel js-cancel"
-                                           data-id="${r.id}" data-codigo="${escHtml(r.codigo_reserva)}">
+                                           data-id="${r.id}"
+                                           data-codigo="${escHtml(r.codigo_reserva)}"
+                                           type="button">
                                        <i class="fas fa-times-circle" aria-hidden="true"></i> Cancelar
                                    </button>` : ''}
                             ${podeReportar(r)
                                 ? `<button class="pf-btn-sm pf-btn-warn-sm js-reportar"
                                            data-id="${r.id}"
                                            data-codigo="${escHtml(r.codigo_reserva)}"
-                                           data-passeio="${escHtml(r.passeio?.titulo || '')}">
+                                           data-passeio="${escHtml(r.passeio?.titulo || '')}"
+                                           type="button">
                                        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Problema
                                    </button>` : ''}
                         </div>
@@ -357,23 +482,12 @@
                 </article>`;
             }).join('');
 
-            // Cancelar
             list.querySelectorAll('.js-cancel').forEach(btn => {
-                btn.addEventListener('click', async function () {
-                    const id     = this.dataset.id;
-                    const codigo = this.dataset.codigo;
-                    if (!confirm(`Cancelar reserva ${codigo}? Esta ação não pode ser desfeita.`)) return;
-                    try {
-                        await apiFetch(`/api/reservas/${id}/cancelar`, { method: 'PATCH' });
-                        toast('success', 'Reserva cancelada.');
-                        await loadReservas();
-                    } catch (err) {
-                        toast('error', 'Erro ao cancelar', err.message);
-                    }
+                btn.addEventListener('click', function () {
+                    abrirModalCancelar(this.dataset.id, this.dataset.codigo);
                 });
             });
 
-            // Reportar
             list.querySelectorAll('.js-reportar').forEach(btn => {
                 btn.addEventListener('click', function () {
                     abrirModalOcorrencia(this.dataset.id, this.dataset.codigo, this.dataset.passeio);
@@ -406,23 +520,24 @@
 
             list.innerHTML = reservas.map(r => {
                 const imgSrc = r.passeio?.imagem_principal_url
-                    ? `${API}/${r.passeio.imagem_principal_url.replace(/\\/g, '/')}`
+                    ? resolveImg(r.passeio.imagem_principal_url)
                     : 'assets/images/avatar-placeholder.svg';
 
                 const data = r.data_disponivel?.data_hora_inicio
                     ? new Date(r.data_disponivel.data_hora_inicio).toLocaleString('pt-BR', {
-                        weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
-                        hour: '2-digit', minute: '2-digit'
+                        weekday: 'long', day: '2-digit', month: 'long',
+                        year: 'numeric', hour: '2-digit', minute: '2-digit'
                       })
                     : 'Data indisponível';
 
                 const guiaNome = r.passeio?.guia?.nome_publico || 'Guia';
 
                 return `
-                <article class="pf-proximo-card">
+                <article class="pf-proximo-card" role="listitem">
                     <div class="pf-proximo-img">
                         <img src="${imgSrc}" alt="${escHtml(r.passeio?.titulo || 'Passeio')}"
-                             loading="lazy" onerror="this.src='assets/images/avatar-placeholder.svg'">
+                             loading="lazy"
+                             onerror="this.src='assets/images/avatar-placeholder.svg'">
                     </div>
                     <div class="pf-proximo-body">
                         <h3 class="pf-proximo-title">${escHtml(r.passeio?.titulo || 'Passeio')}</h3>
@@ -431,7 +546,7 @@
                             <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escHtml(r.passeio?.localizacao_geral || '')}</span>
                             <span><i class="fas fa-user-tie" aria-hidden="true"></i> Guia: ${escHtml(guiaNome)}</span>
                         </div>
-                        <button class="pf-btn-codigo js-ver-codigo"
+                        <button class="pf-btn-codigo js-ver-codigo" type="button"
                                 data-codigo="${escHtml(r.codigo_reserva)}"
                                 data-passeio="${escHtml(r.passeio?.titulo || '')}"
                                 data-data="${escHtml(data)}">
@@ -447,7 +562,7 @@
                 });
             });
 
-        } catch (err) {
+        } catch {
             skeleton?.remove();
             empty.hidden = false;
         }
@@ -462,18 +577,107 @@
         } catch { /* não crítico */ }
     }
 
-    // ── Modal Código Check-in ──────────────────────────────────────────────────
+    // ── Favoritos ──────────────────────────────────────────────────────────────
+
+    async function loadFavoritos() {
+        const skeleton = document.getElementById('pfFavoritosSkeleton');
+        const list     = document.getElementById('pfFavoritosList');
+        const empty    = document.getElementById('pfFavoritosEmpty');
+        if (!list) return;
+
+        try {
+            const passeios = await apiFetch('/api/favoritos/passeios');
+            skeleton?.remove();
+
+            setText('pfStatFavoritos', passeios.length);
+
+            if (passeios.length === 0) {
+                empty.hidden = false;
+                return;
+            }
+
+            const DIFF_MAP = {
+                facil:    ['Fácil',    'pf-fav-diff--facil'],
+                moderado: ['Moderado', 'pf-fav-diff--moderado'],
+                dificil:  ['Difícil',  'pf-fav-diff--dificil'],
+            };
+
+            list.innerHTML = passeios.map(p => {
+                const imgSrc = p.imagem_principal_url
+                    ? resolveImg(p.imagem_principal_url)
+                    : 'assets/images/avatar-placeholder.svg';
+
+                const preco = parseFloat(p.preco || 0)
+                    .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+                const notaMedia = p.avaliacoes?.length
+                    ? (p.avaliacoes.reduce((a, b) => a + b.nota, 0) / p.avaliacoes.length).toFixed(1)
+                    : null;
+
+                const [diffLabel, diffCls] = DIFF_MAP[p.dificuldade] || ['', ''];
+
+                const horas = p.duracao_horas
+                    ? (parseFloat(p.duracao_horas) >= 1
+                        ? `${parseFloat(p.duracao_horas).toFixed(0)}h`
+                        : `${Math.round(parseFloat(p.duracao_horas) * 60)}min`)
+                    : '';
+
+                return `
+                <a href="passeio?id=${p.id}" class="pf-fav-card" role="listitem"
+                   aria-label="${escHtml(p.titulo)}">
+                    <div class="pf-fav-img">
+                        <img src="${imgSrc}" alt="${escHtml(p.titulo)}"
+                             loading="lazy"
+                             onerror="this.src='assets/images/avatar-placeholder.svg'">
+                        ${diffLabel
+                            ? `<span class="pf-fav-diff ${diffCls}" aria-label="Dificuldade: ${diffLabel}">${diffLabel}</span>`
+                            : ''}
+                    </div>
+                    <div class="pf-fav-body">
+                        <h3 class="pf-fav-title">${escHtml(p.titulo)}</h3>
+                        <p class="pf-fav-loc">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            ${escHtml(p.localizacao_geral || '')}
+                            ${horas ? `<span aria-label="Duração">· ${horas}</span>` : ''}
+                        </p>
+                    </div>
+                    <div class="pf-fav-footer">
+                        <span class="pf-fav-price">${preco}<small style="font-weight:400;font-size:.75em;color:#888"> /pessoa</small></span>
+                        ${notaMedia
+                            ? `<span class="pf-fav-rating">
+                                   <i class="fas fa-star" aria-hidden="true"></i>
+                                   ${notaMedia}
+                               </span>`
+                            : ''}
+                    </div>
+                </a>`;
+            }).join('');
+
+        } catch (err) {
+            skeleton?.remove();
+            empty.hidden = false;
+            if (err.message && !err.message.includes('404')) {
+                toast('error', 'Erro ao carregar favoritos', err.message);
+            }
+        }
+    }
+
+    // ── Modal: Código Check-in ─────────────────────────────────────────────────
 
     function initModalCodigo() {
-        const modal    = document.getElementById('pfModalCodigo');
+        const modal     = document.getElementById('pfModalCodigo');
         const btnFechar = document.getElementById('pfBtnFecharCodigo');
+        const btnFooter = document.getElementById('pfBtnFecharCodigoFooter');
         const btnCopiar = document.getElementById('pfBtnCopiarCodigo');
         if (!modal) return;
 
-        btnFechar?.addEventListener('click', () => { modal.hidden = true; });
-        modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+        const fechar = () => { modal.hidden = true; };
+
+        btnFechar?.addEventListener('click', fechar);
+        btnFooter?.addEventListener('click', fechar);
+        modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
+            if (e.key === 'Escape' && !modal.hidden) fechar();
         });
 
         btnCopiar?.addEventListener('click', async function () {
@@ -491,13 +695,13 @@
     }
 
     function abrirModalCodigo(codigo, passeioNome, data) {
-        document.getElementById('pfCodigoTexto').textContent      = codigo || '—';
-        document.getElementById('pfCodigoPasseioNome').textContent = passeioNome || '';
-        document.getElementById('pfCodigoData').textContent        = data || '';
+        setText('pfCodigoTexto',       codigo      || '—');
+        setText('pfCodigoPasseioNome', passeioNome || '');
+        setText('pfCodigoData',        data        || '');
         document.getElementById('pfModalCodigo').hidden = false;
     }
 
-    // ── Modal Ocorrência ───────────────────────────────────────────────────────
+    // ── Modal: Ocorrência ──────────────────────────────────────────────────────
 
     function initModalOcorrencia() {
         const modal     = document.getElementById('pfModalOcorrencia');
@@ -506,7 +710,10 @@
         const btnEnviar = document.getElementById('pfBtnEnviarOcorrencia');
         if (!modal) return;
 
-        const fechar = () => { modal.hidden = true; _ocorrenciaReservaId = null; };
+        const fechar = () => {
+            modal.hidden = true;
+            _ocorrenciaReservaId = null;
+        };
 
         btnFechar?.addEventListener('click', fechar);
         btnCancel?.addEventListener('click', fechar);
@@ -523,13 +730,11 @@
             errEl.hidden = true;
 
             if (!tipo) {
-                errEl.textContent = 'Selecione o tipo do problema.';
-                errEl.hidden = false;
+                showError(errEl, 'Selecione o tipo do problema.');
                 return;
             }
             if (!descricao || descricao.length < 10) {
-                errEl.textContent = 'Descreva o problema com pelo menos 10 caracteres.';
-                errEl.hidden = false;
+                showError(errEl, 'Descreva o problema com pelo menos 10 caracteres.');
                 return;
             }
 
@@ -542,22 +747,76 @@
                 fechar();
                 toast('success', 'Ocorrência registrada!', 'Nossa equipe analisará em breve.');
             } catch (err) {
-                errEl.textContent = err.message || 'Erro ao enviar. Tente novamente.';
-                errEl.hidden = false;
+                showError(errEl, err.message || 'Erro ao enviar. Tente novamente.');
             } finally {
-                setLoading(btnEnviar, false, '<i class="fas fa-paper-plane"></i> Enviar Ocorrência');
+                setLoading(btnEnviar, false,
+                    '<i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar Ocorrência');
             }
         });
     }
 
     function abrirModalOcorrencia(reservaId, codigo, passeio) {
         _ocorrenciaReservaId = reservaId;
-        document.getElementById('pfOcorrenciaCodigo').textContent  = codigo  || '—';
-        document.getElementById('pfOcorrenciaPasseio').textContent = passeio || '';
-        document.getElementById('pfOcorrenciaTipo').value          = '';
-        document.getElementById('pfOcorrenciaDescricao').value     = '';
-        document.getElementById('pfOcorrenciaErro').hidden         = true;
+        setText('pfOcorrenciaCodigo',  codigo  || '—');
+        setText('pfOcorrenciaPasseio', passeio || '');
+        const tipoEl = document.getElementById('pfOcorrenciaTipo');
+        const descEl = document.getElementById('pfOcorrenciaDescricao');
+        const errEl  = document.getElementById('pfOcorrenciaErro');
+        if (tipoEl) tipoEl.value = '';
+        if (descEl) descEl.value = '';
+        if (errEl)  errEl.hidden = true;
         document.getElementById('pfModalOcorrencia').hidden = false;
+    }
+
+    // ── Modal: Cancelar Reserva ────────────────────────────────────────────────
+
+    function initModalCancelar() {
+        const modal     = document.getElementById('pfModalCancelar');
+        const btnFechar = document.getElementById('pfBtnFecharCancelar');
+        const btnVoltar = document.getElementById('pfBtnFecharCancelarFooter');
+        const btnConf   = document.getElementById('pfBtnConfirmarCancelar');
+        if (!modal) return;
+
+        const fechar = () => {
+            modal.hidden = true;
+            _cancelarReservaId = null;
+            const errEl = document.getElementById('pfCancelarErro');
+            if (errEl) errEl.hidden = true;
+        };
+
+        btnFechar?.addEventListener('click', fechar);
+        btnVoltar?.addEventListener('click', fechar);
+        modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !modal.hidden) fechar();
+        });
+
+        btnConf?.addEventListener('click', async function () {
+            if (!_cancelarReservaId) return;
+            const errEl = document.getElementById('pfCancelarErro');
+            errEl.hidden = true;
+
+            setLoading(btnConf, true, 'Cancelando...');
+            try {
+                await apiFetch(`/api/reservas/${_cancelarReservaId}/cancelar`, { method: 'PATCH' });
+                fechar();
+                toast('success', 'Reserva cancelada.');
+                await loadReservas();
+            } catch (err) {
+                showError(errEl, err.message || 'Erro ao cancelar. Tente novamente.');
+            } finally {
+                setLoading(btnConf, false,
+                    '<i class="fas fa-times" aria-hidden="true"></i> Sim, cancelar');
+            }
+        });
+    }
+
+    function abrirModalCancelar(reservaId, codigo) {
+        _cancelarReservaId = reservaId;
+        setText('pfCancelarCodigo', codigo || '—');
+        const errEl = document.getElementById('pfCancelarErro');
+        if (errEl) errEl.hidden = true;
+        document.getElementById('pfModalCancelar').hidden = false;
     }
 
     // ── Toast ──────────────────────────────────────────────────────────────────
@@ -571,17 +830,17 @@
             error:   'fa-exclamation-circle',
             info:    'fa-info-circle',
         };
-        const icon = ICONS[type] || ICONS.info;
 
         const t = document.createElement('div');
         t.className = `pf-toast ${type}`;
+        t.setAttribute('role', 'status');
         t.innerHTML = `
-            <i class="fas ${icon} pf-toast-icon" aria-hidden="true"></i>
+            <i class="fas ${ICONS[type] || ICONS.info} pf-toast-icon" aria-hidden="true"></i>
             <div class="pf-toast-body">
                 <p class="pf-toast-title">${escHtml(title)}</p>
                 ${msg ? `<p class="pf-toast-msg">${escHtml(msg)}</p>` : ''}
             </div>
-            <button class="pf-toast-close" aria-label="Fechar">&times;</button>`;
+            <button class="pf-toast-close" aria-label="Fechar notificação">&times;</button>`;
 
         let dismissed = false;
         const dismiss = () => {
@@ -598,6 +857,12 @@
 
     // ── Helpers ────────────────────────────────────────────────────────────────
 
+    function resolveImg(path) {
+        if (!path) return 'assets/images/avatar-placeholder.svg';
+        if (/^https?:\/\//i.test(path)) return path;
+        return path.replace(/^\.\.\//, '/').replace(/^([^/])/, '/$1');
+    }
+
     function setText(id, value) {
         const el = document.getElementById(id);
         if (el) el.textContent = value;
@@ -612,12 +877,18 @@
         return (document.getElementById(id)?.value || '').trim();
     }
 
+    function showError(el, msg) {
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = false;
+    }
+
     function setLoading(btn, loading, label) {
         if (!btn) return;
         btn.disabled = loading;
         if (loading) {
             btn.dataset.originalHtml = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> ' + label;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> ${label}`;
         } else {
             btn.innerHTML = btn.dataset.originalHtml || label;
         }
@@ -629,7 +900,7 @@
 
     function escHtml(str) {
         const d = document.createElement('div');
-        d.textContent = str || '';
+        d.textContent = String(str || '');
         return d.innerHTML;
     }
 

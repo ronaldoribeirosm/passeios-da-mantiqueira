@@ -1,0 +1,78 @@
+/* ================================================================
+   accessibility-overrides.css — Passeios da Mantiqueira
+   Applied globally via <html> class set by accessibility.js
+   ================================================================ */
+
+/* ─── Font Size Scaling (rem-based) ─────────────────────────── */
+html.a11y-font-medium { font-size: 112%; }
+html.a11y-font-large  { font-size: 125%; }
+
+/* ─── High Contrast ──────────────────────────────────────────── */
+html.a11y-high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast h1,
+html.a11y-high-contrast h2,
+html.a11y-high-contrast h3,
+html.a11y-high-contrast h4,
+html.a11y-high-contrast h5,
+html.a11y-high-contrast h6 {
+  color: #000000 !important;
+}
+html.a11y-high-contrast p,
+html.a11y-high-contrast span,
+html.a11y-high-contrast li,
+html.a11y-high-contrast td,
+html.a11y-high-contrast label {
+  color: #1a1a1a !important;
+}
+html.a11y-high-contrast a {
+  color: #0000cc !important;
+  text-decoration: underline !important;
+}
+html.a11y-high-contrast a:visited {
+  color: #551a8b !important;
+}
+html.a11y-high-contrast button,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html.a11y-high-contrast :focus,
+html.a11y-high-contrast :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+html.a11y-high-contrast .site-footer,
+html.a11y-high-contrast footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-top: 3px solid #ffffff !important;
+}
+html.a11y-high-contrast .site-footer a,
+html.a11y-high-contrast footer a {
+  color: #ffff00 !important;
+}
+html.a11y-high-contrast img:not([alt=""]) {
+  filter: contrast(1.15) !important;
+}
+
+/* ─── Reduce Motion ──────────────────────────────────────────── */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-reduce-motion .sb-animate,
+html.a11y-reduce-motion .aj-animate,
+html.a11y-reduce-motion .pf-animate {
+  opacity: 1 !important;
+  transform: none !important;
+}

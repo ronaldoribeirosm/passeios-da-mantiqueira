@@ -1,131 +1,183 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meus Passeios - Painel do Guia - Passeios da Serra</title>
+    <meta name="robots" content="noindex">
+    <title>Meus Passeios — Painel do Guia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/admin.css"> 
-    <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="stylesheet" href="../assets/css/animation.css">
-    <link rel="stylesheet" href="css/guia-painel.css"> 
+    <link rel="stylesheet" href="../assets/css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/guia-painel.css">
     <link rel="stylesheet" href="css/guia-painel-v2.css">
+    <link rel="stylesheet" href="css/guide-sidebar.css">
+    <link rel="stylesheet" href="css/meus-passeios-v2.css">
 </head>
 <body class="guide-panel-body">
-    <!-- Overlay da sidebar -->
-    <div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <nav class="admin-sidebar guide-sidebar" id="guideSidebar">
-        <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="guide-sidebar-profile-block">
-            <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar">
-            <span class="guide-sidebar-name">Guia</span>
-            <span class="guide-sidebar-badge">Guia Verificado</span>
-        </div>
-        <ul class="guide-sidebar-nav">
-            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Painel Inicial</span></a></li>
-            <li class="active"><a href="meus-passeios.html"><i class="fas fa-map-signs"></i><span>Meus Passeios</span></a></li>
-            <li><a href="minhas-reservas.html"><i class="fas fa-calendar-alt"></i><span>Minhas Reservas</span></a></li>
-            <li><a href="check-in.html"><i class="fas fa-qrcode"></i><span>Check-in de Clientes</span></a></li>
-            <li><a href="calendario-guia.html"><i class="fas fa-calendar-day"></i><span>Meu Calendário</span></a></li>
-            <li><a href="meu-financeiro.html"><i class="fas fa-wallet"></i><span>Meu Financeiro</span></a></li>
-            <li><a href="minhas-avaliacoes-guia.html"><i class="fas fa-star-half-alt"></i><span>Minhas Avaliações</span></a></li>
-            <li><a href="mensagens-guia.html"><i class="fas fa-comments"></i><span>Mensagens</span></a></li>
-            <li><a href="editar-perfil-guia.html"><i class="fas fa-user-edit"></i><span>Editar Perfil de Guia</span></a></li>
-        </ul>
-        <div class="guide-sidebar-footer">
-            <a href="../index.html" class="btn btn-outline" target="_blank"><i class="fas fa-globe"></i> Ver Site</a>
-            <a href="../login.html" id="guideLogoutButton" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Sair</a>
-        </div>
-    </nav>
+<!-- Toast -->
+<div id="mpToastContainer" class="mp-toast-container" aria-live="polite" aria-atomic="false"></div>
 
-    <header class="guide-panel-header">
-        <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu do guia">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="guide-header-title">
-            Meus Passeios
-        </div>
-        <div class="guide-header-actions">
-            <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens"><i class="fas fa-comments"></i><span class="notification-badge">2</span></a>
-            </div>
-    </header>
+<!-- Sidebar overlay -->
+<div class="guide-sidebar-overlay" id="guideSidebarOverlay"></div>
 
-    <main class="admin-main guide-main-content" id="guideMainContent">
-        <div class="container-fluid">
-            <div class="admin-page-header">
-                <h1>Gerenciar Meus Passeios</h1>
-                <p class="text-muted">Crie, edite e administre os passeios que você oferece na plataforma.</p>
-            </div>
+<!-- Sidebar -->
+<nav class="guide-sidebar" id="guideSidebar" aria-label="Menu do guia" aria-hidden="true">
+    <button class="guide-sidebar-close" id="guideSidebarClose" aria-label="Fechar menu">
+        <i class="fas fa-times"></i>
+    </button>
+    <div class="guide-sidebar-profile-block">
+        <img src="../assets/images/avatar-placeholder.svg" alt="Avatar" class="guide-sidebar-avatar" id="gpSidebarAvatar">
+        <span class="guide-sidebar-name" id="gpSidebarName">Guia</span>
+        <span class="guide-sidebar-badge">Guia Verificado</span>
+    </div>
+    <ul class="guide-sidebar-nav">
+        <li><a href="dashboard.html"><span class="gs-icon"><i class="fas fa-tachometer-alt"></i></span><span>Painel Inicial</span></a></li>
+        <li><a href="meus-passeios.html"><span class="gs-icon"><i class="fas fa-map-signs"></i></span><span>Meus Passeios</span></a></li>
+        <li><a href="minhas-reservas.html"><span class="gs-icon"><i class="fas fa-calendar-alt"></i></span><span>Minhas Reservas</span></a></li>
+        <li><a href="check-in.html"><span class="gs-icon"><i class="fas fa-qrcode"></i></span><span>Check-in de Clientes</span></a></li>
+        <li><a href="calendario-guia.html"><span class="gs-icon"><i class="fas fa-calendar-day"></i></span><span>Meu Calendário</span></a></li>
+        <li><a href="meu-financeiro.html"><span class="gs-icon"><i class="fas fa-wallet"></i></span><span>Meu Financeiro</span></a></li>
+        <li><a href="minhas-avaliacoes-guia.html"><span class="gs-icon"><i class="fas fa-star-half-alt"></i></span><span>Minhas Avaliações</span></a></li>
+        <li><a href="mensagens-guia.html"><span class="gs-icon"><i class="fas fa-comments"></i></span><span>Mensagens</span></a></li>
+        <li><a href="editar-perfil-guia.html"><span class="gs-icon"><i class="fas fa-user-edit"></i></span><span>Editar Perfil de Guia</span></a></li>
+    </ul>
+    <div class="guide-sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Ver Site</a>
+        <a href="#" id="guideLogoutButton"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </div>
+</nav>
 
-            <div class="admin-actions-bar guide-actions-bar">
-                <div class="filter-group">
-                    <input type="search" id="searchMyToursInput" class="form-control" placeholder="Buscar por nome do passeio...">
-                </div>
-                <div class="filter-group">
-                    <select id="filterMyToursStatus" class="form-control">
-                        <option value="all">Todos os Status</option>
-                        <option value="active">Ativos</option>
-                        <option value="inactive">Inativos/Pendentes</option>
-                        <option value="draft">Rascunhos</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <select id="filterMyToursCategory" class="form-control">
-                        <option value="all">Todas as Categorias</option>
-                        <option value="aventura">Aventura</option>
-                        <option value="cultural">Cultural</option>
-                        <option value="gastronomia">Gastronomia</option>
-                        <option value="natureza">Natureza</option>
-                        <option value="familia">Família</option>
-                    </select>
-                </div>
-                <a href="../criar-passeio.html" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Criar Novo Passeio
-                </a>
-            </div>
+<!-- Header -->
+<header class="guide-panel-header">
+    <button class="menu-toggle guide-menu-toggle" id="guideMenuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="guide-header-title">Meus Passeios</div>
+    <div class="guide-header-actions">
+        <a href="mensagens-guia.html" class="notification-btn" aria-label="Mensagens">
+            <i class="fas fa-comments"></i>
+        </a>
+    </div>
+</header>
 
-            <div class="admin-table-card guide-table-card">
-                <div class="table-header">
-                    <h3 id="myToursTableTitle">Seus Passeios Cadastrados</h3>
-                    <div class="table-actions">
-                        <span id="myToursCount">0 passeios encontrados</span>
+<!-- Main -->
+<main class="admin-main guide-main-content" id="guideMainContent">
+    <div class="container-fluid">
+        <div class="mp-wrap">
+
+            <!-- Hero -->
+            <div class="mp-hero">
+                <div class="mp-hero-inner">
+                    <div>
+                        <div class="mp-hero-eyebrow">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            Painel do Guia
                         </div>
-                </div>
-                <div class="table-responsive">
-                    <table class="admin-table guide-my-tours-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 80px;">Imagem</th>
-                                <th>Nome do Passeio</th>
-                                <th style="width: 120px;">Categoria</th>
-                                <th style="width: 100px;">Preço</th>
-                                <th style="width: 120px;">Status</th>
-                                <th style="width: 100px;">Avaliação</th>
-                                <th style="width: 120px;">Reservas (Próx.)</th>
-                                <th style="width: 150px;">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="myToursTableBody">
-                            </tbody>
-                    </table>
-                </div>
-                <div id="emptyMyToursStateTable" class="empty-state" style="display:none; padding: var(--space-xl); border-top: 1px solid var(--admin-gray);">
-                     <div class="empty-state-icon"><i class="fas fa-hiking" style="font-size: 3rem;"></i></div>
-                     <h2 class="empty-state-title">Você ainda não criou nenhum passeio</h2>
-                     <p class="empty-state-text">Clique no botão "Criar Novo Passeio" acima para começar a compartilhar suas aventuras!</p>
-                </div>
-                
-                <div class="table-pagination guide-tours-pagination" style="display:none;">
+                        <h1 class="mp-hero-title">Meus Passeios</h1>
+                        <p class="mp-hero-sub">Gerencie, ative e edite os passeios que você oferece na plataforma.</p>
                     </div>
+                    <div>
+                        <a href="../criar-passeio.html" class="mp-btn mp-btn-primary">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            Criar Novo Passeio
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div> </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
-    <script src="../assets/js/core/auth.js"></script>
-    <script src="../assets/js/core/passeios.js"></script>
-    <script src="js/guia-painel.js"></script> <script src="js/guia-meus-passeios.js"></script> </body>
+            <!-- Stats -->
+            <div class="mp-stats">
+                <div class="mp-stat-card">
+                    <div class="mp-stat-icon forest">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    </div>
+                    <div>
+                        <div class="mp-stat-value" id="statTotal">—</div>
+                        <div class="mp-stat-label">Total de Passeios</div>
+                    </div>
+                </div>
+                <div class="mp-stat-card">
+                    <div class="mp-stat-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mp-stat-value" id="statAtivos">—</div>
+                        <div class="mp-stat-label">Passeios Ativos</div>
+                    </div>
+                </div>
+                <div class="mp-stat-card">
+                    <div class="mp-stat-icon gold">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mp-stat-value" id="statRating">—</div>
+                        <div class="mp-stat-label">Avaliação Média</div>
+                    </div>
+                </div>
+                <div class="mp-stat-card">
+                    <div class="mp-stat-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="mp-stat-value" id="statPendentes">—</div>
+                        <div class="mp-stat-label">Pendentes / Rascunhos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="mp-toolbar">
+                <div class="mp-search-wrap">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="search" id="searchMyToursInput" class="mp-search-input" placeholder="Buscar por nome do passeio..." aria-label="Buscar passeios">
+                </div>
+                <select id="filterMyToursStatus" class="mp-select" aria-label="Filtrar por status">
+                    <option value="all">Todos os Status</option>
+                    <option value="active">Ativos</option>
+                    <option value="inactive">Inativos</option>
+                    <option value="pending">Pendentes</option>
+                    <option value="draft">Rascunhos</option>
+                </select>
+                <select id="filterMyToursCategory" class="mp-select" aria-label="Filtrar por categoria">
+                    <option value="all">Todas as Categorias</option>
+                </select>
+                <span class="mp-toolbar-count" id="myToursCount" aria-live="polite">0 passeios</span>
+            </div>
+
+            <!-- Cards grid -->
+            <div class="mp-cards-grid" id="myToursTableBody" aria-label="Lista de passeios"></div>
+
+            <!-- Empty state -->
+            <div id="emptyMyToursStateTable" style="display:none;">
+                <div class="mp-empty-wrap">
+                    <div class="mp-empty-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                    </div>
+                    <h2 class="mp-empty-title">Nenhum passeio encontrado</h2>
+                    <p class="mp-empty-text" id="mpEmptyText">Clique em "Criar Novo Passeio" para começar a compartilhar suas aventuras na Mantiqueira.</p>
+                    <a href="../criar-passeio.html" class="mp-btn mp-btn-primary" id="mpEmptyCreateBtn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        Criar Primeiro Passeio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="guide-tours-pagination" style="display:none;" role="navigation" aria-label="Paginação"></div>
+
+        </div>
+    </div>
+</main>
+
+<script src="../assets/js/core/auth.js?v=3"></script>
+<script src="js/guia-painel.js?v=4"></script>
+<script src="js/guia-meus-passeios.js?v=2"></script>
+<script src="/assets/js/core/notificacoes.js?v=1"></script>
+</body>
 </html>

@@ -1,207 +1,288 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explorar Passeios - Passeios da Mantiqueira</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/pesquisa-v2.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{var _a=JSON.parse(localStorage.getItem('passeios-a11y')||'{}'),_h=document.documentElement;if(_a.fontSize==='medium')_h.classList.add('a11y-font-medium');else if(_a.fontSize==='large')_h.classList.add('a11y-font-large');if(_a.highContrast)_h.classList.add('a11y-high-contrast');if(_a.reduceMotion)_h.classList.add('a11y-reduce-motion');}catch(e){}</script>
+  <title>Explorar Passeios - Passeios da Mantiqueira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pesquisa-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/accessibility-overrides.css">
 </head>
 <body class="ep-page">
 
-    <button class="menu-toggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-    </button>
+  <!-- Hamburger — populated/managed by sidebar.js -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 
-    <!-- Hero -->
-    <section class="ep-hero">
-        <div class="container ep-hero-inner">
-            <h1>Explorar Passeios</h1>
-            <p>Descubra as melhores experiências na Serra da Mantiqueira</p>
-            <form class="ep-search-bar" id="epSearchForm" role="search">
-                <input type="search" id="epSearchInput" placeholder="Buscar por nome, local..." autocomplete="off" aria-label="Buscar passeios">
-                <button type="submit"><i class="fas fa-search" aria-hidden="true"></i> Buscar</button>
-            </form>
+  <!-- ── Hero ── -->
+  <section class="ep-hero" aria-label="Busca de passeios">
+    <div class="ep-hero-bg" aria-hidden="true"></div>
+    <div class="container ep-hero-inner">
+      <div class="ep-hero-text">
+        <p class="ep-hero-eyebrow"><i class="fas fa-mountain"></i> Serra da Mantiqueira</p>
+        <h1>Explorar Passeios</h1>
+        <p class="ep-hero-sub">Encontre a experiência perfeita para você</p>
+      </div>
+      <form class="ep-search-bar" id="epSearchForm" role="search" aria-label="Buscar passeios">
+        <div class="ep-search-wrap">
+          <i class="fas fa-search ep-search-icon" aria-hidden="true"></i>
+          <input type="search" id="epSearchInput"
+                 placeholder="Buscar por nome, local ou categoria..."
+                 autocomplete="off" aria-label="Buscar passeios">
         </div>
-    </section>
+        <button type="submit" class="ep-search-btn">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <span>Buscar</span>
+        </button>
+      </form>
+    </div>
+  </section>
 
-    <!-- Mobile filter overlay -->
-    <div class="ep-filters-overlay" id="epFiltersOverlay" role="presentation"></div>
+  <!-- Mobile filter overlay -->
+  <div class="ep-filters-overlay" id="epFiltersOverlay" role="presentation"></div>
 
-    <main id="main-content">
-        <div class="container">
-            <div class="ep-layout">
+  <main id="main-content">
+    <div class="container">
+      <div class="ep-layout">
 
-                <!-- ── Sidebar Filters ── -->
-                <aside class="ep-filters" id="epFilters" aria-label="Filtros de busca">
+        <!-- ── Filtros ── -->
+        <aside class="ep-filters" id="epFilters" aria-label="Filtros de busca">
+          <div class="ep-drag-handle" aria-hidden="true"></div>
 
-                    <!-- drag handle (mobile) -->
-                    <div class="ep-drag-handle" aria-hidden="true"></div>
+          <div class="ep-filters-header">
+            <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> Filtros</h3>
+            <button class="ep-clear-btn" id="epClearBtn" type="button">Limpar tudo</button>
+          </div>
 
-                    <div class="ep-filters-header">
-                        <h3><i class="fas fa-sliders-h" aria-hidden="true"></i> Filtros</h3>
-                        <button class="ep-clear-btn" id="epClearBtn" type="button">Limpar tudo</button>
-                    </div>
-
-                    <!-- Categorias -->
-                    <div class="ep-filter-group">
-                        <p class="ep-filter-title">Categorias</p>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="trilha-caminhada">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Trilha / Caminhada</span>
-                        </label>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="gastronomia">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Gastronomia</span>
-                        </label>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="esportes-aventura">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Esportes / Aventura</span>
-                        </label>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="contemplacao">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Contemplação</span>
-                        </label>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="natureza">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Natureza</span>
-                        </label>
-                        <label class="ep-check-label">
-                            <input type="checkbox" name="category" value="aventura">
-                            <span class="ep-checkmark" aria-hidden="true"></span>
-                            <span>Aventura</span>
-                        </label>
-                    </div>
-
-                    <!-- Dificuldade -->
-                    <div class="ep-filter-group">
-                        <p class="ep-filter-title">Dificuldade</p>
-                        <div class="ep-diff-options">
-                            <label class="ep-radio-label">
-                                <input type="radio" name="difficulty" value="" checked>
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span>Todas</span>
-                            </label>
-                            <label class="ep-radio-label">
-                                <input type="radio" name="difficulty" value="facil">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span>Fácil</span>
-                                <span class="ep-diff-pill facil">Fácil</span>
-                            </label>
-                            <label class="ep-radio-label">
-                                <input type="radio" name="difficulty" value="moderado">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span>Moderado</span>
-                                <span class="ep-diff-pill moderado">Moderado</span>
-                            </label>
-                            <label class="ep-radio-label">
-                                <input type="radio" name="difficulty" value="dificil">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span>Difícil</span>
-                                <span class="ep-diff-pill dificil">Difícil</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Preço -->
-                    <div class="ep-filter-group">
-                        <p class="ep-filter-title">Preço máximo</p>
-                        <div class="ep-price-display">
-                            <span>R$ 0</span>
-                            <span class="ep-price-max" id="epPriceMax">R$ 500+</span>
-                        </div>
-                        <input type="range" class="ep-slider" id="epPriceSlider"
-                               min="0" max="500" step="25" value="500"
-                               aria-label="Preço máximo">
-                    </div>
-
-                    <!-- Avaliação -->
-                    <div class="ep-filter-group">
-                        <p class="ep-filter-title">Avaliação mínima</p>
-                        <div class="ep-rating-options">
-                            <label class="ep-rating-row">
-                                <input type="radio" name="rating" value="0" checked>
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span class="ep-rating-label">Todas</span>
-                            </label>
-                            <label class="ep-rating-row">
-                                <input type="radio" name="rating" value="3">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span class="ep-stars-mini" aria-hidden="true">
-                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                                    <i class="far fa-star empty"></i><i class="far fa-star empty"></i>
-                                </span>
-                                <span class="ep-rating-label">3+ estrelas</span>
-                            </label>
-                            <label class="ep-rating-row">
-                                <input type="radio" name="rating" value="4">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span class="ep-stars-mini" aria-hidden="true">
-                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                                    <i class="far fa-star empty"></i>
-                                </span>
-                                <span class="ep-rating-label">4+ estrelas</span>
-                            </label>
-                            <label class="ep-rating-row">
-                                <input type="radio" name="rating" value="5">
-                                <span class="ep-radio-dot" aria-hidden="true"></span>
-                                <span class="ep-stars-mini" aria-hidden="true">
-                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                                </span>
-                                <span class="ep-rating-label">5 estrelas</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Apply (mobile only) -->
-                    <button class="ep-apply-btn" id="epApplyFilters" type="button">
-                        <i class="fas fa-check" aria-hidden="true"></i> Aplicar Filtros
-                    </button>
-
-                </aside>
-
-                <!-- ── Results ── -->
-                <div class="ep-results">
-
-                    <!-- Mobile filter button -->
-                    <button class="ep-filter-toggle-btn" id="epFilterToggle" type="button" aria-expanded="false" aria-controls="epFilters">
-                        <i class="fas fa-sliders-h" aria-hidden="true"></i> Filtros
-                        <span id="epFilterCount" class="ep-filter-badge" style="display:none;"></span>
-                    </button>
-
-                    <!-- Results bar -->
-                    <div class="ep-results-bar">
-                        <p class="ep-results-count">
-                            <strong id="epResultsCount">0</strong> passeios encontrados
-                        </p>
-                        <label for="epSortBy" class="sr-only">Ordenar por</label>
-                        <select class="ep-sort-select" id="epSortBy" aria-label="Ordenar resultados">
-                            <option value="relevance">Mais relevantes</option>
-                            <option value="price-asc">Menor preço</option>
-                            <option value="price-desc">Maior preço</option>
-                            <option value="rating">Melhor avaliados</option>
-                        </select>
-                    </div>
-
-                    <!-- Active filter chips -->
-                    <div class="ep-chips" id="epChips" aria-live="polite" aria-label="Filtros ativos"></div>
-
-                    <!-- Cards grid -->
-                    <div class="ep-grid" id="epGrid" aria-live="polite" aria-label="Resultados dos passeios"></div>
-
-                </div>
+          <!-- Categorias — preenchido pelo JS via /api/categorias -->
+          <div class="ep-filter-group" id="epCatGroup">
+            <p class="ep-filter-title">Categorias</p>
+            <div id="epCatList" class="ep-cat-list">
+              <div class="ep-skel-line" style="height:.75rem;margin:.4rem 0"></div>
+              <div class="ep-skel-line short" style="height:.75rem;margin:.4rem 0"></div>
+              <div class="ep-skel-line med" style="height:.75rem;margin:.4rem 0"></div>
             </div>
-        </div>
-    </main>
+          </div>
 
-    <script src="assets/js/core/auth.js"></script>
-    <script src="assets/js/core/sidebar.js"></script>
-    <script src="assets/js/pages/pesquisa.js"></script>
+          <!-- Dificuldade -->
+          <div class="ep-filter-group">
+            <p class="ep-filter-title">Dificuldade</p>
+            <div class="ep-radio-group">
+              <label class="ep-radio-label">
+                <input type="radio" name="difficulty" value="" checked>
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Todas</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="difficulty" value="facil">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Fácil</span>
+                <span class="ep-diff-pill facil">Fácil</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="difficulty" value="moderado">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Moderado</span>
+                <span class="ep-diff-pill moderado">Moderado</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="difficulty" value="dificil">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Difícil</span>
+                <span class="ep-diff-pill dificil">Difícil</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Duração -->
+          <div class="ep-filter-group">
+            <p class="ep-filter-title">Duração</p>
+            <div class="ep-radio-group">
+              <label class="ep-radio-label">
+                <input type="radio" name="duration" value="" checked>
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Qualquer</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="duration" value="curto">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Até 2h</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="duration" value="medio">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>2h – 6h</span>
+              </label>
+              <label class="ep-radio-label">
+                <input type="radio" name="duration" value="longo">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span>Mais de 6h</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preço -->
+          <div class="ep-filter-group">
+            <p class="ep-filter-title">Preço máximo</p>
+            <div class="ep-price-display">
+              <span>R$ 0</span>
+              <span class="ep-price-max" id="epPriceMax">R$ 500+</span>
+            </div>
+            <input type="range" class="ep-slider" id="epPriceSlider"
+                   min="0" max="500" step="25" value="500"
+                   aria-label="Preço máximo">
+          </div>
+
+          <!-- Avaliação -->
+          <div class="ep-filter-group ep-filter-group--last">
+            <p class="ep-filter-title">Avaliação mínima</p>
+            <div class="ep-radio-group">
+              <label class="ep-rating-row">
+                <input type="radio" name="rating" value="0" checked>
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span class="ep-rating-label">Todas</span>
+              </label>
+              <label class="ep-rating-row">
+                <input type="radio" name="rating" value="3">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span class="ep-stars-mini" aria-label="3 estrelas">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="far fa-star"></i><i class="far fa-star"></i>
+                </span>
+                <span class="ep-rating-label">3+ estrelas</span>
+              </label>
+              <label class="ep-rating-row">
+                <input type="radio" name="rating" value="4">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span class="ep-stars-mini" aria-label="4 estrelas">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </span>
+                <span class="ep-rating-label">4+ estrelas</span>
+              </label>
+              <label class="ep-rating-row">
+                <input type="radio" name="rating" value="5">
+                <span class="ep-radio-dot" aria-hidden="true"></span>
+                <span class="ep-stars-mini" aria-label="5 estrelas">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </span>
+                <span class="ep-rating-label">5 estrelas</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="ep-apply-btn" id="epApplyFilters" type="button">
+            <i class="fas fa-check" aria-hidden="true"></i> Ver resultados
+          </button>
+        </aside>
+
+        <!-- ── Resultados ── -->
+        <section class="ep-results" aria-label="Resultados">
+
+          <!-- Toolbar -->
+          <div class="ep-toolbar">
+            <button class="ep-filter-toggle-btn" id="epFilterToggle" type="button"
+                    aria-expanded="false" aria-controls="epFilters">
+              <i class="fas fa-sliders-h" aria-hidden="true"></i>
+              Filtros
+              <span id="epFilterCount" class="ep-filter-badge" hidden aria-live="polite"></span>
+            </button>
+
+            <p class="ep-results-count" aria-live="polite">
+              <strong id="epResultsCount">—</strong> passeios
+            </p>
+
+            <div class="ep-sort-view">
+              <label for="epSortBy" class="sr-only">Ordenar por</label>
+              <select class="ep-sort-select" id="epSortBy">
+                <option value="relevance">Mais relevantes</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="price-desc">Maior preço</option>
+                <option value="rating">Melhor avaliados</option>
+                <option value="newest">Mais recentes</option>
+              </select>
+
+              <div class="ep-view-toggle" role="group" aria-label="Modo de exibição">
+                <button class="ep-view-btn active" id="epViewGrid"
+                        aria-label="Grade" aria-pressed="true" type="button">
+                  <i class="fas fa-th-large" aria-hidden="true"></i>
+                </button>
+                <button class="ep-view-btn" id="epViewList"
+                        aria-label="Lista" aria-pressed="false" type="button">
+                  <i class="fas fa-list" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active chips -->
+          <div class="ep-chips" id="epChips" aria-live="polite" aria-label="Filtros ativos"></div>
+
+          <!-- Cards -->
+          <div class="ep-grid" id="epGrid" role="list" aria-label="Passeios encontrados"></div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fas fa-mountain" aria-hidden="true"></i>
+            Passeios da Mantiqueira
+          </a>
+          <p>A melhor plataforma para encontrar experiências únicas em Campos do Jordão e na Serra da Mantiqueira.</p>
+          <nav class="footer-social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <nav class="footer-col" aria-label="Links úteis">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Início</a></li>
+            <li><a href="pesquisa.html"><i class="fas fa-search" aria-hidden="true"></i> Passeios</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper" aria-hidden="true"></i> Blog</a></li>
+            <li><a href="sobre.html"><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Suporte">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"></i> contato@passeiosdamantiqueira.com.br</a></li>
+            <li><a href="tel:+551299671961"><i class="fas fa-phone" aria-hidden="true"></i> (12) 99671-1961</a></li>
+            <li><a href="ajuda.html"><i class="fas fa-question-circle" aria-hidden="true"></i> Central de Ajuda</a></li>
+            <li><a href="politica-privacidade.html"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacidade</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Passeios da Mantiqueira. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/core/auth.js?v=3"></script>
+  <script src="assets/js/core/sidebar.js?v=5"></script>
+  <script src="assets/js/pages/pesquisa.js?v=2"></script>
+  <script src="/assets/js/core/notificacoes.js?v=1"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
